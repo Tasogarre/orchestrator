@@ -74,6 +74,12 @@ Retain capable intent/planning/acceptance. Where available, select a meaningfull
 cheaper coherent owner at a supported strong effort and a fresh capable finisher.
 For Claude Code, use the actual native Agent model/effort schema or a documented
 authorised CLI route—not Codex flags or invented GPT-to-Claude effort equivalence.
+For Antigravity (`agy` / App 2.0 / T3 Code), treat native `Orchestrator` models
+as already carrying built-in Plan → Execute → Verify tiering (short-circuit
+single-unit cost delegation to direct/inline), and use `invoke_subagent`
+(`flash_lite`, `flash`, `pro`) for read-only discovery, `Gemini 4` single-model
+sessions, or genuine disjoint parallel swarm units; use T3 `delegate_task` for
+cross-provider units and isolated T3 worktrees.
 For OpenClaw, use configured allowed agent/model routes and real tool schemas.
 Capability and total economics must satisfy the same automatic gates.
 
