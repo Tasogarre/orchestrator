@@ -1,6 +1,6 @@
 # Claude 5.5 confirmation test, version 1.1
 
-**Decision to make:** does letting the current Opus session choose an owner reduce the cost of a correct delivery compared with keeping that work in Opus? Sonnet and Haiku also get direct baselines. This is a frozen protocol. There have been zero live Claude runs in this study.
+**Decision to make:** does letting the current Opus session choose an owner reduce the cost of a correct delivery compared with keeping that work in Opus? Sonnet and Haiku also get direct baselines. This is a frozen protocol. The machine-readable schedule retains its status at registration. The [subscription study](claude-subscription-study.md) reports the subsequent live run and separate thinking-effort comparisons.
 
 ## What is already frozen
 
