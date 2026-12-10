@@ -39,10 +39,11 @@ class OrchestratorRouteTests(unittest.TestCase):
             "probe": ("gpt-6-luna", "medium", "read-only"),
             "worker": ("gpt-6-luna", "high", "workspace-write"),
             "worker-high": ("gpt-6-luna", "xhigh", "workspace-write"),
-            "complex-worker": ("gpt-6-sol", "high", "workspace-write"),
-            "reviewer": ("gpt-6-sol", "high", "read-only"),
-            "critical-reviewer": ("gpt-6-sol", "xhigh", "read-only"),
-            "advisor": ("gpt-6-sol", "high", "read-only"),
+            "terra-worker": ("gpt-6.1-terra", "high", "workspace-write"),
+            "complex-worker": ("gpt-6.2-sol", "high", "workspace-write"),
+            "reviewer": ("gpt-6.2-sol", "high", "read-only"),
+            "critical-reviewer": ("gpt-6.2-sol", "xhigh", "read-only"),
+            "advisor": ("gpt-6.2-sol", "high", "read-only"),
         }
         self.assertEqual(
             {role: (preset.model, preset.effort, preset.sandbox)
@@ -50,7 +51,7 @@ class OrchestratorRouteTests(unittest.TestCase):
             expected,
         )
 
-    def test_doctor_covers_each_configured_model_effort_tier(self):
+    def test_doctor_covers_default_tiers_without_buying_optional_terra_call(self):
         self.assertEqual(
             runner.DOCTOR_ROLES,
             ("explorer", "probe", "worker", "worker-high", "reviewer", "critical-reviewer"),
@@ -58,7 +59,8 @@ class OrchestratorRouteTests(unittest.TestCase):
         self.assertEqual(
             {(runner.PRESETS[role].model, runner.PRESETS[role].effort)
              for role in runner.DOCTOR_ROLES},
-            {(preset.model, preset.effort) for preset in runner.PRESETS.values()},
+            {(preset.model, preset.effort) for role, preset in runner.PRESETS.items()
+             if role != "terra-worker"},
         )
 
     def test_task_override_and_safe_command(self):
@@ -94,7 +96,7 @@ class OrchestratorRouteTests(unittest.TestCase):
             "prompt": "Repair only demonstrated defects; rerun acceptance checks.",
         })
         command = runner.command_for(task, "/tmp/codex-finisher-contract.txt")
-        self.assertEqual((task.model, task.effort), ("gpt-6-sol", "high"))
+        self.assertEqual((task.model, task.effort), ("gpt-6.2-sol", "high"))
         self.assertEqual(command[command.index("-s") + 1], "workspace-write")
         self.assertIn("--ephemeral", command)
         self.assertIn("--ignore-user-config", command)

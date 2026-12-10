@@ -28,5 +28,5 @@ and reasoning output are subsets; do not add them again or call excluded usage
 zero. Raw evidence is not bundled, so this summary is not a reproducible
 benchmark distribution.
 
-Future model-family studies are backlogged. Any new benchmark campaign needs
+The Claude 5.5 confirmation protocol is frozen. Any live benchmark campaign needs
 explicit task/budget authority, isolated grading, full accounting and cleanup.

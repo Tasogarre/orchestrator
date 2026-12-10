@@ -1,0 +1,331 @@
+{
+  "protocol": "claude-5.5-confirmation-v1.1",
+  "status": "frozen, no live Claude observations",
+  "role_definitions_sha256": "3e6e464c891f9d9f11653f0d1728a1fc47f925792f239123b3abf24e3d1f520b",
+  "cases": {
+    "Reservation conflicts": "2d0f20aeb209a34e4a0e7195023d622524915bf1237811e650d4859159c0c865",
+    "Sensor revisions": "d80f5fc56c4af8e9cda9522c3a3aca0c7d3a6f5e266e9bf0d884ecc3a7e3ff84",
+    "Billing windows": "aa95fd0b90cea18e6a053ab8bcde6d441d194a57507a4119f4f49def9295a576",
+    "Stable priority queue": "86b902f3e465f8310877b9f15c536de1e2ee8fa7e354befe34b51d27f2c5f2f8",
+    "Ranked ballots": "eb2bd178b5d5844d9ea291f7dbdb32a3340024e6b98670232f24e5d4cbcf9a22",
+    "Parent graph": "8c281485d906b61d3917ffdb795cde871944abf88510d48c71cedc9becb331c5",
+    "Runner service tier": "2005aec75b7946a2a67ff1d6736b168aab2b4de6b77b9d46dc4cbd6a9fb2f9bc",
+    "Runner dependencies": "b4302c784a81f6eef7fd430d439dfef7ce03e563e18a97f63ad6ffb542c46250",
+    "Four-format ledger": "5da95bb66a8bbbecc0f84b37979294de25920c6fe4cd2e9a91de8d18fad4b67b"
+  },
+  "blocks": [
+    {
+      "task": "Stable priority queue",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Ranked ballots",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Sensor revisions",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    },
+    {
+      "task": "Reservation conflicts",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "policy",
+        "haiku",
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "task": "Runner dependencies",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Billing windows",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Runner service tier",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    },
+    {
+      "task": "Four-format ledger",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "policy",
+        "haiku",
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "task": "Parent graph",
+      "repeat": 1,
+      "independent_finish": true,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Runner service tier",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Billing windows",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    },
+    {
+      "task": "Ranked ballots",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "policy",
+        "haiku",
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "task": "Four-format ledger",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Stable priority queue",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Parent graph",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    },
+    {
+      "task": "Reservation conflicts",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "policy",
+        "haiku",
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "task": "Sensor revisions",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Runner dependencies",
+      "repeat": 2,
+      "independent_finish": false,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Stable priority queue",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    },
+    {
+      "task": "Runner dependencies",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "policy",
+        "haiku",
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "task": "Billing windows",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Runner service tier",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Sensor revisions",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    },
+    {
+      "task": "Reservation conflicts",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "policy",
+        "haiku",
+        "sonnet",
+        "opus"
+      ]
+    },
+    {
+      "task": "Ranked ballots",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "haiku",
+        "sonnet",
+        "opus",
+        "policy"
+      ]
+    },
+    {
+      "task": "Parent graph",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "sonnet",
+        "opus",
+        "policy",
+        "haiku"
+      ]
+    },
+    {
+      "task": "Four-format ledger",
+      "repeat": 3,
+      "independent_finish": false,
+      "order": [
+        "opus",
+        "policy",
+        "haiku",
+        "sonnet"
+      ]
+    }
+  ],
+  "release_rules": {
+    "bounded": "Private guard vectors; all hidden vectors reserved for final grading.",
+    "service_tier": "Original tests, contract and external failing CLI; final grading adds separate recovery tests.",
+    "dependencies": "Four committed compatibility, ordering and failure tests for release; reserve the remaining test methods for blind final grading.",
+    "ledger": "Every fourth frozen vector (zero-based) for release, other 65 for blind final grading. Preserve all visible v1 regressions."
+  },
+  "baseline_parent": "claude-opus-5-5/high",
+  "admission": {
+    "minimum_observed_and_cold_saving": 0.2,
+    "required_paired_passes": 27,
+    "additional_severe_defects": 0,
+    "bootstrap_task_clusters": 10000,
+    "bootstrap_seed": 55201,
+    "observed_cost_ratio_upper_95_below": 1,
+    "active_model_concurrency": 1
+  }
+}

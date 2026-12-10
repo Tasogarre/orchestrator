@@ -1,97 +1,40 @@
 # Model and execution routing
 
-Select the ownership shape in the current session before paying for another
-context. The SKILL's automatic gates govern execution; this table describes the
-bundled Codex helper, not a requirement to instantiate every role.
+Choose ownership in the current session. A preset selects a worker when the host can support it. The parent still owns acceptance. Consult the [decision rules](../SKILL.md) before starting another context.
 
-| Role | Default model | Effort | Access |
+| Codex helper role | Model | Effort | Access |
 | --- | --- | --- | --- |
-| explorer | GPT-6 Luna | Low | Read-only |
-| probe | GPT-6 Luna | Medium | Read-only |
-| worker | GPT-6 Luna | High | Workspace-write |
-| worker-high | GPT-6 Luna | XHigh | Workspace-write |
-| complex-worker | GPT-6 Sol | High | Workspace-write |
-| reviewer | GPT-6 Sol | High | Read-only |
-| critical-reviewer | GPT-6 Sol | XHigh | Read-only |
-| advisor | GPT-6 Sol | High | Read-only |
+| explorer / probe | GPT-6 Luna | Low / Medium | Read-only |
+| worker / worker-high | GPT-6 Luna | High / XHigh | Write |
+| worker with explicit Max override | GPT-6 Luna | Max | Write |
+| terra-worker | GPT-6.1 Terra | High | Write |
+| complex-worker | GPT-6.2 Sol | High | Write |
+| reviewer / critical-reviewer | GPT-6.2 Sol | High / XHigh | Read-only |
+| advisor | GPT-6.2 Sol | High | Read-only |
 
-Model IDs are defaults from the measured family, not guaranteed account
-availability. The automatic coherent implementation tactic explicitly overrides
-`worker` effort to `max` and uses `complex-worker` for capable finishing.
-The latter is write-enabled; `reviewer` is not a finish-and-repair role.
-No preset changes your session model or global Codex profile.
+Use a write-enabled complex-worker when an independent finisher must repair. A reviewer can report a defect but cannot fix it. An already capable parent can also own the change directly. Terra is a single-owner option for focused work where its capabilities matter, including interpreting visual evidence on a host that accepts images. The bundled runner accepts text prompts. Use an image-capable native interface for screenshot inputs.
 
-## Native first, CLI fallback
+## Offline examples
 
-Use a native agent mechanism only when its exposed schema supports the required
-model, effort, fresh context and workspace boundary. A same-model child is not
-a multi-model saving. Confirm isolation rather than assuming a subagent has it.
-The native child brief prohibits nested delegation and unowned writes.
-
-If needed, use the helper installed alongside SKILL.md. Resolve its absolute path
-from the actual installation—not the project working directory. Python 3.10+
-and a compatible Codex CLI are required; model support depends on the account.
-CLI execution was used with Codex 0.155.1 in the diagnostics.
-
-The helper constructs ephemeral `codex exec` calls, ignores user configuration,
-disables multi-agent children, uses the specified sandbox and records JSON output.
-An ignored global config includes global hooks and provider/profile preferences;
-use native tools if those are necessary. Review its `--help` before launch.
-
-These **dry-run examples do not call a model**. Replace `/path/to/orchestrator`
-with the real skill path and supply the project's actual acceptance brief.
+From the installed skill directory, these commands show exactly what the helper would send. They make no model calls.
 
 ```bash
-python3 /path/to/orchestrator/scripts/run_codex_agent.py run \
-  --role worker --effort max --cwd . \
-  --prompt "Implement this one bounded unit; verify its acceptance contract." \
-  --dry-run
-
-python3 /path/to/orchestrator/scripts/run_codex_agent.py run \
-  --role complex-worker --cwd . \
-  --prompt "Independently inspect the actual diff against the acceptance contract, repair demonstrated defects within scope, then rerun its checks." \
-  --dry-run
+python3 scripts/run_codex_agent.py run --role worker --effort max \
+  --service-tier default --cwd . --prompt "Implement the scoped change." --dry-run
+python3 scripts/run_codex_agent.py run --role terra-worker \
+  --service-tier default --cwd . --prompt "Check the narrow repair." --dry-run
+python3 scripts/run_codex_agent.py run --role complex-worker \
+  --service-tier default --cwd . --prompt "Verify the contract and repair demonstrated defects." --dry-run
 ```
 
-Remove `--dry-run` only for authorised work. These are **sequential stages** in
-the same assigned isolated worktree, not two concurrent writers. Provide both
-real briefs with owned paths, baseline, checks, forbidden actions and stop rules.
-The fresh finisher sees actual files/diff and requirements, not hidden grading
-answers or the worker's endorsement narrative.
+Single runs accept `--service-tier default` (Standard) or `priority`. In a batch, set `service_tier` on each job. Omitting the field or using JSON `null` leaves the command's tier unset. Results include `requested_service_tier`, including failed launches. It records the request. Only a host receipt can corroborate which speed ran. Check the subscription login and allowance separately.
 
-Other supported per-call options include `--model`, `--effort`, `--timeout`,
-`--prompt-file` and `--log-dir`. Logs and task prompts can contain private
-data: keep them outside the public repository. Use `--help` for the full syntax.
+Set `--max-concurrency 1` on resource-constrained hosts. Use disjoint workspaces for parallel writers. The helper rejects colliding output paths, enforces the configured sandbox, uses ephemeral Codex sessions and ignores user configuration. It requires Python 3.10+ and a compatible Codex CLI. `CODEX_ORCHESTRATOR_SOL_MODEL` and `CODEX_ORCHESTRATOR_LUNA_MODEL` override the helper's defaults. Inspect the resulting request before claiming a measured model was used.
 
-The optional environment variables `CODEX_ORCHESTRATOR_SOL_MODEL` and
-`CODEX_ORCHESTRATOR_LUNA_MODEL` replace helper model defaults. They do not prove
-capability or make unmeasured models inherit the GPT-6 results. Do not send task
-data to a new provider without authority.
+[Host adapters](hosts.md) · [Offline acceptance checks](acceptance-test.md) · [Codex Standard rate card](https://learn.chatgpt.com/docs/pricing)
 
-## Other families
+## Work out whether a handoff pays
 
-Retain capable intent/planning/acceptance. Where available, select a meaningfully
-cheaper coherent owner at a supported strong effort and a fresh capable finisher.
-For Claude Code, use the actual native Agent model/effort schema or a documented
-authorised CLI route—not Codex flags or invented GPT-to-Claude effort equivalence.
-For Antigravity (`agy` / App 2.0 / T3 Code), treat native `Orchestrator` models
-as already carrying built-in Plan → Execute → Verify tiering (short-circuit
-single-unit cost delegation to direct/inline), and use `invoke_subagent`
-(`flash_lite`, `flash`, `pro`) for read-only discovery, `Gemini 4` single-model
-sessions, or genuine disjoint parallel swarm units; use T3 `delegate_task` for
-cross-provider units and isolated T3 worktrees.
-For OpenClaw, use configured allowed agent/model routes and real tool schemas.
-Capability and total economics must satisfy the same automatic gates.
+For repeated work with comparable evidence, add the parent's routing cost, the worker's cost, verification and the observed frequency of repairs multiplied by the cost of a fresh repair. Price the direct route with its own failures and review obligation. A warm parent may already have read the files a new worker needs to process. With only one or two examples, use the individual outcomes and avoid a precise forecast.
 
-High is not universally sufficient; XHigh/Max is not universally more efficient.
-Treat unsupported effort or uncertain mapping as a reason for direct execution,
-not an invitation to silently substitute. Claude and GPT-6.1 require future
-paired solver evaluations before numerical claims.
-
-## Minimal receipt
-
-Report selected shape, rationale, requested/served model and effort (or
-unverified identity), owned unit, actual verification outcome, repair status and
-resource cleanup. Include whole-workflow usage/cost only when real receipts make
-it possible. Cached input is a subset of input, reasoning output a subset of
-output—never count either twice.
+For a one-off task, choose the simplest route that can prove completion. If a separate reviewer is mandatory, include it on both sides. If a file must change, an untouched starter and a confident completion message do not earn acceptance. A verified no-change review is a different task and can legitimately finish without a diff.

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="362" viewBox="0 0 760 362" role="img" aria-labelledby="title desc">
+  <title id="title">Cost and correctness across six coding tasks</title>
+  <desc id="desc">Each model has two bars. The first is the original owner alone. The second includes a fresh Sol repair when the stronger check rejected the result. Labels give total estimated Standard credits and tasks accepted. The README includes the figures as a table.</desc>
+  <style>text{font-family:system-ui,sans-serif;fill:#153731}.title{font-size:23px;font-weight:700}.legend,.head{font-size:13px}.head{font-weight:650}.model{font-size:16px;font-weight:650}.number{font-size:15px;font-variant-numeric:tabular-nums}</style>
+  <rect width="760" height="362" rx="16" fill="#f7faf8"/>
+  <text x="26" y="38" class="title">Cost and acceptance on six coding tasks</text>
+  <rect x="27" y="57" width="16" height="12" rx="2" fill="#d2e4e2"/><text x="51" y="68" class="legend">Owner alone</text>
+  <rect x="177" y="57" width="16" height="12" rx="2" fill="#197364"/><text x="201" y="68" class="legend">Owner + repair when the check failed</text>
+  <path d="M26 87H730" stroke="#c5d7d1"/>
+  <text x="26" y="115" class="head">Owner</text><text x="525" y="115" class="head">Est. credits</text><text x="642" y="115" class="head">Accepted</text>
+<text x="26" y="161" class="model">Luna Max</text><rect x="177" y="139" width="21.62" height="14" rx="3" fill="#d2e4e2"/><text x="525" y="151" class="number">0.381</text><text x="642" y="151" class="number">4 / 6</text><rect x="177" y="161" width="135.54" height="14" rx="3" fill="#197364"/><text x="525" y="173" class="number">2.387</text><text x="642" y="173" class="number">6 / 6</text><text x="26" y="235" class="model">Terra High</text><rect x="177" y="213" width="83.64" height="14" rx="3" fill="#d2e4e2"/><text x="525" y="225" class="number">1.473</text><text x="642" y="225" class="number">3 / 6</text><rect x="177" y="235" width="207.53" height="14" rx="3" fill="#197364"/><text x="525" y="247" class="number">3.654</text><text x="642" y="247" class="number">6 / 6</text><text x="26" y="309" class="model">Sol High</text><rect x="177" y="287" width="325.00" height="14" rx="3" fill="#d2e4e2"/><text x="525" y="299" class="number">5.723</text><text x="642" y="299" class="number">6 / 6</text><rect x="177" y="309" width="325.00" height="14" rx="3" fill="#197364"/><text x="525" y="321" class="number">5.723</text><text x="642" y="321" class="number">6 / 6</text>
+</svg>

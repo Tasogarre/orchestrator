@@ -21,10 +21,16 @@ Do not add or change a global profile as an implicit installation step.
 
 Install under `$HOME/.claude/skills/orchestrator` or
 `.claude/skills/orchestrator`, then invoke `/orchestrator`.
-Use the native Agent mechanism's currently supported model and effort controls.
-Choose a supported lower-cost strong owner and capable fresh finisher only when
-the gates justify it; otherwise stay direct. No fixed GPT-to-Claude tier mapping
-is assumed and no Claude cost/quality win is claimed.
+The [session agent definitions](../agents/claude-5.5.json) pin Haiku 5.5 Medium for bounded work, Sonnet 5.5 High for implementation or repair, and Opus 5.5 High for a capable independent finish. From an existing project directory, start a session with the installed definitions:
+
+```bash
+claude --model claude-opus-5-5 --effort high \
+  --agents "$(cat "$HOME/.claude/skills/orchestrator/agents/claude-5.5.json")"
+```
+
+The interactive CLI takes the JSON contents as one argument. Use a compatible version with `--agents` support. Invoke `/orchestrator` with the task, and ask the parent to use the named agent without an overriding model alias. Definitions apply to this session. A Sonnet parent can stay direct when it already has the context. The worker tools allow local verification and scoped edits under the existing permission policy. For blind tests, expose only the guest case tool through the verified test transport.
+
+An organisation allowlist, environment effort override, fallback or Fast setting can change actual execution. Check the effective route in the host and its receipts. For a subscription-only run, confirm an included login and available allowance with overage disabled. Refuse an unverified billing route. [Subagent definitions](https://code.claude.com/docs/en/sub-agents) · [Model configuration](https://code.claude.com/docs/en/model-config) · [Frozen Claude test](claude-confirmation.md)
 
 ## OpenClaw
 
@@ -40,20 +46,9 @@ Install under `$HOME/.agents/skills/orchestrator` and expose `$HOME/.agents/skil
 through Antigravity's `skills.json` (both standalone `~/.gemini/config/skills.json`
 and T3 Code's Antigravity provider config when active).
 
-- **Native Orchestrator models (`Orchestrator (Neon / Carbon / Argon)`):**
-  Antigravity's Orchestrator models natively separate planning (`enter_plan_mode` /
-  `exit_plan_mode`) from faster execution inside one turn. Keep single coherent
-  units direct/inline — never add a worker + finisher subagent pair solely for cost.
-  Use `invoke_subagent` (`research` with `Model: flash` or `flash_lite`) for
-  bounded parallel read-only exploration, `invoke_subagent` (`self`, `Model: flash`
-  for `mid` or `pro`/`inherit` for `high`) for multi-unit parallel worktree swarms,
-  or T3 Code `delegate_task` when a cross-provider model or isolated worktree is needed.
-- **Single-model Antigravity (`Gemini 4 Neon / Carbon / Hydrogen`):**
-  Apply the standard automatic ownership gates using `invoke_subagent` (`flash_lite`,
-  `flash`, `pro`) when exposed, or stay direct when isolation or finishing is unsupported.
-- **T3 Code cross-provider delegation:** Call `orchestrator_capabilities` once per
-  thread before the first `delegate_task`, pass exact `providerInstanceId`, `model`,
-  and `options`, and never poll running delegates.
+Inspect the active mode and the effective planner, executor and thinking levels. Antigravity can pair a planner and executor in one conversation. Depending on plan, planners include Gemini 4 Neon, Gemini 4 Carbon and Claude Opus 5.5. Executors include Gemini 4 Hydrogen, Gemini 4 Neon and Claude Sonnet 5.5. Check the actual choices in the model picker or with `agy models`. Configure per-role effort within the Orchestrator picker. With Neon on both sides at equal effort, it runs directly. For a genuine built-in pair, let it handle one coherent unit. Apply the ordinary ownership rules in single-model mode. Separate research or disjoint implementation can still warrant an explicitly authorised child. [Google model guidance](https://antigravity.google/docs/models/)
+
+T3 Code can route across providers and isolate worktrees when its exposed delegation schema supports them. Use the exact catalogue identifiers, follow the returned handoff instructions and account for all child stages.
 
 For all hosts, a new user or machine needs the relevant CLI/harness, model access
 and credentials established separately. No credentials, personal workspace
