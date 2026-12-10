@@ -5,9 +5,9 @@ Run from the skill checkout:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 python3 scripts/run_codex_agent.py --help
-python3 scripts/run_codex_agent.py run --role worker --effort max \
+python3 scripts/run_codex_agent.py run --role worker --effort max --service-tier default \
   --cwd . --prompt "Offline routing check only." --dry-run
-python3 scripts/run_codex_agent.py run --role complex-worker \
+python3 scripts/run_codex_agent.py run --role complex-worker --service-tier default \
   --cwd . --prompt "Offline finisher check only." --dry-run
 ```
 
@@ -25,3 +25,9 @@ Optional: `python3 scripts/run_codex_agent.py doctor --cwd .` exercises default
 route plumbing but **starts paid model calls**. Obtain appropriate authority
 and budget before running it. It does not test the Max lane or prove benchmark
 quality, and is never an automatic installation prerequisite.
+
+## Check the installed routing contract
+
+Inspect three outcomes in the offline suite. The Terra preset requests the exact model and effort. An explicit Standard tier appears once in the underlying command. A missing executable or colliding output paths produces an error receipt that still identifies the requested tier. The collision test also verifies that no child process starts.
+
+For Claude, the suite checks the versioned IDs, role-specific effort, allowed tools, frozen definition hash and matched 108-workflow schedule. It makes zero Claude calls. Confirm effective settings and model access separately before a live study. [Claude confirmation test](claude-confirmation.md)

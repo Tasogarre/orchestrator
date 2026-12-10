@@ -1,6 +1,6 @@
-# Final findings and their limits
+# September GPT-6 findings and their limits
 
-The strongest retained final tactic was one coherent GPT-6 Luna Max owner
+In the September study, the strongest retained final tactic was one coherent GPT-6 Luna Max owner
 followed by a fresh GPT-6 Sol High finish-and-repair pass. On two bounded tasks,
 it reduced estimated API cost by **30.7–34.8%** against fresh GPT-6 Sol High
 direct controls, with equal final **100/100** quality scores. It took
@@ -52,8 +52,7 @@ frozen 2026-09-23 rate table and recorded cache mix. This is not a Codex Pro
 subscription charge or a current-price quote. Cost comparisons are sensitive to
 provider rates, cache accounting and actual model identity.
 
-[Public aggregate data](../docs/results.json) contains the final two diagnostics
-and aggregate accounting only. Raw private traces and intermediate experiments
+[Public aggregate data](../docs/results.json) includes the original two diagnostics and historical accounting. The December study has a separate entry and price basis. Raw private traces and intermediate experiments
 are deliberately not distributed. Consequently, this public summary alone is
 not a fully independently reproducible benchmark release.
 
@@ -70,6 +69,4 @@ evaluation environment, so not every upstream root fixture was exercised.
 The automatic policy's offline tests check packaging and runner contracts, not
 new comparative performance.
 
-Measured solver evidence is primarily GPT-6. **Claude-family and GPT-6.1 solver
-evaluations are backlogged and unmeasured**, even if those models can host the
-skill today. Do not apply GPT-6 numerical savings to them.
+For December GPT-6.2 Sol, GPT-6.1 Terra and Luna results, see the [subscription study](subscription-study.md). Claude 5.5 has a [frozen protocol](claude-confirmation.md) and zero live observations here.

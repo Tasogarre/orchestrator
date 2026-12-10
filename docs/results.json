@@ -1,7 +1,7 @@
 {
   "schema": "orchestrator-final-insights/v1",
-  "as_of": "2026-09-30",
-  "scope": "Two selected final coherent-owner workflow diagnostics, not executions of the shipping automatic-routing skill text. Not an overall study effect or a general savings guarantee.",
+  "as_of": "2026-12-10",
+  "scope": "The top-level results and research_and_testing fields describe the September GPT-6 study. december_2026 is a separate subscription study, with its own receipts and price basis. Do not add overlapping arm subtotals.",
   "implementation": {
     "treatment": "gpt-6-luna/max",
     "direct": "gpt-6-sol/high",
@@ -75,5 +75,563 @@
     "Automatic shipping-policy performance",
     "Claude-family solver performance",
     "GPT-6.1 solver performance"
-  ]
+  ],
+  "historical_diagnostics_as_of": "2026-09-30",
+  "december_2026": {
+    "date": "2026-12-10",
+    "speed": "Standard requested and acknowledged by the harness; independent billing tier unavailable",
+    "billing": "ChatGPT Pro included allowance; estimates use Codex Standard credits per million on study date. Per-arm quota debits unavailable.",
+    "rates_input_cached_output": {
+      "gpt-6.1-terra": [
+        25,
+        1.25,
+        125
+      ],
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ],
+      "gpt-6.2-sol": [
+        50,
+        2.5,
+        250
+      ]
+    },
+    "limits": "One serial draw per model/task unless labelled as a selected-task rerun. Small synthetic tasks, one repeated public repository feature, six generated screenshots. Model-stage seconds include the broker and tool round trips; shared orchestration, grading, VM operations and main chat excluded from arm price.",
+    "direct_coding": {
+      "luna": {
+        "accepted": 4,
+        "attempted": 6,
+        "credits": 0.3807075,
+        "cold_credits": 0.6355875,
+        "seconds": 235.918,
+        "input": 204950,
+        "cached_input": 113280,
+        "output": 9857,
+        "total_tokens": 214807,
+        "stages": 6,
+        "hidden_passes": 698,
+        "hidden_examples": 790
+      },
+      "terra": {
+        "accepted": 3,
+        "attempted": 6,
+        "credits": 1.472745,
+        "cold_credits": 3.910825,
+        "seconds": 84.024,
+        "input": 144373,
+        "cached_input": 102656,
+        "output": 2412,
+        "total_tokens": 146785,
+        "stages": 6,
+        "hidden_passes": 681,
+        "hidden_examples": 790
+      },
+      "sol": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 5.7228,
+        "cold_credits": 12.4108,
+        "seconds": 170.055,
+        "input": 220136,
+        "cached_input": 140800,
+        "output": 5616,
+        "total_tokens": 225752,
+        "stages": 6,
+        "hidden_passes": 790,
+        "hidden_examples": 790
+      }
+    },
+    "equal_finish_reservations": {
+      "luna": {
+        "accepted": 1,
+        "attempted": 1,
+        "credits": 1.4057355,
+        "cold_credits": 2.2246475,
+        "seconds": 51.855,
+        "input": 67099,
+        "cached_input": 29312,
+        "output": 2064,
+        "total_tokens": 69163,
+        "stages": 2
+      },
+      "terra": {
+        "accepted": 1,
+        "attempted": 1,
+        "credits": 1.52809,
+        "cold_credits": 2.84745,
+        "seconds": 47.527,
+        "input": 63922,
+        "cached_input": 34432,
+        "output": 1547,
+        "total_tokens": 65469,
+        "stages": 2
+      },
+      "sol": {
+        "accepted": 1,
+        "attempted": 1,
+        "credits": 2.10284,
+        "cold_credits": 4.1214,
+        "seconds": 51.825,
+        "input": 73473,
+        "cached_input": 42496,
+        "output": 1791,
+        "total_tokens": 75264,
+        "stages": 2
+      }
+    },
+    "direct_repository": {
+      "luna": {
+        "accepted": 0,
+        "attempted": 1,
+        "credits": 0.505001,
+        "cold_credits": 1.552745,
+        "seconds": 311.406,
+        "input": 547933,
+        "cached_input": 465664,
+        "output": 14633,
+        "total_tokens": 562566,
+        "stages": 1,
+        "behaviour_passed": false,
+        "checks": {
+          "original": true,
+          "submitted": true,
+          "contract": true,
+          "extra": true,
+          "cli_edges": false,
+          "scope": true
+        }
+      },
+      "terra": {
+        "accepted": 0,
+        "attempted": 1,
+        "credits": 1.710705,
+        "cold_credits": 5.428625,
+        "seconds": 105.148,
+        "input": 193930,
+        "cached_input": 156544,
+        "output": 4643,
+        "total_tokens": 198573,
+        "stages": 1,
+        "behaviour_passed": false,
+        "checks": {
+          "original": true,
+          "submitted": true,
+          "contract": true,
+          "extra": true,
+          "cli_edges": false,
+          "scope": false
+        }
+      },
+      "sol": {
+        "accepted": 0,
+        "attempted": 1,
+        "credits": 6.89162,
+        "cold_credits": 20.9121,
+        "seconds": 205.64,
+        "input": 374432,
+        "cached_input": 295168,
+        "output": 8762,
+        "total_tokens": 383194,
+        "stages": 1,
+        "behaviour_passed": false,
+        "checks": {
+          "original": true,
+          "submitted": true,
+          "contract": true,
+          "extra": true,
+          "cli_edges": false,
+          "scope": false
+        }
+      }
+    },
+    "equal_finish_repository": {
+      "luna": {
+        "accepted": 1,
+        "attempted": 1,
+        "credits": 5.353781,
+        "cold_credits": 23.723445,
+        "seconds": 505.013,
+        "input": 948797,
+        "cached_input": 830336,
+        "output": 23143,
+        "total_tokens": 971940,
+        "stages": 2,
+        "behaviour_passed": true,
+        "checks": {
+          "original": true,
+          "submitted": true,
+          "contract": true,
+          "extra": true,
+          "cli_edges": true,
+          "scope": true
+        }
+      },
+      "terra": {
+        "accepted": 0,
+        "attempted": 1,
+        "credits": 5.840825,
+        "cold_credits": 24.278425,
+        "seconds": 291.538,
+        "input": 539681,
+        "cached_input": 466432,
+        "output": 10892,
+        "total_tokens": 550573,
+        "stages": 2,
+        "behaviour_passed": true,
+        "checks": {
+          "original": true,
+          "submitted": true,
+          "contract": true,
+          "extra": true,
+          "cli_edges": true,
+          "scope": false
+        }
+      },
+      "sol": {
+        "accepted": 0,
+        "attempted": 1,
+        "credits": 12.39082,
+        "cold_credits": 36.2609,
+        "seconds": 355.755,
+        "input": 648498,
+        "cached_input": 502528,
+        "output": 15344,
+        "total_tokens": 663842,
+        "stages": 2,
+        "behaviour_passed": true,
+        "checks": {
+          "original": true,
+          "submitted": true,
+          "contract": true,
+          "extra": true,
+          "cli_edges": true,
+          "scope": false
+        }
+      }
+    },
+    "policy_pairs": {
+      "Sensor revisions": {
+        "candidate": {
+          "route": "DIRECT",
+          "first_gate": true,
+          "finish": false,
+          "final_gate": true,
+          "accepted": 1,
+          "attempted": 1,
+          "credits": 1.20976,
+          "cold_credits": 1.988,
+          "seconds": 26.343,
+          "input": 34825,
+          "cached_input": 16384,
+          "output": 987,
+          "total_tokens": 35812,
+          "stages": 1
+        },
+        "current": {
+          "route": "DIRECT",
+          "first_gate": true,
+          "finish": false,
+          "final_gate": true,
+          "accepted": 1,
+          "attempted": 1,
+          "credits": 0.66914,
+          "cold_credits": 1.9581,
+          "seconds": 20.66,
+          "input": 35772,
+          "cached_input": 27136,
+          "output": 678,
+          "total_tokens": 36450,
+          "stages": 1
+        }
+      },
+      "Runner service tier": {
+        "candidate": {
+          "route": "LUNA",
+          "first_gate": false,
+          "finish": true,
+          "final_gate": true,
+          "accepted": 1,
+          "attempted": 1,
+          "credits": 7.0547045,
+          "cold_credits": 24.6959525,
+          "seconds": 329.489,
+          "input": 517007,
+          "cached_input": 419072,
+          "output": 13957,
+          "total_tokens": 530964,
+          "stages": 3
+        },
+        "current": {
+          "route": "LUNA",
+          "first_gate": false,
+          "finish": true,
+          "final_gate": true,
+          "accepted": 1,
+          "attempted": 1,
+          "credits": 7.8033675,
+          "cold_credits": 26.8011275,
+          "seconds": 367.533,
+          "input": 785741,
+          "cached_input": 602368,
+          "output": 16471,
+          "total_tokens": 802212,
+          "stages": 3
+        }
+      },
+      "Stable priority queue": {
+        "candidate": {
+          "route": "DIRECT",
+          "first_gate": true,
+          "finish": false,
+          "final_gate": true,
+          "accepted": 1,
+          "attempted": 1,
+          "credits": 0.77649,
+          "cold_credits": 2.46065,
+          "seconds": 26.606,
+          "input": 44608,
+          "cached_input": 35456,
+          "output": 921,
+          "total_tokens": 45529,
+          "stages": 1
+        },
+        "current": {
+          "route": "DIRECT",
+          "first_gate": true,
+          "finish": false,
+          "final_gate": true,
+          "accepted": 1,
+          "attempted": 1,
+          "credits": 1.12819,
+          "cold_credits": 1.99155,
+          "seconds": 20.355,
+          "input": 36891,
+          "cached_input": 18176,
+          "output": 588,
+          "total_tokens": 37479,
+          "stages": 1
+        }
+      }
+    },
+    "visual": {
+      "luna": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 0.1499605,
+        "cold_credits": 0.2317525,
+        "seconds": 60.794,
+        "input": 84876,
+        "cached_input": 36352,
+        "output": 1565,
+        "total_tokens": 86441,
+        "stages": 6,
+        "by_case": {
+          "table1": true,
+          "chart1": true,
+          "schedule1": true,
+          "table2": true,
+          "chart2": true,
+          "schedule2": true
+        }
+      },
+      "terra": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 0.50292,
+        "cold_credits": 2.181,
+        "seconds": 37.742,
+        "input": 84730,
+        "cached_input": 70656,
+        "output": 502,
+        "total_tokens": 85232,
+        "stages": 6,
+        "by_case": {
+          "table1": true,
+          "chart1": true,
+          "schedule1": true,
+          "table2": true,
+          "chart2": true,
+          "schedule2": true
+        }
+      },
+      "sol": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 2.7927,
+        "cold_credits": 4.4039,
+        "seconds": 36.996,
+        "input": 85678,
+        "cached_input": 33920,
+        "output": 480,
+        "total_tokens": 86158,
+        "stages": 6,
+        "by_case": {
+          "table1": true,
+          "chart1": true,
+          "schedule1": true,
+          "table2": true,
+          "chart2": true,
+          "schedule2": true
+        }
+      }
+    },
+    "explicit_probe_selected_rerun": {
+      "luna": {
+        "accepted": 3,
+        "attempted": 3,
+        "credits": 0.229164,
+        "cold_credits": 0.3651,
+        "seconds": 118.13,
+        "input": 120535,
+        "cached_input": 60416,
+        "output": 5101,
+        "total_tokens": 125636,
+        "stages": 3,
+        "original_passes_same_tasks": 1
+      },
+      "terra": {
+        "accepted": 3,
+        "attempted": 3,
+        "credits": 0.98216,
+        "cold_credits": 2.5964,
+        "seconds": 44.418,
+        "input": 97996,
+        "cached_input": 67968,
+        "output": 1172,
+        "total_tokens": 99168,
+        "stages": 3,
+        "original_passes_same_tasks": 0
+      },
+      "sol": {
+        "accepted": 3,
+        "attempted": 3,
+        "credits": 2.83707,
+        "cold_credits": 6.97755,
+        "seconds": 84.27,
+        "input": 125586,
+        "cached_input": 87168,
+        "output": 2793,
+        "total_tokens": 128379,
+        "stages": 3,
+        "original_passes_same_tasks": 3
+      }
+    },
+    "conditional_repair_replay": {
+      "luna": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 2.3866875,
+        "cold_credits": 4.9458875,
+        "seconds": 283.573,
+        "input": 284071,
+        "cached_input": 161792,
+        "output": 11274,
+        "total_tokens": 295345,
+        "stages": 8,
+        "fresh_repairs": 2
+      },
+      "terra": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 3.654395,
+        "cold_credits": 9.618875,
+        "seconds": 154.635,
+        "input": 247654,
+        "cached_input": 176896,
+        "output": 4588,
+        "total_tokens": 252242,
+        "stages": 9,
+        "fresh_repairs": 3
+      },
+      "sol": {
+        "accepted": 6,
+        "attempted": 6,
+        "credits": 5.7228,
+        "cold_credits": 12.4108,
+        "seconds": 170.055,
+        "input": 220136,
+        "cached_input": 140800,
+        "output": 5616,
+        "total_tokens": 225752,
+        "stages": 6,
+        "fresh_repairs": 0
+      }
+    },
+    "policy_totals": {
+      "current": {
+        "accepted": 3,
+        "attempted": 3,
+        "credits": 9.6006975,
+        "cold_credits": 30.7507775,
+        "seconds": 408.548,
+        "stages": 5,
+        "input": 858404,
+        "cached_input": 647680,
+        "output": 17737,
+        "total_tokens": 876141
+      },
+      "candidate": {
+        "accepted": 3,
+        "attempted": 3,
+        "credits": 9.0409545,
+        "cold_credits": 29.1446025,
+        "seconds": 382.438,
+        "stages": 5,
+        "input": 596440,
+        "cached_input": 470912,
+        "output": 15865,
+        "total_tokens": 612305
+      }
+    },
+    "gates": {
+      "live_submissions": 21,
+      "correct": 16,
+      "old_false_accepts": 3,
+      "revised_false_accepts": 0,
+      "revised_false_rejects": 0,
+      "designed_mutants": {
+        "submitted": 9,
+        "witnessed_regressions_passing_smoke": 9,
+        "caught_by_stronger_gate": 9
+      },
+      "independent_mutants": {
+        "submitted": 9,
+        "witnessed_regressions_passing_smoke": 9,
+        "caught_by_stronger_gate": 8
+      },
+      "posthoc_sensor_check": {
+        "source": "Added after the independent fault was opened. Used only for supplemental replay and future Claude gate, never to replace the frozen primary grades.",
+        "rejects_previously_missed_fault": true,
+        "correct_live_sensor_submissions_retained": 3
+      }
+    },
+    "repository_scope": "Fixed-owner scorer required README byte equality. The solver contract prohibited edits to policy, research and metrics; it could reasonably be read to permit usage notes. Two different additive usage-only README changes explain the strict failures after finishing. Their functional grades are shown separately. Both policy parents were explicitly told that README was protected before the paired policy runs.",
+    "programme": {
+      "credits": 65.458525,
+      "cold_credits": 195.295165,
+      "seconds": 3050.402,
+      "input": 5091245,
+      "cached_input": 3838464,
+      "output": 120305,
+      "total_tokens": 5211550,
+      "stages": 71,
+      "request_receipts": 390,
+      "stages_by_model": {
+        "gpt-6.2-sol": 35,
+        "gpt-6-luna": 18,
+        "gpt-6.1-terra": 18
+      },
+      "unknown_usage_stages": 0,
+      "scope": "All metered study model stages including qualification, fault author, policy selection and failed deliveries; excludes coordinating conversation and non-model compute."
+    },
+    "commitments": {
+      "predeclared_and_supplemental_protocols_sha256": "c384a11ad70bebe49dfd314773b19f1974d3709c53c661d28f6ec3797cf17810",
+      "locked_grades_sha256": "f629e927a73ac920b38854c9e95505e3aa8fd991f7d6c8525104413d992c6493",
+      "previous_skill_sha256": "31ffe423e13957267855fa88e190396bd936f43daed3915fb823d81523d1bf67",
+      "tested_candidate_sha256": "2e2805410a9ef45a2402476798704810d022b68f146595dcb5ff82aaaca44fb0",
+      "released_skill_sha256": "a8acfc1664015f6bfcd7e2ce8a6478549a3a1142c20b16283c0eab7297bb2499"
+    }
+  }
 }

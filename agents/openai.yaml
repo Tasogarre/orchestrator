@@ -1,5 +1,5 @@
 interface:
   display_name: "Orchestrator"
-  short_description: "Automatic task routing with quality-gated finishing"
+  short_description: "Choose an owner and verify the delivered result"
   brand_color: "#167D71"
-  default_prompt: "Use $orchestrator to choose direct execution or coherent lower-cost ownership with capable finishing for this task."
+  default_prompt: "Use $orchestrator to choose the least costly supported owner, verify the delivered result and arrange an independent finish when required."
