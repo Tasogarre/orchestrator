@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="455" viewBox="0 0 760 455" role="img" aria-labelledby="title desc">
+<title id="title">Thinking effort and total estimated cost on two Claude tasks</title>
+<desc id="desc">Each panel uses its own cost scale. Each bar includes the owner and any required repair. Text gives estimated US dollars and accepted results. The following table gives the same values.</desc>
+<style>text{font-family:system-ui,sans-serif;fill:#153731}.title{font-size:20px;font-weight:700}.note{font-size:12px}.head{font-size:15px;font-weight:700}.cell{font-size:13px;font-variant-numeric:tabular-nums}</style>
+<rect width="760" height="455" rx="14" fill="#f7faf8"/>
+<text x="20" y="31" class="title">What did each thinking setting cost?</text>
+<text x="20" y="52" class="note">Estimated US dollars per delivery, including repairs. Each task has its own scale.</text>
+<text x="20" y="82" class="head">Stable priority queue</text><text x="508" y="82" class="note">Est. cost</text><text x="636" y="82" class="note">Accepted</text>
+<text x="20" y="105" class="cell">Haiku Low</text><rect x="194" y="93" width="7.41" height="14" rx="3" fill="#95b7ab"/><text x="508" y="105" class="cell">&#36;0.00217</text><text x="643" y="105" class="cell">1/1</text>
+<text x="20" y="130" class="cell">Haiku Medium</text><rect x="194" y="118" width="9.21" height="14" rx="3" fill="#197364"/><text x="508" y="130" class="cell">&#36;0.00270</text><text x="643" y="130" class="cell">1/1</text>
+<text x="20" y="155" class="cell">Sonnet Medium</text><rect x="194" y="143" width="108.95" height="14" rx="3" fill="#95b7ab"/><text x="508" y="155" class="cell">&#36;0.03196</text><text x="643" y="155" class="cell">1/1</text>
+<text x="20" y="180" class="cell">Sonnet High</text><rect x="194" y="168" width="132.73" height="14" rx="3" fill="#197364"/><text x="508" y="180" class="cell">&#36;0.03894</text><text x="643" y="180" class="cell">1/1</text>
+<text x="20" y="205" class="cell">Opus Medium</text><rect x="194" y="193" width="197.28" height="14" rx="3" fill="#95b7ab"/><text x="508" y="205" class="cell">&#36;0.05787</text><text x="643" y="205" class="cell">1/1</text>
+<text x="20" y="230" class="cell">Opus High</text><rect x="194" y="218" width="280.0" height="14" rx="3" fill="#197364"/><text x="508" y="230" class="cell">&#36;0.08214</text><text x="643" y="230" class="cell">1/1</text>
+<text x="20" y="274" class="head">Runner dependencies</text><text x="508" y="274" class="note">Est. cost</text><text x="636" y="274" class="note">Accepted</text>
+<text x="20" y="297" class="cell">Haiku Low</text><rect x="194" y="285" width="8.69" height="14" rx="3" fill="#95b7ab"/><text x="508" y="297" class="cell">&#36;0.01795</text><text x="643" y="297" class="cell">1/1</text>
+<text x="20" y="322" class="cell">Haiku Medium</text><rect x="194" y="310" width="11.81" height="14" rx="3" fill="#197364"/><text x="508" y="322" class="cell">&#36;0.02439</text><text x="643" y="322" class="cell">1/1</text>
+<text x="20" y="347" class="cell">Sonnet Medium</text><rect x="194" y="335" width="100.4" height="14" rx="3" fill="#95b7ab"/><text x="508" y="347" class="cell">&#36;0.20739</text><text x="643" y="347" class="cell">1/1</text>
+<text x="20" y="372" class="cell">Sonnet High</text><rect x="194" y="360" width="114.9" height="14" rx="3" fill="#197364"/><text x="508" y="372" class="cell">&#36;0.23734</text><text x="643" y="372" class="cell">1/1</text>
+<text x="20" y="397" class="cell">Opus Medium</text><rect x="194" y="385" width="243.52" height="14" rx="3" fill="#95b7ab"/><text x="508" y="397" class="cell">&#36;0.50304</text><text x="643" y="397" class="cell">1/1</text>
+<text x="20" y="422" class="cell">Opus High</text><rect x="194" y="410" width="280.0" height="14" rx="3" fill="#197364"/><text x="508" y="422" class="cell">&#36;0.57838</text><text x="643" y="422" class="cell">1/1</text>
+</svg>

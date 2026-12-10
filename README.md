@@ -39,7 +39,7 @@ The parent already has the context. Opening a cheaper model, briefing it and ask
 
 ## What we measured
 
-**The stronger checks made a difference. The revised routing text has yet to demonstrate a reliable saving.** On 21 sealed coding submissions the earlier checks accepted three defective results. The stronger checks rejected all five defective submissions and kept all 16 correct ones. They also caught eight of nine independently designed faults that passed the ordinary examples.
+**The stronger checks caught defects. The revised GPT routing text has yet to demonstrate a reliable saving.** On 21 sealed coding submissions the earlier checks accepted three defective results. The stronger checks rejected all five defective submissions and kept all 16 correct ones. They also caught eight of nine independently designed faults that passed the ordinary examples.
 
 ![Total estimated credits and tasks accepted for Luna, Terra and Sol, before and after conditional repair. Full values follow.](assets/december-coding.svg)
 
@@ -92,7 +92,11 @@ claude --model claude-opus-5-5 --effort high \
   --agents "$(cat "$HOME/.claude/skills/orchestrator/agents/claude-5.5.json")"
 ```
 
-This configures the options for that session. Claude cost and performance are unmeasured. The frozen confirmation test compares the skill with all three direct owners on nine tasks, with matched review and failure handling. [Claude host setup](references/hosts.md) · [Test protocol and decision rule](references/claude-confirmation.md)
+**For similar coding work, start with Sonnet High when every delivery has to pass.** Across nine tasks run three times, Sonnet delivered **27/27** for **$5.08** in estimated usage, including required reviews and repairs. The Opus routing parent delivered **27/27 for $10.16**. Direct Opus delivered 25/27 for $9.12. Haiku Medium cost the least at $3.12 and passed 26/27, including all 18 bounded transformations. These are Standard API-rate equivalents from a subscription-only run on 10 December 2026.
+
+The parent implemented all 27 tasks itself. On the nine runs where the harness promised a fresh review, the parent also hired its own Opus reviewer. The skill now asks who owns that review so it gets scheduled once. The revised wording has yet to be tested.
+
+All 12 thinking-level runs passed without repair. Haiku Low, Sonnet Medium and Opus Medium each cost less than the higher setting on both tasks. Each setting had one draw per task, so the configured effort levels stay in place. [Study, costs and chart](references/claude-subscription-study.md) · [Frozen protocol](references/claude-confirmation.md) · [Claude host setup](references/hosts.md)
 
 ### Verify and update
 

@@ -69,4 +69,4 @@ evaluation environment, so not every upstream root fixture was exercised.
 The automatic policy's offline tests check packaging and runner contracts, not
 new comparative performance.
 
-For December GPT-6.2 Sol, GPT-6.1 Terra and Luna results, see the [subscription study](subscription-study.md). Claude 5.5 has a [frozen protocol](claude-confirmation.md) and zero live observations here.
+For December GPT-6.2 Sol, GPT-6.1 Terra and Luna results, see the [subscription study](subscription-study.md). See the separate [Claude 5.5 subscription study](claude-subscription-study.md) and its [frozen protocol](claude-confirmation.md).
