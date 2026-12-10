@@ -21,7 +21,8 @@ jobs:
           persist-credentials: false
       - name: Offline package and runner contracts
         run: PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
-      - name: Dry-run Max and capable finishing
+      - name: Dry-run Standard-speed Codex routes
         run: |
-          python3 scripts/run_codex_agent.py run --role worker --effort max --cwd . --prompt "Offline check only." --dry-run
-          python3 scripts/run_codex_agent.py run --role complex-worker --cwd . --prompt "Offline finisher check only." --dry-run
+          python3 scripts/run_codex_agent.py run --role worker --effort max --service-tier default --cwd . --prompt "Offline check only." --dry-run
+          python3 scripts/run_codex_agent.py run --role complex-worker --service-tier default --cwd . --prompt "Offline finisher check only." --dry-run
+          python3 scripts/run_codex_agent.py run --role terra-worker --service-tier default --cwd . --prompt "Offline Terra check only." --dry-run

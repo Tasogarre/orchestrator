@@ -1,15 +1,15 @@
 {
-  "protocol": "claude-5.5-confirmation-v1",
+  "protocol": "claude-5.5-confirmation-v1.1",
   "status": "frozen, no live Claude observations",
   "role_definitions_sha256": "3e6e464c891f9d9f11653f0d1728a1fc47f925792f239123b3abf24e3d1f520b",
   "cases": {
     "Reservation conflicts": "2d0f20aeb209a34e4a0e7195023d622524915bf1237811e650d4859159c0c865",
-    "Sensor revisions": "d96630b0a668df8666438a655ee94e79dde2c7e1a22798b70647632cfd1be142",
+    "Sensor revisions": "d80f5fc56c4af8e9cda9522c3a3aca0c7d3a6f5e266e9bf0d884ecc3a7e3ff84",
     "Billing windows": "aa95fd0b90cea18e6a053ab8bcde6d441d194a57507a4119f4f49def9295a576",
     "Stable priority queue": "86b902f3e465f8310877b9f15c536de1e2ee8fa7e354befe34b51d27f2c5f2f8",
     "Ranked ballots": "eb2bd178b5d5844d9ea291f7dbdb32a3340024e6b98670232f24e5d4cbcf9a22",
     "Parent graph": "8c281485d906b61d3917ffdb795cde871944abf88510d48c71cedc9becb331c5",
-    "Runner service tier": "dd651c7ad48823bdb3aae79cbd2978acea8a6e8b36b1717346944527fd27a20e",
+    "Runner service tier": "2005aec75b7946a2a67ff1d6736b168aab2b4de6b77b9d46dc4cbd6a9fb2f9bc",
     "Runner dependencies": "b4302c784a81f6eef7fd430d439dfef7ce03e563e18a97f63ad6ffb542c46250",
     "Four-format ledger": "5da95bb66a8bbbecc0f84b37979294de25920c6fe4cd2e9a91de8d18fad4b67b"
   },

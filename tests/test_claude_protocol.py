@@ -2,6 +2,9 @@
 
 import hashlib
 import json
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 import unittest
 
@@ -24,6 +27,16 @@ class ClaudeProtocolTests(unittest.TestCase):
         protocol = json.loads((ROOT / "docs/claude-confirmation.json").read_bytes())
         self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(),
                          protocol["role_definitions_sha256"])
+
+    def test_panel_verifier_rejects_an_unrecognised_packet(self):
+        with tempfile.TemporaryDirectory() as path:
+            case = Path(path) / "case"
+            case.mkdir()
+            (case / "TASK.md").write_text("Different bytes")
+            proc = subprocess.run([sys.executable, str(ROOT / "scripts/verify_claude_panel.py"), path],
+                                  text=True, capture_output=True, check=False)
+        self.assertEqual(proc.returncode, 1)
+        self.assertIn("case packet mismatch", proc.stderr)
 
     def test_matched_blocks_and_finishing_obligations(self):
         protocol = json.loads((ROOT / "docs/claude-confirmation.json").read_bytes())

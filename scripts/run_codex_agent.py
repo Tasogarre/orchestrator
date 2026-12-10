@@ -118,6 +118,11 @@ class Task:
     service_tier: str | None = None
 
 
+def validate_service_tier(value: str | None) -> None:
+    if value is not None and value not in ("default", "priority"):
+        raise ValueError("service_tier must be default, priority or null")
+
+
 def toml_string(value: str) -> str:
     return json.dumps(value)
 
@@ -146,8 +151,7 @@ def resolve_task(raw: dict[str, Any], default_timeout: int = 1800) -> Task:
     if effort not in ALLOWED_EFFORTS:
         raise ValueError(f"unsupported reasoning effort: {effort}")
     service_tier = raw.get("service_tier")
-    if service_tier is not None and service_tier not in ("default", "priority"):
-        raise ValueError("service_tier must be default, priority or null")
+    validate_service_tier(service_tier)
     sandbox = str(raw.get("sandbox") or preset.sandbox)
     if sandbox not in ALLOWED_SANDBOXES:
         raise ValueError(f"unsupported sandbox: {sandbox}")
@@ -187,6 +191,7 @@ def full_prompt(task: Task) -> str:
 
 
 def command_for(task: Task, output_path: str) -> list[str]:
+    validate_service_tier(task.service_tier)
     command = [
         "codex",
         "exec",

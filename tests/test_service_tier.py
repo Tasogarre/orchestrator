@@ -35,6 +35,14 @@ class ServiceTierTests(unittest.TestCase):
                     del cmd[i - 1:i + 1]
                 self.assertEqual(cmd, baseline)
 
+    def test_programmatic_task_cannot_launch_an_invalid_tier(self):
+        task = runner.resolve_task({"role": "worker", "cwd": ".", "prompt": "offline"})
+        task.service_tier = "unsupported"
+        with patch.object(runner.subprocess, "Popen") as launch:
+            with self.assertRaisesRegex(ValueError, "service_tier"):
+                runner.execute(task)
+            launch.assert_not_called()
+
     def test_single_cli_failures_retain_the_request(self):
         with tempfile.TemporaryDirectory() as d:
             argv = ["run", "--cwd", d, "--role", "terra-worker", "--prompt", "offline"]
