@@ -4,7 +4,7 @@ description: >-
   Automatically choose direct execution or a coherent lower-cost implementation
   owner with capable finishing. Use for multi-model task routing, planning,
   delegation, parallel research, and quality-gated delivery in Codex, Claude Code,
-  or OpenClaw. Optimise whole-workflow cost without weakening task acceptance.
+  Antigravity, T3 Code, or OpenClaw. Optimise whole-workflow cost without weakening task acceptance.
 ---
 
 # Orchestrator
@@ -39,6 +39,16 @@ runtime support or uncertain economics also favour direct. Direct means the
 capable current session owns implementation; it may still use a bounded reader
 or an independently required review. If the current model is insufficient,
 request a supported capable owner rather than pretending routing creates ability.
+
+**Native dual-model orchestrators short-circuit single-unit delegation.** When
+running on a harness model that already splits Plan → Execute → Verify natively
+(such as Antigravity's `Orchestrator (Neon / Carbon / Argon)`), treat single
+coherent implementation units as direct/inline by default. Do not spawn a
+separate cheaper worker + finisher subagent pair solely to save cost: native
+plan/execute already provides that tiering without double-orchestration cold
+starts or cache loss. In that environment, delegate only for bounded read-only
+discovery, genuine multi-unit disjoint parallel worktree swarms, or explicit
+cross-provider verification.
 
 **Automatically use one coherent Max owner plus capable finishing** when all
 these conditions are supported by evidence:
