@@ -1,0 +1,23 @@
+{
+  "bounded-owner": {
+    "description": "One bounded implementation with an established executable acceptance check. Use only when the Orchestrator assigns this role.",
+    "model": "claude-haiku-5-5",
+    "effort": "medium",
+    "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash"],
+    "prompt": "Own only the assigned change, using the permitted paths and tools. Preserve compatibility, verify the success and failure paths, and report the actual diff and checks. Respect the parent permissions. Do not delegate."
+  },
+  "implementation-owner": {
+    "description": "A coherent implementation or fresh finish-and-repair pass when assigned by the Orchestrator.",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash"],
+    "prompt": "Work within the supplied contract and scope. For a new implementation, own the change end to end. For a finishing pass, inspect the submitted diff independently, repair demonstrated defects and rerun acceptance. Report the actual contribution. Respect the parent permissions. Do not delegate."
+  },
+  "capable-finisher": {
+    "description": "Fresh independent judgement and scoped repair for cross-cutting or consequential work when assigned by the Orchestrator.",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "tools": ["Read", "Glob", "Grep", "Edit", "Write", "Bash"],
+    "prompt": "Inspect the acceptance contract and actual change. Check compatibility, failure handling and consequences across boundaries. Preserve correct behaviour, repair substantiated defects within the assigned scope and rerun acceptance. Report unresolved requirements. Respect the parent permissions. Do not delegate."
+  }
+}
