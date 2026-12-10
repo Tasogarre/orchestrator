@@ -19,7 +19,7 @@ from dataclasses import asdict, dataclass
 from typing import Any
 
 
-SOL_MODEL = os.environ.get("CODEX_ORCHESTRATOR_SOL_MODEL", "gpt-6-sol")
+SOL_MODEL = os.environ.get("CODEX_ORCHESTRATOR_SOL_MODEL", "gpt-6.2-sol")
 LUNA_MODEL = os.environ.get("CODEX_ORCHESTRATOR_LUNA_MODEL", "gpt-6-luna")
 
 
@@ -36,6 +36,7 @@ PRESETS: dict[str, Preset] = {
     "probe": Preset(LUNA_MODEL, "medium", "read-only", "low"),
     "worker": Preset(LUNA_MODEL, "high", "workspace-write", "low"),
     "worker-high": Preset(LUNA_MODEL, "xhigh", "workspace-write", "low"),
+    "terra-worker": Preset("gpt-6.1-terra", "high", "workspace-write", "low"),
     "complex-worker": Preset(SOL_MODEL, "high", "workspace-write", "low"),
     "reviewer": Preset(SOL_MODEL, "high", "read-only", "low"),
     "critical-reviewer": Preset(SOL_MODEL, "xhigh", "read-only", "low"),
@@ -62,6 +63,10 @@ ROLE_GUIDANCE = {
     "worker-high": (
         "Implement the assigned scope thoroughly. Trace relevant edge cases, preserve "
         "unrelated changes, and run the narrowest relevant gates."
+    ),
+    "terra-worker": (
+        "Own the bounded task, inspect the supplied evidence, and verify the result "
+        "through its public entry point. Return any uncertainty to the parent."
     ),
     "complex-worker": (
         "Own the assigned complex implementation while staying inside its explicit boundary. "
@@ -110,6 +115,7 @@ class Task:
     yolo: bool
     output: str | None = None
     log: str | None = None
+    service_tier: str | None = None
 
 
 def toml_string(value: str) -> str:
@@ -139,6 +145,9 @@ def resolve_task(raw: dict[str, Any], default_timeout: int = 1800) -> Task:
     effort = str(raw.get("effort") or preset.effort)
     if effort not in ALLOWED_EFFORTS:
         raise ValueError(f"unsupported reasoning effort: {effort}")
+    service_tier = raw.get("service_tier")
+    if service_tier is not None and service_tier not in ("default", "priority"):
+        raise ValueError("service_tier must be default, priority or null")
     sandbox = str(raw.get("sandbox") or preset.sandbox)
     if sandbox not in ALLOWED_SANDBOXES:
         raise ValueError(f"unsupported sandbox: {sandbox}")
@@ -160,6 +169,7 @@ def resolve_task(raw: dict[str, Any], default_timeout: int = 1800) -> Task:
         prompt=read_prompt(raw.get("prompt"), raw.get("prompt_file")),
         model=str(raw.get("model") or preset.model),
         effort=effort,
+        service_tier=service_tier,
         sandbox=sandbox,
         verbosity=str(raw.get("verbosity") or preset.verbosity),
         timeout=timeout,
@@ -197,6 +207,8 @@ def command_for(task: Task, output_path: str) -> list[str]:
         "-o",
         output_path,
     ]
+    if task.service_tier is not None:
+        command.extend(["-c", f"service_tier={toml_string(task.service_tier)}"])
     if task.yolo:
         command.append("--dangerously-bypass-approvals-and-sandbox")
     else:
@@ -325,6 +337,7 @@ def execute_with_output(task: Task, output_path: str, dry_run: bool,
             "role": task.role,
             "model": task.model,
             "effort": task.effort,
+            "requested_service_tier": task.service_tier,
             "sandbox": "danger-full-access" if task.yolo else task.sandbox,
             "cwd": task.cwd,
             "command": command,
@@ -382,6 +395,7 @@ def execute_with_output(task: Task, output_path: str, dry_run: bool,
         "role": task.role,
         "model": task.model,
         "effort": task.effort,
+        "requested_service_tier": task.service_tier,
         "sandbox": "danger-full-access" if task.yolo else task.sandbox,
         "cwd": task.cwd,
         "exit_code": exit_code,
@@ -471,7 +485,12 @@ def print_json(payload: Any) -> None:
 
 def run_command(args: argparse.Namespace) -> int:
     task = resolve_task(vars(args), args.timeout)
-    result = execute(task, args.dry_run)
+    try:
+        result = execute(task, args.dry_run)
+    except (OSError, ValueError) as exc:
+        print_json({"status": "error", "task_id": task.task_id,
+                    "requested_service_tier": task.service_tier, "errors": [str(exc)]})
+        return 2
     print_json(result)
     return 0 if result["status"] in {"ok", "dry-run"} else 1
 
@@ -491,15 +510,16 @@ def batch_command(args: argparse.Namespace) -> int:
         with ThreadPoolExecutor(max_workers=max_concurrency) as executor:
             futures = {}
             try:
-                futures = {executor.submit(execute, task, False, children): task.task_id
+                futures = {executor.submit(execute, task, False, children): task
                            for task in tasks}
                 for future in as_completed(futures):
-                    task_id = futures[future]
+                    task = futures[future]
                     try:
-                        results_by_id[task_id] = future.result()
+                        results_by_id[task.task_id] = future.result()
                     except Exception as exc:  # preserve the rest of a fan-out on one error
-                        results_by_id[task_id] = {
-                            "status": "error", "task_id": task_id,
+                        results_by_id[task.task_id] = {
+                            "status": "error", "task_id": task.task_id,
+                            "requested_service_tier": task.service_tier,
                             "errors": [f"runner exception: {exc}"],
                         }
             except BaseException:
@@ -569,6 +589,8 @@ def add_task_arguments(parser: argparse.ArgumentParser) -> None:
     prompts.add_argument("--prompt-file")
     parser.add_argument("--id", default=None)
     parser.add_argument("--model")
+    parser.add_argument("--service-tier", choices=("default", "priority"),
+                        help="Request Standard (default) or priority speed for this job")
     parser.add_argument("--effort", choices=sorted(ALLOWED_EFFORTS))
     parser.add_argument("--sandbox", choices=sorted(ALLOWED_SANDBOXES))
     parser.add_argument("--verbosity", choices=["low", "medium", "high"])
