@@ -2,4 +2,4 @@ interface:
   display_name: "Orchestrator"
   short_description: "Choose an owner and verify the delivered result"
   brand_color: "#167D71"
-  default_prompt: "Use $orchestrator to choose the least costly supported owner, verify the delivered result and arrange an independent finish when required."
+  default_prompt: "Use $orchestrator. You own any required review unless the task names a scheduled external reviewer. Put the review owner in each handoff and verify the delivered result."

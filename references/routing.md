@@ -14,6 +14,16 @@ Choose ownership in the current session. A preset selects a worker when the host
 
 Use a write-enabled complex-worker when an independent finisher must repair. A reviewer can report a defect but cannot fix it. An already capable parent can also own the change directly. Terra is a single-owner option for focused work where its capabilities matter, including interpreting visual evidence on a host that accepts images. The bundled runner accepts text prompts. Use an image-capable native interface for screenshot inputs.
 
+For a single job, set `--review-owner`. For batch jobs, set `review_owner` per task. The helper adds the assignment to the prompt sent on stdin, and a dry run shows it in `review_handoff`.
+
+| Value | Use when |
+| --- | --- |
+| `parent` | The parent handles acceptance and arranges any required independent review. |
+| `harness` | An external harness has already booked a fresh GPT-6.2 Sol High finisher. For a different scheduled reviewer, name it directly in the task and omit the flag. |
+| `finisher` | This invocation is the independent review. Use a write-enabled role when a repair is authorised. |
+
+Without an explicit value, the helper honours a review assignment already written in the task. Otherwise it assigns the review to the recipient of a reviewer or critical-reviewer job, and leaves the parent responsible for all other jobs. The flag describes an arrangement made by the caller. The helper launches only the requested job.
+
 ## Offline examples
 
 From the installed skill directory, these commands show exactly what the helper would send. They make no model calls.
