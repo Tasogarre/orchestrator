@@ -11,26 +11,28 @@
 ## How it works
 
 ```mermaid
-flowchart TD
-    accTitle: How Orchestrator chooses and verifies an owner
-    accDescr: The parent may implement or delegate. It accepts only after a qualified check and any required review.
-    A["Plan if needed and name the review owner"] --> B{"Cheaper owner worth the handoff?"}
-    B -->|No| C["Current session implements"]
-    B -->|Yes| D["Worker receives the task and review assignment"]
-    C --> E["Inspect the change and run checks"]
-    D --> E
-    E --> F{"Qualified checks pass and review optional?"}
-    F -->|Yes| H["Sol or Opus confirms from the final evidence"]
-    F -->|No| G["Named owner supplies one fresh finisher"]
-    G --> I{"Ready after final checks?"}
-    I -->|Yes| H
-    I -->|No| J["Diagnose the unmet requirement"]
-    classDef decision fill:#e8f0ed,stroke:#457b70,color:#183a35
+---
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 18
+    padding: 8
+---
+flowchart LR
+    accTitle: How Orchestrator chooses an owner and verifies delivery
+    accDescr: Plan and name the review owner. Implement directly or brief one cheaper worker if the handoff is worthwhile. Sol or Opus confirms from the final evidence. A required review or insufficient checks trigger one fresh finisher. Diagnose any remaining failure.
+    A["Plan and name<br/>the review owner"] -->|Stay direct| B["Parent<br/>implements"]
+    A -->|Handoff pays| C["Brief one<br/>cheaper worker"]
+    B --> D["Inspect work<br/>and run checks"]
+    C --> D
+    D -->|Checks pass,<br/>review optional| E["Sol or Opus<br/>confirms success"]
+    D -->|Review needed| F["One fresh finisher<br/>checks and repairs"]
+    F -->|Recheck passes| E
+    F -->|Still failing| G["Diagnose the<br/>unmet requirement"]
     classDef accepted fill:#176150,stroke:#125342,color:#ffffff
     classDef blocked fill:#fff0d6,stroke:#a7722f,color:#4c3212
-    class B,F,I decision
-    class H accepted
-    class J blocked
+    class E accepted
+    class G blocked
 ```
 
 **Who plans and signs off?** GPT-6.2 Sol High for GPT work and Opus 5.5 High for Claude work. When a task needs a plan, that model makes the consequential decisions itself. A cheaper worker can implement the plan and run checks. Sol or Opus confirms success from the actual submission, the final checks and any required review. When it is already the parent, that confirmation happens in the same session. Use a fresh finisher when independent review is required or the checks leave a material question open.
