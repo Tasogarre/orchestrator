@@ -100,6 +100,12 @@ ALLOWED_EFFORTS = {"none", "minimal", "low", "medium", "high", "xhigh", "max"}
 ALLOWED_SANDBOXES = {"read-only", "workspace-write", "danger-full-access"}
 SAFE_TASK_ID = re.compile(r"^[A-Za-z0-9._-]+$")
 
+REVIEW_HANDOFF = {
+    "parent": "The parent will assess your actual submission and arrange any required independent review. Return your work and check results to the parent.",
+    "harness": "The external harness will run a fresh GPT-6.2 Sol High finisher on your actual submission afterwards. Return your work and check results for that review.",
+    "finisher": "You are the assigned independent reviewer of the submitted work. Inspect it now and return your findings and check results to the parent.",
+}
+
 
 @dataclass
 class Task:
@@ -116,6 +122,7 @@ class Task:
     output: str | None = None
     log: str | None = None
     service_tier: str | None = None
+    review_owner: str | None = None
 
 
 def validate_service_tier(value: str | None) -> None:
@@ -152,6 +159,9 @@ def resolve_task(raw: dict[str, Any], default_timeout: int = 1800) -> Task:
         raise ValueError(f"unsupported reasoning effort: {effort}")
     service_tier = raw.get("service_tier")
     validate_service_tier(service_tier)
+    review_owner = raw.get("review_owner")
+    if review_owner is not None and (not isinstance(review_owner, str) or review_owner not in REVIEW_HANDOFF):
+        raise ValueError("review_owner must be parent, harness, finisher or null")
     sandbox = str(raw.get("sandbox") or preset.sandbox)
     if sandbox not in ALLOWED_SANDBOXES:
         raise ValueError(f"unsupported sandbox: {sandbox}")
@@ -174,6 +184,7 @@ def resolve_task(raw: dict[str, Any], default_timeout: int = 1800) -> Task:
         model=str(raw.get("model") or preset.model),
         effort=effort,
         service_tier=service_tier,
+        review_owner=review_owner,
         sandbox=sandbox,
         verbosity=str(raw.get("verbosity") or preset.verbosity),
         timeout=timeout,
@@ -183,10 +194,17 @@ def resolve_task(raw: dict[str, Any], default_timeout: int = 1800) -> Task:
     )
 
 
+def review_handoff(task: Task) -> str:
+    if task.review_owner is not None:
+        return REVIEW_HANDOFF[task.review_owner]
+    default = "finisher" if task.role in ("reviewer", "critical-reviewer") else "parent"
+    return REVIEW_HANDOFF[default] + " An explicit review assignment in the task takes precedence."
+
+
 def full_prompt(task: Task) -> str:
     return (
         f"{COMMON_GUIDANCE}\n\nRole instructions:\n{ROLE_GUIDANCE[task.role]}"
-        f"\n\nAssigned task:\n{task.prompt.strip()}\n"
+        f"\n\nAssigned task:\n{task.prompt.strip()}\n\n{review_handoff(task)}\n"
     )
 
 
@@ -346,8 +364,10 @@ def execute_with_output(task: Task, output_path: str, dry_run: bool,
             "sandbox": "danger-full-access" if task.yolo else task.sandbox,
             "cwd": task.cwd,
             "command": command,
+            "review_handoff": review_handoff(task),
         }
 
+    prompt = full_prompt(task)
     started = time.monotonic()
     stdout = ""
     stderr = ""
@@ -356,7 +376,7 @@ def execute_with_output(task: Task, output_path: str, dry_run: bool,
     process = children.start(command)
     try:
         try:
-            stdout, stderr = process.communicate(full_prompt(task), timeout=task.timeout)
+            stdout, stderr = process.communicate(prompt, timeout=task.timeout)
             exit_code = int(process.returncode or 0)
         except subprocess.TimeoutExpired:
             timed_out = True
@@ -592,6 +612,8 @@ def add_task_arguments(parser: argparse.ArgumentParser) -> None:
     prompts = parser.add_mutually_exclusive_group(required=True)
     prompts.add_argument("--prompt")
     prompts.add_argument("--prompt-file")
+    parser.add_argument("--review-owner", choices=REVIEW_HANDOFF,
+                        help="Name who handles independent review in the outgoing task prompt")
     parser.add_argument("--id", default=None)
     parser.add_argument("--model")
     parser.add_argument("--service-tier", choices=("default", "priority"),

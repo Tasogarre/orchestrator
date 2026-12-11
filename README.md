@@ -14,14 +14,14 @@
 flowchart TD
     accTitle: How Orchestrator chooses and verifies an owner
     accDescr: The parent may implement or delegate. It accepts only after a qualified check and any required review.
-    A["Define success, scope and budget"] --> B{"Cheaper owner worth the handoff?"}
+    A["Plan if needed and name the review owner"] --> B{"Cheaper owner worth the handoff?"}
     B -->|No| C["Current session implements"]
-    B -->|Yes| D["One scoped worker implements"]
+    B -->|Yes| D["Worker receives the task and review assignment"]
     C --> E["Inspect the change and run checks"]
     D --> E
     E --> F{"Qualified checks pass and review optional?"}
-    F -->|Yes| H["Parent accepts and records cost"]
-    F -->|No| G["Fresh finisher inspects and repairs"]
+    F -->|Yes| H["Sol or Opus confirms from the final evidence"]
+    F -->|No| G["Named owner supplies one fresh finisher"]
     G --> I{"Ready after final checks?"}
     I -->|Yes| H
     I -->|No| J["Diagnose the unmet requirement"]
@@ -32,6 +32,10 @@ flowchart TD
     class H accepted
     class J blocked
 ```
+
+**Who plans and signs off?** GPT-6.2 Sol High for GPT work and Opus 5.5 High for Claude work. When a task needs a plan, that model makes the consequential decisions itself. A cheaper worker can implement the plan and run checks. Sol or Opus confirms success from the actual submission, the final checks and any required review. When it is already the parent, that confirmation happens in the same session. Use a fresh finisher when independent review is required or the checks leave a material question open.
+
+**Put the reviewer in the task prompt.** If your harness has already booked Opus, give the parent the tested sentence: “The external harness will run a fresh Opus High finisher on your actual submission afterwards.” For a booked GPT review, name GPT-6.2 Sol High. If the parent owns the review, tell the worker: “Return your submission and checks to the parent. The parent will arrange the required independent review.” If review is conditional, say what would trigger it. Wait for any required review before marking the task complete. [Blind handoff study](references/duplicate-review-study.md)
 
 Suppose you add a speed setting to a command-line tool. A dry run shows the flag, and the normal tests pass. What happens if the tool cannot start? In our repository case, checking the failure receipt exposed implementations that looked complete. A stronger check can save a model review when it proves the behaviour the user needs. Independent review still runs whenever the task requires it.
 
@@ -78,7 +82,7 @@ The helper can request GPT-6 Luna Max, GPT-6.1 Terra High or GPT-6.2 Sol High. T
 
 ```bash
 python3 scripts/run_codex_agent.py run --role terra-worker --service-tier default \
-  --cwd . --prompt "Verify this bounded repair." --dry-run
+  --review-owner parent --cwd . --prompt "Verify this bounded repair." --dry-run
 ```
 
 Use `default` for explicit Standard speed. The receipt records the requested tier. For image inputs, use the host's image-capable interface. [Roles, batch format and examples](references/routing.md)
@@ -92,7 +96,7 @@ claude --model claude-opus-5-5 --effort high \
   --agents "$(cat "$HOME/.claude/skills/orchestrator/agents/claude-5.5.json")"
 ```
 
-**For similar coding work, start with Sonnet High when every delivery has to pass.** Across nine tasks run three times, Sonnet delivered **27/27** for **$5.08** in estimated usage, including required reviews and repairs. The Opus routing parent delivered **27/27 for $10.16**. Direct Opus delivered 25/27 for $9.12. Haiku Medium cost the least at $3.12 and passed 26/27, including all 18 bounded transformations. These are Standard API-rate equivalents from a subscription-only run on 10 December 2026.
+**For similar coding work, Sonnet High was the cheapest implementation route that delivered every task.** Across nine tasks run three times, Sonnet delivered **27/27** for **$5.08** in estimated usage, including required reviews and repairs. The Opus routing parent delivered **27/27 for $10.16**. Direct Opus delivered 25/27 for $9.12. Haiku Medium cost the least at $3.12 and passed 26/27, including all 18 bounded transformations. These are Standard API-rate equivalents from a subscription-only run on 10 December 2026.
 
 The parent implemented all 27 tasks itself. On the nine runs where the harness promised a fresh review, the parent also hired its own Opus reviewer. In a blind follow-up, changing the skill wording alone left duplicate reviews at nine per version. The change passed 17/18 deliveries against 18/18 and cost 5.5% more per accepted delivery. Naming the harness as reviewer in the task prompt took duplicates from 9/9 to 0/9 under each version. When your harness has scheduled the review, tell the parent explicitly. [Blind review-ownership test](references/duplicate-review-study.md)
 
