@@ -20,9 +20,9 @@ config:
 ---
 flowchart LR
     accTitle: How Orchestrator chooses an owner and verifies delivery
-    accDescr: Confirm the scope and review owner. Choose one implementer, with a cost-first option for bounded builds. Sol or Opus confirms from the final evidence. A required review or insufficient checks trigger one fresh finisher. Diagnose any remaining failure.
+    accDescr: Confirm the scope and review owner. Choose one implementer, with lower total cost preferred at equivalent quality. Sol or Opus confirms from the final evidence. A required review or insufficient checks trigger one fresh finisher. Diagnose any remaining failure.
     A["Confirm scope<br/>and review owner"] -->|Stay direct| B["Capable owner<br/>implements"]
-    A -->|Cost first| C["One cheaper owner<br/>implements"]
+    A -->|Eligible build| C["One cheaper owner<br/>implements"]
     B --> D["Inspect work<br/>and run checks"]
     C --> D
     D -->|Checks pass,<br/>review optional| E["Sol or Opus<br/>confirms success"]
@@ -35,7 +35,7 @@ flowchart LR
     class G blocked
 ```
 
-**Which route should I use?** Keep a capable owner for urgent work, changes to shared state and judgement calls. Stay direct by default. Only opt into the cost-first experiment for a bounded build with independent parts, settled decisions, behavioural checks, authorised isolated Luna Max access and a fresh Sol High finish already booked. One Luna owner takes the whole build. Check the [eligibility rules and offline selector](references/routing.md#choosing-before-the-first-model-call) before launch.
+**Which route should I use?** Prefer lower total cost at equivalent quality, even if delivery takes longer. For a bounded build with independent parts, settled decisions, behavioural checks, authorised isolated Luna Max access and a fresh Sol High finish already booked, assign the whole build to one Luna owner before launch. Keep a capable owner for deadlines, shared state, judgement calls or uncertain savings. Every route must pass the same checks. Check the [eligibility rules and offline selector](references/routing.md#choosing-before-the-first-model-call) before launch.
 
 **Who plans and signs off?** GPT-6.2 Sol High for GPT work and Opus 5.5 High for Claude work. When a task needs a plan, that model makes the consequential decisions itself. A cheaper worker can implement the plan and run checks. Sol or Opus confirms success from the actual submission, the final checks and any required review. When it is already the parent, that confirmation happens in the same session. Use a fresh finisher when independent review is required or the checks leave a material question open.
 
@@ -49,7 +49,7 @@ The parent already has the context. Opening a cheaper model, briefing it and ask
 
 ### Choosing the first owner
 
-On 18 fresh tasks, choosing the owner **before launch** saved **18.8%** in estimated credits and took **20.8% longer** than direct Sol. Running the skill inside Sol cost **72.0% more** and took **61.9% longer**. All three routes passed 18/18. The selector missed the 20% savings threshold and remains experimental.
+On 18 fresh tasks, choosing the owner **before launch** saved **18.8%** in estimated credits and took **20.8% longer** than direct Sol. Running the tested candidate inside Sol cost **72.0% more** and took **61.9% longer**. All three routes passed 18/18. The selector missed the study’s 20% savings target. The cost-first default reflects a preference for smaller savings at equivalent quality. On the six eligible builds it saved 49.1% and took 62.6% longer. Equal test results cannot guarantee equivalent quality on future tasks.
 
 The host already knew which six builds had independent modules and assigned one GPT-6 Luna Max owner to each. It used GPT-6.2 Sol High on six coupled changes and six reviews. Every route included the same fresh Sol High finish. These Standard estimates include all model stages at 17 December 2026 rates and observed caching. The controlled tests used isolated submissions, with no interactive shell or prior session history. [Study, forecast and limitations](references/owner-study.md) · [Workflow data](docs/owner-workflows.csv) · [Stage data](docs/owner-stages.csv)
 

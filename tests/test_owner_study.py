@@ -2,10 +2,11 @@
 
 from collections import Counter, defaultdict
 import csv
-import hashlib
 import itertools
 import json
 from pathlib import Path
+import subprocess
+import sys
 import unittest
 
 
@@ -30,16 +31,22 @@ class OwnerStudyTests(unittest.TestCase):
         for row in read_csv("owner-stages.csv"):
             cls.stages[row["study"], row["workflow"]].append(row)
 
-    def test_release_only_adds_explicit_opt_in(self):
-        provenance = self.data["retest_provenance"]
-        skill = (DOCS.parent / "SKILL.md").read_bytes()
-        selector = (DOCS.parent / "scripts/first_owner.py").read_bytes()
-        gate = provenance["release_only_insertion"].encode()
-        self.assertEqual(skill.count(gate), 1)
-        self.assertIn(b"Stay direct unless the user explicitly opts in", gate)
-        for content, name in [(skill, "released_skill"), (skill.replace(gate, b""), "skill"),
-                              (selector, "selector")]:
-            self.assertEqual(hashlib.sha256(content).hexdigest(), provenance[name + "_sha256"])
+    def test_default_replays_all_measured_host_assignments(self):
+        selector = DOCS.parent / "scripts/first_owner.py"
+        work = {"B": "independent-build", "C": "coupled", "R": "review"}
+        hosts = [j for j in self.jobs if j["cohort"] == "retest" and j["arm"] == "H"]
+        self.assertEqual(len(hosts), 18)
+        for job in hosts:
+            with self.subTest(case=job["case"]):
+                output = subprocess.check_output([
+                    sys.executable, str(selector), "--work", work[job["case"][0]],
+                    "--settled", "--checks", "--luna-ready", "--sol-finish-booked"
+                ])
+                route = json.loads(output)
+                stages = self.stages["retest", job["order"]]
+                owner, = [s for s in stages if s["role"] == "owner"]
+                self.assertEqual((route["model"], route["effort"], route["review_owner"]),
+                                 (owner["model"], owner["effort"], "harness"))
 
     def test_allocation_and_review_parity(self):
         self.assertEqual(Counter(j["cohort"] for j in self.jobs),

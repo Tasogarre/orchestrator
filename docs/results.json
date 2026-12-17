@@ -5903,6 +5903,7 @@
       }
     },
     "retest_provenance": {
+      "release_commit": "5d57cac7446bd135c3e7f885bef0c9137a3679a9",
       "released_skill_sha256": "f9836256cd251679b255184acbaa03ee9e51685a27ee927ef1f16084b52ddeb9",
       "release_only_insertion": "Stay direct unless the user explicitly opts into this experiment. ",
       "skill_sha256": "eef055d7df26467ca9ee0870a12ae1bad4176f799696557138072838c28e6bed",
