@@ -31,3 +31,7 @@ quality, and is never an automatic installation prerequisite.
 Inspect three outcomes in the offline suite. The Terra preset requests the exact model and effort. An explicit Standard tier appears once in the underlying command. A missing executable or colliding output paths produces an error receipt that still identifies the requested tier. The collision test also verifies that no child process starts.
 
 For Claude, the suite checks the versioned IDs, role-specific effort, allowed tools, frozen definition hash and matched 108-workflow schedule. It makes zero Claude calls. Confirm effective settings and model access separately before a live study. [Claude confirmation test](claude-confirmation.md)
+
+## First owner
+
+Run `python3 scripts/first_owner.py` without arguments and confirm Sol High with an unassigned reviewer. Then try the [fully specified cost-first example](routing.md#choosing-before-the-first-model-call). Confirm Luna Max and the existing harness booking. Change priority to speed or omit any required confirmation and expect Sol High. The package tests exercise these boundaries without model calls.
