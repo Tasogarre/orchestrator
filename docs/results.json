@@ -1,7 +1,7 @@
 {
   "schema": "orchestrator-final-insights/v1",
-  "as_of": "2026-12-10",
-  "scope": "The top-level results and research_and_testing fields describe the September GPT-6 study. december_2026 is a separate subscription study, with its own receipts and price basis. Do not add overlapping arm subtotals.",
+  "as_of": "2026-12-17",
+  "scope": "The top-level results, unmeasured and research_and_testing fields describe the September GPT-6 study. December studies including owner_study have separate receipts and price bases. Do not add overlapping arm subtotals.",
   "implementation": {
     "treatment": "gpt-6-luna/max",
     "direct": "gpt-6-sol/high",
@@ -5712,5 +5712,400 @@
       ]
     ],
     "all_40_complete": true
+  },
+  "owner_study": {
+    "date": "2026-12-17",
+    "rates_per_million_input_cached_output": {
+      "gpt-6.2-sol": [
+        50,
+        2.5,
+        250
+      ],
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ],
+      "gpt-6.1-terra": [
+        25,
+        1.25,
+        125
+      ]
+    },
+    "scope": "Standard credit estimates across all stages including the same fresh Sol High finish. Elapsed seconds include visible checks. Shared setup, independent grading and coordinating chat excluded. No inference about cash charges.",
+    "studies": {
+      "pilot": {
+        "D": {
+          "n": 18,
+          "first": 18,
+          "accepted": 18,
+          "children": 0,
+          "tokens": 236606,
+          "requests": 36,
+          "stages": 36,
+          "edited": 1,
+          "credits": 12.14506,
+          "cold": 17.4225,
+          "wall": 680.9196212
+        },
+        "F": {
+          "n": 6,
+          "first": 6,
+          "accepted": 6,
+          "children": 24,
+          "tokens": 364081,
+          "requests": 51,
+          "stages": 36,
+          "edited": 2,
+          "credits": 7.3741385,
+          "cold": 13.247425,
+          "wall": 545.5745077
+        },
+        "L": {
+          "n": 6,
+          "first": 5,
+          "accepted": 6,
+          "children": 0,
+          "tokens": 109431,
+          "requests": 12,
+          "stages": 12,
+          "edited": 3,
+          "credits": 4.0320515,
+          "cold": 4.6225475,
+          "wall": 768.1073496
+        },
+        "P": {
+          "n": 18,
+          "first": 18,
+          "accepted": 18,
+          "children": 0,
+          "tokens": 282645,
+          "requests": 36,
+          "stages": 36,
+          "edited": 4,
+          "credits": 19.08529,
+          "cold": 21.34705,
+          "wall": 849.1930137
+        }
+      },
+      "validation": {
+        "D": {
+          "n": 6,
+          "first": 6,
+          "accepted": 6,
+          "children": 0,
+          "tokens": 71352,
+          "requests": 12,
+          "stages": 12,
+          "edited": 0,
+          "credits": 2.4114,
+          "cold": 4.2962,
+          "wall": 110.1187332
+        },
+        "F": {
+          "n": 2,
+          "first": 2,
+          "accepted": 2,
+          "children": 8,
+          "tokens": 82810,
+          "requests": 14,
+          "stages": 12,
+          "edited": 0,
+          "credits": 1.3135545,
+          "cold": 2.060175,
+          "wall": 58.446434
+        },
+        "L": {
+          "n": 2,
+          "first": 2,
+          "accepted": 2,
+          "children": 0,
+          "tokens": 26073,
+          "requests": 4,
+          "stages": 4,
+          "edited": 0,
+          "credits": 0.311543,
+          "cold": 0.696855,
+          "wall": 81.0195341
+        },
+        "P": {
+          "n": 6,
+          "first": 6,
+          "accepted": 6,
+          "children": 0,
+          "tokens": 85184,
+          "requests": 12,
+          "stages": 12,
+          "edited": 0,
+          "credits": 4.3636,
+          "cold": 5.306,
+          "wall": 143.5115612
+        }
+      },
+      "retest": {
+        "D": {
+          "n": 18,
+          "first": 18,
+          "accepted": 18,
+          "children": 0,
+          "tokens": 212588,
+          "requests": 36,
+          "stages": 36,
+          "edited": 0,
+          "credits": 7.82184,
+          "cold": 12.9108,
+          "wall": 328.687228
+        },
+        "H": {
+          "n": 18,
+          "first": 18,
+          "accepted": 18,
+          "children": 0,
+          "tokens": 216587,
+          "requests": 36,
+          "stages": 36,
+          "edited": 1,
+          "credits": 6.3499465,
+          "cold": 10.3330825,
+          "wall": 397.0763128
+        },
+        "P": {
+          "n": 18,
+          "first": 18,
+          "accepted": 18,
+          "children": 2,
+          "tokens": 299562,
+          "requests": 44,
+          "stages": 38,
+          "edited": 0,
+          "credits": 13.45715,
+          "cold": 17.63987,
+          "wall": 532.1092327
+        }
+      }
+    },
+    "pilot_provenance": {
+      "skill_sha256": "e27ec37b3cbd5139ddd35c2eeda6dac3e978ee7d1583004f6ecc068bf20d36e3",
+      "freeze_sha256": "487a87768843b9a0e4ae6fce9a7c7182aaba112652325d0f7e3427bdfb21b1cd",
+      "blind_grades_sha256": "89fad562b350e2fe8eeb9cbc2f652f721bb6ca0fbada6751142795973ce620a6",
+      "qualification": {
+        "requests": 7,
+        "stages": 6,
+        "tokens": 35240,
+        "input": 34796,
+        "cached": 12472,
+        "output": 444,
+        "reasoning": 273,
+        "credits": 0.5728759999999999,
+        "cold": 0.82936,
+        "input_cost": 0.5542635000000001,
+        "seconds": 34.858000000000004
+      }
+    },
+    "retest_provenance": {
+      "released_skill_sha256": "f9836256cd251679b255184acbaa03ee9e51685a27ee927ef1f16084b52ddeb9",
+      "release_only_insertion": "Stay direct unless the user explicitly opts into this experiment. ",
+      "skill_sha256": "eef055d7df26467ca9ee0870a12ae1bad4176f799696557138072838c28e6bed",
+      "freeze_sha256": "e0bc23a9f2bb22119f90e4b33d1d0f859708e48ec2d1ccc4937f3ddf606f7c0f",
+      "blind_grades_sha256": "5838e3ec7fe63981b88b2314dffb39a11eb194d8a036cf3fcb1babf2a0bfd165",
+      "qualification": {
+        "requests": 1,
+        "stages": 1,
+        "tokens": 4923,
+        "input": 4869,
+        "cached": 3712,
+        "output": 54,
+        "reasoning": 43,
+        "credits": 0.0044955,
+        "cold": 0.0128475,
+        "input_cost": 0.0038205,
+        "seconds": 4.81
+      },
+      "selector_sha256": "f5bf877c48c9f62e3047fb00b91746f1ef610199138b6a62ceba2ff3e0a5e737"
+    },
+    "replay_only": {
+      "direct": {
+        "n": 24,
+        "first": 24,
+        "accepted": 24,
+        "children": 0,
+        "tokens": 307958,
+        "requests": 48,
+        "stages": 48,
+        "edited": 1,
+        "credits": 14.55646,
+        "cold": 21.7187,
+        "wall": 791.0383544
+      },
+      "mixed": {
+        "n": 24,
+        "first": 23,
+        "accepted": 24,
+        "children": 0,
+        "tokens": 325948,
+        "requests": 48,
+        "stages": 48,
+        "edited": 3,
+        "credits": 10.5063545,
+        "cold": 16.7596025,
+        "wall": 1139.732116
+      },
+      "ratios": {
+        "credits": 0.721766,
+        "cold": 0.771667,
+        "wall": 1.440805,
+        "tokens": 1.058417
+      }
+    },
+    "retest_comparisons": {
+      "H": {
+        "all": {
+          "ratios": {
+            "credits": 0.811823,
+            "cold": 0.800344,
+            "wall": 1.208067,
+            "tokens": 1.018811
+          },
+          "observed_per_accepted_ratio": 0.8118226018430447,
+          "cold_per_accepted_ratio": 0.8003440917681324,
+          "observed_interval": [
+            0.6767580338290786,
+            0.9563315065380046
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 13,
+          "time_wins": 7,
+          "median_token_change_pct": -0.06359589352230577
+        },
+        "C": {
+          "ratios": {
+            "credits": 0.961398,
+            "cold": 0.975806,
+            "wall": 0.943724,
+            "tokens": 0.992737
+          },
+          "observed_per_accepted_ratio": 0.9613977558386113,
+          "cold_per_accepted_ratio": 0.9758064516129032,
+          "observed_interval": [
+            0.6899944713972456,
+            1.2179673586967994
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 4,
+          "time_wins": 3,
+          "median_token_change_pct": -0.501709675293216
+        },
+        "B": {
+          "ratios": {
+            "credits": 0.509294,
+            "cold": 0.470115,
+            "wall": 1.62599,
+            "tokens": 1.062519
+          },
+          "observed_per_accepted_ratio": 0.5092944942381562,
+          "cold_per_accepted_ratio": 0.4701150856375723,
+          "observed_interval": [
+            0.3404696073540939,
+            0.7584479890359839
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 5,
+          "time_wins": 0,
+          "median_token_change_pct": 5.626774705175109
+        },
+        "R": {
+          "ratios": {
+            "credits": 0.990804,
+            "cold": 0.994504,
+            "wall": 0.931905,
+            "tokens": 0.998778
+          },
+          "observed_per_accepted_ratio": 0.9908038177548818,
+          "cold_per_accepted_ratio": 0.9945035886763254,
+          "observed_interval": [
+            0.7680129997848737,
+            1.2688607397818907
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 4,
+          "time_wins": 4,
+          "median_token_change_pct": -0.14442754749163234
+        }
+      },
+      "P": {
+        "all": {
+          "ratios": {
+            "credits": 1.720458,
+            "cold": 1.366288,
+            "wall": 1.618892,
+            "tokens": 1.40912
+          },
+          "observed_per_accepted_ratio": 1.720458357624293,
+          "cold_per_accepted_ratio": 1.3662879139944855,
+          "observed_interval": [
+            1.4834640433525563,
+            2.009535955898593
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 1,
+          "time_wins": 2,
+          "median_token_change_pct": 11.670399786526154
+        },
+        "C": {
+          "ratios": {
+            "credits": 1.442077,
+            "cold": 1.19412,
+            "wall": 1.350038,
+            "tokens": 1.114169
+          },
+          "observed_per_accepted_ratio": 1.4420773238586095,
+          "cold_per_accepted_ratio": 1.1941204946529946,
+          "observed_interval": [
+            0.9846659269032161,
+            2.103952303807814
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 1,
+          "time_wins": 1,
+          "median_token_change_pct": 11.827923130844365
+        },
+        "B": {
+          "ratios": {
+            "credits": 2.060644,
+            "cold": 1.758043,
+            "wall": 2.188425,
+            "tokens": 1.993522
+          },
+          "observed_per_accepted_ratio": 2.060643863179074,
+          "cold_per_accepted_ratio": 1.7580430028365415,
+          "observed_interval": [
+            1.6681457060774274,
+            2.5688228572385308
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 0,
+          "time_wins": 0,
+          "median_token_change_pct": 14.744891881946408
+        },
+        "R": {
+          "ratios": {
+            "credits": 1.659304,
+            "cold": 1.092318,
+            "wall": 1.054427,
+            "tokens": 1.086337
+          },
+          "observed_per_accepted_ratio": 1.6593037686490542,
+          "cold_per_accepted_ratio": 1.092318364951039,
+          "observed_interval": [
+            1.5556049332072308,
+            1.8158821454732907
+          ],
+          "undefined_draws": 0,
+          "cost_wins": 0,
+          "time_wins": 1,
+          "median_token_change_pct": 8.552420527873384
+        }
+      }
+    }
   }
 }
