@@ -4,7 +4,7 @@
 
 | Job | Codex | Claude Code |
 | --- | --- | --- |
-| Bounded implementation with an established acceptance check | Stay direct unless the user opts into the [cost-first experiment](routing.md#choosing-before-the-first-model-call) and every condition holds | Haiku 5.5 Medium is a candidate for narrow, testable work |
+| Bounded implementation with an established acceptance check | Use one GPT-6 Luna Max owner when all [cost and quality conditions](routing.md#choosing-before-the-first-model-call) hold | Haiku 5.5 Medium is a candidate for narrow, testable work |
 | Another single owner | GPT-6.1 Terra High is an option when its capability is relevant and the job justifies the cost | Sonnet 5.5 High for broader implementation and repair |
 | Capable current owner or fresh finisher | GPT-6.2 Sol High for consequential planning, final acceptance or an independent finish | Opus 5.5 High for consequential planning, final acceptance or an independent finish |
 

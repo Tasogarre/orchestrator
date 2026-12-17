@@ -64,7 +64,7 @@ Each route received the same task, scope, job properties, cost priority, submiss
 | Host selection | 18 → 18 | 6.350 | 10.333 | 397 | 216,587 |
 | Inline skill | 18 → 18 | 13.457 | 17.640 | 532 | 299,562 |
 
-**The host selected the intended owner on 18/18 tasks.** It cost less on 13 and finished faster on seven. In total it saved 18.8% and took 20.8% longer. The estimated credit ratio was 0.812, with a paired 95% interval of 0.677 to 0.956. Removing any one case gave ratios from 0.774 to 0.857. The cold saving was 19.97%. Both savings missed the predeclared 20% threshold, even though cold savings round to 20% at one decimal place. Keep this route experimental.
+**The host selected the intended owner on 18/18 tasks.** It cost less on 13 and finished faster on seven. In total it saved 18.8% and took 20.8% longer. The estimated credit ratio was 0.812, with a paired 95% interval of 0.677 to 0.956. Removing any one case gave ratios from 0.774 to 0.857. The cold saving was 19.97%. Both savings missed the predeclared 20% threshold, even though cold savings round to 20% at one decimal place. The study did not meet its adoption criterion.
 
 **The inline coordinator delegated two of six eligible builds.** Each time one Luna worker supplied four files that the coordinator retained. All remaining tasks stayed with Sol. This arm cost less on one task and finished faster on two. Overall it used 72.0% more credits, 36.6% more cold credits and 61.9% more time. The observed ratio was 1.720, with a paired interval of 1.483 to 2.010. The arm missed both the routing and economic requirements. Do not start Sol merely to make a routing decision.
 
@@ -74,11 +74,13 @@ Each route received the same task, scope, job properties, cost priority, submiss
 | Independent builds | −49.1% | +62.6% | +106.1% | +118.8% |
 | Read-only reviews | −0.9% | −6.8% | +65.9% | +5.4% |
 
-The host used Sol on both coupled changes and reviews. Differences on those routes measure variation between fresh runs of the same assignment. The cost advantage came primarily from assigning a whole build to Luna. This saved credits even though total tokens increased. The six fresh builds accounted for 35% of direct Sol credits, compared with 58% for the eight builds in the pilot and validation combined. That smaller share helps explain why the overall saving fell short of the replay. Changing the task mix changes the answer.
+The host used Sol on both coupled changes and reviews. Differences on those routes measure variation between fresh runs of the same assignment. The cost advantage came primarily from assigning a whole build to Luna. This saved credits even though total tokens increased. The six builds took a mean of 34.8 seconds with host selection and 21.4 seconds with direct Sol, a difference of 13.4 seconds. The six fresh builds accounted for 35% of direct Sol credits, compared with 58% for the eight builds in the pilot and validation combined. That smaller share helps explain why the overall saving fell short of the replay. Changing the task mix changes the answer.
 
-## Release decision
+## Study decision and later policy
 
-Keep direct ownership by default. The released skill adds exactly one sentence before the experimental conditions, “Stay direct unless the user explicitly opts into this experiment.” Removing that sentence and its trailing space recovers the tested inline text. The selector is unchanged. The extra restriction was verified offline. We did not measure the released wording live or test a warm coordinator with existing history.
+[Version 1.3.0](https://github.com/Tasogarre/orchestrator/tree/5d57cac7446bd135c3e7f885bef0c9137a3679a9) kept direct ownership by default. It added one sentence before the experimental conditions, “Stay direct unless the user explicitly opts into this experiment.” Removing that sentence and its trailing space recovers the tested inline text. Its selector matched the trial. The extra restriction was verified offline.
+
+The subsequent policy prefers lower total cost at equivalent quality. The [selector](routing.md#choosing-before-the-first-model-call) now assumes the same cost priority used in the trial when the caller omits it. No evidence requirement has changed. This is a policy preference for accepting a smaller saving when time permits. Both candidates still missed the original study threshold. An offline replay checks all 18 host decisions. It adds no live workflows. Neither release wording nor a warm coordinator with existing history was measured live.
 
 ## Measurement boundaries
 

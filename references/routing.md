@@ -4,10 +4,10 @@ Choose ownership in the current session. A preset selects a worker when the host
 
 ## Choosing before the first model call
 
-Stay direct by default. Only use this experiment with explicit user opt-in. If a host already knows the job properties, it can ask for a recommendation locally. The selector needs no provider connection. It does not start an agent, inspect the project, book a reviewer or grant permission.
+Prefer lower total cost at equivalent quality by default. Use speed when the user requests it or the slower route risks a deadline. If a host already knows the job properties, it can ask for a recommendation locally. The selector needs no provider connection. It does not start an agent, inspect the project, book a reviewer or grant permission.
 
 ```bash
-python3 scripts/first_owner.py --work independent-build --priority cost \
+python3 scripts/first_owner.py --work independent-build \
   --settled --checks --luna-ready --sol-finish-booked
 ```
 
@@ -16,7 +16,7 @@ This recommends one `gpt-6-luna` owner at `max` with `review_owner=harness`. To 
 | Job property | Evidence the caller needs |
 | --- | --- |
 | `--work independent-build` | A bounded implementation of separable behaviours against fixed interfaces. For example, four encoders with one settled input schema. Use `coupled` for shared decisions or state, and `review` for judgement work. |
-| `--priority cost` | The task can tolerate a longer wait. Choose `speed` for urgent work. |
+| Optional `--priority` | Omit for cost or specify `cost`. Choose `speed` for urgent work. This selects an owner and does not change the service tier. |
 | `--settled` and `--checks` | Decisions made, writable scope known and tests for normal, compatibility and failure behaviour available. |
 | `--luna-ready` | The host supports and authorises isolated Luna Max execution for this job. |
 | `--sol-finish-booked` | The harness owns one confirmed, independent Sol High finish with access to the actual work. |

@@ -1,5 +1,5 @@
 interface:
   display_name: "Orchestrator"
-  short_description: "Choose an owner and verify the delivered result"
+  short_description: "Prefer lower cost at equivalent quality and verify delivery"
   brand_color: "#167D71"
-  default_prompt: "Use $orchestrator. You own any required review unless the task names a scheduled external reviewer. Put the review owner in each handoff and verify the delivered result."
+  default_prompt: "Use $orchestrator. Prefer lower total cost at equivalent quality unless speed takes priority. You own any required review unless the task names a scheduled external reviewer. Put the review owner in each handoff and verify the delivered result."

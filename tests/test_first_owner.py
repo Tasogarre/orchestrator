@@ -7,7 +7,7 @@ import unittest
 
 
 SELECTOR = Path(__file__).resolve().parents[1] / "scripts/first_owner.py"
-ELIGIBLE = ["--work", "independent-build", "--priority", "cost",
+ELIGIBLE = ["--work", "independent-build",
             "--settled", "--checks", "--luna-ready", "--sol-finish-booked"]
 
 
@@ -25,20 +25,20 @@ class FirstOwnerTests(unittest.TestCase):
         plan = self.choose(*ELIGIBLE)
         self.assertEqual((plan["model"], plan["effort"]), ("gpt-6-luna", "max"))
         self.assertEqual(plan["review_owner"], "harness")
+        self.assertEqual(plan, self.choose(*ELIGIBLE, "--priority", "cost"))
 
     def test_missing_evidence_never_earns_a_handoff(self):
-        for index in (0, 2, 4, 5, 6, 7):
-            with self.subTest(index=index):
-                args = ELIGIBLE[:index] + ELIGIBLE[index + (2 if index < 4 else 1):]
+        for missing in ["--work", *ELIGIBLE[2:]]:
+            with self.subTest(missing=missing):
+                args = ELIGIBLE[2:] if missing == "--work" else [a for a in ELIGIBLE if a != missing]
                 plan = self.choose(*args)
                 self.assertEqual((plan["model"], plan["effort"]), ("gpt-6.2-sol", "high"))
-                self.assertEqual(plan["review_owner"], "harness" if index != 7 else None)
+                self.assertEqual(plan["review_owner"], None if missing == "--sol-finish-booked" else "harness")
 
     def test_speed_or_shared_work_stays_direct(self):
-        for key, value in [(1, "coupled"), (1, "review"), (3, "speed")]:
-            args = ELIGIBLE.copy()
-            args[key] = value
-            self.assertEqual(self.choose(*args)["model"], "gpt-6.2-sol")
+        for work in ("coupled", "review"):
+            self.assertEqual(self.choose("--work", work, *ELIGIBLE[2:])["model"], "gpt-6.2-sol")
+        self.assertEqual(self.choose(*ELIGIBLE, "--priority", "speed")["model"], "gpt-6.2-sol")
         self.assertIsNone(self.choose()["review_owner"])
 
     def test_bad_input_is_not_a_route(self):

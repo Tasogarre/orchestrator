@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: >-
-  Choose one owner and verify delivery. Use for cost-sensitive model routing,
+  Minimise total cost at equivalent quality. Use for model routing,
   planning, delegation and parallel work in Codex, Claude Code, Antigravity,
   T3 Code or OpenClaw.
 ---
@@ -12,10 +12,12 @@ The coordinator owns intent, permissions, budget and delivery. Honour explicit m
 
 ## Choose once
 
+**Default to the lowest expected total cost at equivalent quality.** Allow a longer wait when deadlines permit. Include handoffs, checks, repairs and finishing. Never relax acceptance or required review to save cost.
+
 Define success, compatibility and failure behaviour at the public entry point. For research, name the deliverable, sources and how to detect errors. Resolve consequential ambiguity first. Never start a model just to route.
 
 - **Stay direct** for urgent, coupled, context-heavy or judgement work, reviews and uncertain cases. Check the active planner and executor before adding a handoff.
-- **Experimental cost-first GPT build.** Stay direct unless the user explicitly opts into this experiment. When modules are independent, decisions settled, scope bounded, behavioural checks available, Luna Max authorised and isolated, and a fresh Sol High finish with repair rights already booked, choose **one GPT-6 Luna Max owner for the whole build**. Give it all units together. Before launch a host can use [first_owner.py](scripts/first_owner.py) with [explicit job facts](references/routing.md). In a running session account for remaining parent work, transfer and cached context. Stay direct if those costs erase the expected saving. Never add a reviewer to qualify. An assigned owner implements directly and cannot delegate again.
+- **Cost-first GPT build.** When modules are independent, decisions settled, scope bounded, behavioural checks available, Luna Max authorised and isolated, and a fresh Sol High finish with repair rights already booked, choose **one GPT-6 Luna Max owner for the whole build**. Give it all units together. Before launch a host can use [first_owner.py](scripts/first_owner.py) with [explicit job facts](references/routing.md). In a running session account for remaining parent work, transfer and cached context. Stay direct if the saving or equivalent quality is uncertain. Never add a reviewer to qualify. An assigned owner implements directly and cannot delegate again.
 - **Other routes.** For Claude, visual tasks, alternative models or handoff examples consult [model choices](references/handoff.md). Parallel readers need independent questions. Parallel writers additionally need disjoint behaviour and paths, isolated workspaces, a common base and enough benefit to cover integration. Workers cannot hire others.
 
 ## Deliver and verify
