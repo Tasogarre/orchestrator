@@ -9,7 +9,7 @@ direct controls, with equal final **100/100** quality scores. It took
 These are selected final **workflow diagnostics**, not executions of the
 shipping automatic-routing skill text, not an overall study effect, and not a
 general Orchestrator-versus-direct win. The automatic policy is a synthesis of
-those findings and routing research. Its performance has not yet been measured.
+those findings and routing research. See the separate [pilot and first-owner retest](owner-study.md) for later policy measurements.
 
 ## Apples-to-apples scope
 

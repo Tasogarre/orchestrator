@@ -2,6 +2,29 @@
 
 Choose ownership in the current session. A preset selects a worker when the host can support it. The parent still owns acceptance. Consult the [decision rules](../SKILL.md) before starting another context.
 
+## Choosing before the first model call
+
+Stay direct by default. Only use this experiment with explicit user opt-in. If a host already knows the job properties, it can ask for a recommendation locally. The selector needs no provider connection. It does not start an agent, inspect the project, book a reviewer or grant permission.
+
+```bash
+python3 scripts/first_owner.py --work independent-build --priority cost \
+  --settled --checks --luna-ready --sol-finish-booked
+```
+
+This recommends one `gpt-6-luna` owner at `max` with `review_owner=harness`. To request that owner through the runner, use `--role worker --effort max --review-owner harness`. The caller must already have arranged a fresh GPT-6.2 Sol High reviewer with permission to repair and must still run it. Check actual model identity, isolation, allowance and authority for both stages. The recommendation cannot certify these.
+
+| Job property | Evidence the caller needs |
+| --- | --- |
+| `--work independent-build` | A bounded implementation of separable behaviours against fixed interfaces. For example, four encoders with one settled input schema. Use `coupled` for shared decisions or state, and `review` for judgement work. |
+| `--priority cost` | The task can tolerate a longer wait. Choose `speed` for urgent work. |
+| `--settled` and `--checks` | Decisions made, writable scope known and tests for normal, compatibility and failure behaviour available. |
+| `--luna-ready` | The host supports and authorises isolated Luna Max execution for this job. |
+| `--sol-finish-booked` | The harness owns one confirmed, independent Sol High finish with access to the actual work. |
+
+A missing prerequisite yields a Sol High recommendation. A null review owner means the caller still needs to establish any required review assignment. If Sol is unavailable, resolve that constraint before launching. Always honour explicit user choices. With an existing coordinator, apply the [skill](../SKILL.md) inline and include remaining handoff costs. Installing the skill does not install a pre-launch hook.
+
+## Execution roles
+
 | Codex helper role | Model | Effort | Access |
 | --- | --- | --- | --- |
 | explorer / probe | GPT-6 Luna | Low / Medium | Read-only |

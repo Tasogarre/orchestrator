@@ -4,7 +4,7 @@
 
 # Orchestrator
 
-**Get a correct result at the lowest cost the task supports.** Orchestrator helps your current AI session decide whether to do the work itself, give it to one cheaper model, or bring in a fresh model to check and repair it. You give it the task and the acceptance criteria. It makes the routing decision.
+**Get a correct result at the lowest cost the task supports.** Orchestrator helps your current AI session decide whether to do the work itself, give it to one cheaper model, or bring in a fresh model to check and repair it. An existing session applies the skill inline. A host that knows the job requirements can also choose the first owner before making a model call.
 
 [How it works](#how-it-works) · [Results](#what-we-measured) · [Install](#install) · [Claude 5.5](#claude-55) · [Research](references/research.md)
 
@@ -20,9 +20,9 @@ config:
 ---
 flowchart LR
     accTitle: How Orchestrator chooses an owner and verifies delivery
-    accDescr: Plan and name the review owner. Implement directly or brief one cheaper worker if the handoff is worthwhile. Sol or Opus confirms from the final evidence. A required review or insufficient checks trigger one fresh finisher. Diagnose any remaining failure.
-    A["Plan and name<br/>the review owner"] -->|Stay direct| B["Parent<br/>implements"]
-    A -->|Handoff pays| C["Brief one<br/>cheaper worker"]
+    accDescr: Confirm the scope and review owner. Choose one implementer, with a cost-first option for bounded builds. Sol or Opus confirms from the final evidence. A required review or insufficient checks trigger one fresh finisher. Diagnose any remaining failure.
+    A["Confirm scope<br/>and review owner"] -->|Stay direct| B["Capable owner<br/>implements"]
+    A -->|Cost first| C["One cheaper owner<br/>implements"]
     B --> D["Inspect work<br/>and run checks"]
     C --> D
     D -->|Checks pass,<br/>review optional| E["Sol or Opus<br/>confirms success"]
@@ -35,6 +35,8 @@ flowchart LR
     class G blocked
 ```
 
+**Which route should I use?** Keep a capable owner for urgent work, changes to shared state and judgement calls. Stay direct by default. Only opt into the cost-first experiment for a bounded build with independent parts, settled decisions, behavioural checks, authorised isolated Luna Max access and a fresh Sol High finish already booked. One Luna owner takes the whole build. Check the [eligibility rules and offline selector](references/routing.md#choosing-before-the-first-model-call) before launch.
+
 **Who plans and signs off?** GPT-6.2 Sol High for GPT work and Opus 5.5 High for Claude work. When a task needs a plan, that model makes the consequential decisions itself. A cheaper worker can implement the plan and run checks. Sol or Opus confirms success from the actual submission, the final checks and any required review. When it is already the parent, that confirmation happens in the same session. Use a fresh finisher when independent review is required or the checks leave a material question open.
 
 **Put the reviewer in the task prompt.** If your harness has already booked Opus, give the parent the tested sentence: “The external harness will run a fresh Opus High finisher on your actual submission afterwards.” For a booked GPT review, name GPT-6.2 Sol High. If the parent owns the review, tell the worker: “Return your submission and checks to the parent. The parent will arrange the required independent review.” If review is conditional, say what would trigger it. Wait for any required review before marking the task complete. [Blind handoff study](references/duplicate-review-study.md)
@@ -45,7 +47,15 @@ The parent already has the context. Opening a cheaper model, briefing it and ask
 
 ## What we measured
 
-**The stronger checks caught defects. The revised GPT routing text has yet to demonstrate a reliable saving.** On 21 sealed coding submissions the earlier checks accepted three defective results. The stronger checks rejected all five defective submissions and kept all 16 correct ones. They also caught eight of nine independently designed faults that passed the ordinary examples.
+### Choosing the first owner
+
+On 18 fresh tasks, choosing the owner **before launch** saved **18.8%** in estimated credits and took **20.8% longer** than direct Sol. Running the skill inside Sol cost **72.0% more** and took **61.9% longer**. All three routes passed 18/18. The selector missed the 20% savings threshold and remains experimental.
+
+The host already knew which six builds had independent modules and assigned one GPT-6 Luna Max owner to each. It used GPT-6.2 Sol High on six coupled changes and six reviews. Every route included the same fresh Sol High finish. These Standard estimates include all model stages at 17 December 2026 rates and observed caching. The controlled tests used isolated submissions, with no interactive shell or prior session history. [Study, forecast and limitations](references/owner-study.md) · [Workflow data](docs/owner-workflows.csv) · [Stage data](docs/owner-stages.csv)
+
+### Earlier evidence
+
+**The stronger checks caught defects.** On 21 sealed coding submissions the earlier checks accepted three defective results. The stronger checks rejected all five defective submissions and kept all 16 correct ones. They also caught eight of nine independently designed faults that passed the ordinary examples.
 
 ![Total estimated credits and tasks accepted for Luna, Terra and Sol, before and after conditional repair. Full values follow.](assets/december-coding.svg)
 
