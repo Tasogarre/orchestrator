@@ -50,7 +50,7 @@ class PublicPackageTests(unittest.TestCase):
 
     def test_packaged_relative_links_exist(self):
         paths = [ROOT / "README.md", ROOT / "SKILL.md", ROOT / "AGENTS.md"]
-        paths.append(ROOT / "docs/testing.md")
+        paths.extend((ROOT / "docs").glob("*.md"))
         paths.extend((ROOT / "references").glob("*.md"))
         for source in paths:
             for target in re.findall(r"\]\(([^)]+)\)", source.read_text()):

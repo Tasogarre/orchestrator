@@ -23,6 +23,12 @@ This recommends one `gpt-6-luna` owner at `low` with `review_owner=harness`. Giv
 
 Omitting any confirmation keeps the job with Sol High. So does `--priority speed`. Cost is the default. No flag changes the service tier. Use direct execution for existing repositories that require exploration, shared state, reviews or new kinds of work.
 
+### Debugging an existing repository
+
+Use `python3 scripts/first_owner.py --work repository-repair` for a fault that requires tracing existing code. It keeps Sol High in charge even if a local forecast favours a handoff. The [paired repairs](../docs/repository-repairs.md) found substantial dependence on a reviewer and one disputed requirement. The small-build flags cannot qualify repository work.
+
+Compare the symptom with the supported behaviour. Provide a failing example and a related case that must keep working. Preserve the initial patch, identify any specific defect that warrants a review edit and run the same checks on both versions. If two sources disagree, show the effect of each interpretation and settle the contract with the responsible owner.
+
 ### Local comparisons
 
 Use `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` to supply comparable full-delivery estimates in the same cost units and elapsed seconds. Include failures and the same review on both sides. Local figures showing no saving or a slower delivery veto the recommendation. A forecast alone cannot establish a match.

@@ -56,6 +56,14 @@ class FirstOwnerTests(unittest.TestCase):
                 self.assertEqual((plan["model"], plan["effort"]), (SOL, "high"))
                 self.assertEqual(plan["review_owner"], None if missing == "--sol-finish-booked" else "harness")
 
+    def test_repository_repair_cannot_qualify_as_a_small_build(self):
+        plan = self.choose("--work", "repository-repair", *MATCH[2:],
+                           "--forecast", "20", "10", "800", "500")
+        self.assertEqual((plan["model"], plan["effort"]), (SOL, "high"))
+        self.assertIn("repository", plan["reason"])
+        self.assertEqual(plan["review_owner"], "harness")
+        self.assertIsNone(self.choose("--work", "repository-repair")["review_owner"])
+
     def test_speed_or_shared_work_stays_direct(self):
         for work in ("coupled", "review"):
             self.assertEqual(self.choose("--work", work, *MATCH[2:])["model"], SOL)
