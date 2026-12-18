@@ -5,11 +5,11 @@
 
 # Orchestrator
 
-**Orchestrator helps your coding agent decide when to do the work itself and when to hand it off.** It compares the cost of getting a correct result, including the time spent checking and fixing it.
+**Orchestrator helps a coding agent choose who should do the work.** The aim is to spend fewer credits getting a correct result, including the cost of checking and repairing it.
 
-For a change that touches shared state, the model that already knows your code stays in charge. For a small, self-contained build like the [six we tested](docs/testing.md), one cheaper model can write the code and a fresh reviewer can catch mistakes.
+For a bug in an existing project, keep the model that understands the code in charge. For a fresh build of four independent Python list transformations with a review already booked, the Codex runner can start a cheaper implementer and give the result to a fresh reviewer.
 
-[Install](#install-and-try) · [See the results](#what-we-measured) · [Explore the tests](docs/testing.md) · [Read the skill](SKILL.md)
+[Install](#install-and-try) · [Preview a launch](#choose-the-model-before-launch) · [See the results](#what-we-measured) · [Explore the tests](docs/testing.md) · [Read the skill](SKILL.md)
 
 ## Install and try
 
@@ -63,7 +63,7 @@ With no job details, expect Sol High and no review booking. [Try the matched exa
 
 ## Choose the model before launch
 
-For a fresh build of four independent Python functions with an existing review requirement, the Codex runner can choose the implementer locally. A fresh Sol High reviewer checks the submitted files and can repair them. Preview both assignments without a model call.
+Preview both assignments without calling a model. The host must verify that the four functions are independent, the task matches the tested contract and one Sol High review is already booked.
 
 ```bash
 python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
@@ -72,9 +72,29 @@ python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
 
 The live runner supports macOS with a signed-in Codex Pro profile. It returns files for inspection and leaves your checkout untouched. [See the requirements and live command](references/routing.md#running-a-reviewed-build).
 
-[See the launcher retest](docs/launch.md) for pass rates, cost and elapsed time through the final checks.
-
 ## What we measured
+
+### The reviewed build command
+
+On six new four-module Python builds, starting GPT-6 Luna Low used **75.4% fewer estimated credits and took 24.3% less time** than starting GPT-6.2 Sol High. Both routes passed all six before and after the same independent Sol High review.
+
+| Six reviewed builds | Direct Sol High | Selected Luna Low |
+| --- | ---: | ---: |
+| Estimated credits | 3.989 | 0.982 |
+| Estimated credits without cache discounts | 4.555 | 2.146 |
+| Total elapsed time | 133.1 s | 100.8 s |
+
+The clock included startup, selection, checks, review, repairs and shutdown. The jobs arrived as structured inputs. Preparing those inputs was outside the comparison. A repeat exposed an ordering error that Sol repaired. [Read the launcher study](docs/launch.md).
+
+### Can it handle a wider range of work?
+
+We tested a separate experimental rule on **30 jobs** covering diagnosis, regression tests, data adapters, features and cases that should stay with Sol. The rule assigned 24 jobs to GPT-6 Luna Low and kept six with GPT-6.2 Sol High. Direct Sol High handled all 30 in the comparison. Both routes included a fresh Sol High reviewer on the same 29 jobs.
+
+Both routes passed 30/30 at delivery. The candidate used **26.3% fewer estimated credits and took 8.1% longer**. Direct Sol passed all 30 at first submission. The candidate needed ten rescues.
+
+Diagnosis was the only new group that saved both credits and time. The model received the relevant files up front. **The installed command stays limited to the reviewed builds above.** [See all 30 cases, five reversed repeats and the effect of malformed submissions](docs/expanded.md).
+
+These comparisons used Standard service and rates frozen on 17 December 2026. We counted observed cache use and all model work required for delivery, including the same review obligation on each side. Shared preparation and independent grading are excluded. Estimated credits measure model consumption. Your subscription bill may stay the same.
 
 ### Finding a bug in an existing project
 
@@ -89,7 +109,8 @@ Luna with review used **34.1% fewer estimated credits** and took **17.6% less ti
 
 These are fresh sessions with read-only source search. Estimates include implementation and review at Standard rates frozen on 17 December 2026 with observed cache use. Six pairs cannot establish equal reliability on other projects.
 
-### Building small, independent functions
+<details>
+<summary>Separate comparison of six small builds assigned by the host</summary>
 
 **One Luna Low implementer with Sol High review used 73.9% fewer estimated credits and took 57.9% less time** across six small Python builds. Both routes passed all six after review.
 
@@ -106,6 +127,8 @@ One long Sol review widened the gap. Removing that pair still left Luna **69.4% 
 
 These results cover fresh, host-assigned jobs with no repository exploration. Six pairs cannot establish a general speed or quality advantage. Results are not guaranteed. [See every pair, the cold-cache comparison and the limits](docs/testing.md).
 
+</details>
+
 ## How it works
 
 1. **Agree on success.** Set the scope, checks and review owner. If your host has booked a review, say so in the task to avoid a second one.
@@ -116,7 +139,7 @@ The host controls model access and permissions. A live session can choose differ
 
 ## Testing and research
 
-**397,098,730 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
+**398,002,030 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
 
 [Token breakdown](docs/testing.md#how-many-tokens-went-into-testing) · [Study data](docs/results.json) · [Research sources](references/research.md)
 
@@ -124,6 +147,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.8.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.1) | 18 Dec 2026 | Published results for 30 coding jobs and five repeat pairs, with case descriptions, cost breakdowns and checks on review quality. |
 | [1.8.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.0) | 18 Dec 2026 | Added a Codex command that chooses the implementer before launch, checks the files and runs one booked review. |
 | [1.7.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.7.0) | 18 Dec 2026 | Added guidance for tracing repository bugs and checking disputed requirements, with six paired repairs and review results. |
 | [1.6.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.1) | 18 Dec 2026 | Added a check for confusing positions with values, including repeated matches. |

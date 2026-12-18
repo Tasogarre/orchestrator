@@ -62,8 +62,9 @@ class PublicPackageTests(unittest.TestCase):
 
     def test_no_personal_paths_or_credential_shapes_in_payload(self):
         files = [ROOT / "README.md", ROOT / "SKILL.md", ROOT / "AGENTS.md",
-                 ROOT / "docs/results.json", ROOT / "docs/testing.md"]
-        files.extend((ROOT / "docs").glob("build-*.csv"))
+                 ROOT / "docs/results.json"]
+        files.extend((ROOT / "docs").glob("*.csv"))
+        files.extend((ROOT / "docs").glob("*.md"))
         files.extend((ROOT / "docs/examples").glob("*.py"))
         for folder in ("references", "scripts", "agents", "assets"):
             files.extend(p for p in (ROOT / folder).rglob("*") if p.is_file())

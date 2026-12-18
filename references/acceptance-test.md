@@ -35,3 +35,12 @@ For Claude, the suite checks the versioned IDs, role-specific effort, allowed to
 ## First owner
 
 Run `python3 scripts/first_owner.py` without arguments and confirm Sol High with an unassigned reviewer. The [matched build example](routing.md#choosing-before-the-first-model-call) should recommend Luna Low with the existing harness booking. Remove any required confirmation, request speed, or supply a local comparison with higher cost or longer elapsed time. Each should return Sol High. The tests also replay the published pairs, reprice the stage records and reconcile the retained token subtotal without calling a model.
+
+## Verify a reviewed build without a model call
+
+```bash
+python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
+  --review-booked --verified-independent --dry-run
+```
+
+Expect one Luna Low owner and one Sol High reviewer. The [launcher checks](../tests/test_launch_evidence.py) cover that route. The [expanded workload checks](../tests/test_expanded.py) verify a separate experimental comparison, including jobs that stayed with Sol and a task with no review. Neither offline check changes a live assignment.

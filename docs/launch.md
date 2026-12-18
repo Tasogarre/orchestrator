@@ -44,3 +44,18 @@ We applied 17 December 2026 rates per million uncached input, cached input and o
 The release also checks account continuity, session and response identity, and stalled writes. A separate end-to-end check verified the final launcher with the [sample contract](examples/build.json). That check contributes no additional pair to the comparison.
 
 Six jobs in one family cannot establish equal reliability across new tasks. Keep the independent review. These figures cannot predict the effect of adding a review to an unreviewed job, delegating from an active chat or working on a repository. [Repository evidence](repository-repairs.md) covers a different comparison.
+
+## Where the launcher result applies
+
+Two separate checks used the offline selector with supplied task attributes. Each compared direct GPT-6.2 Sol High with selection before launch at Standard speed. Each included one fresh Sol High review with repair rights per delivery. The same 17 December rates apply. These checks cover selection under controlled conditions. They do not add jobs to the six launcher pairs.
+
+| Primary sample | Final passes on each route | Direct → selected credits | Direct → selected seconds |
+| --- | ---: | ---: | ---: |
+| Twelve other four-module Python builds | 12/12 | 7.948 → 2.887 | 252.0 → 215.4 |
+| Three builds and three repository repairs | 6/6 | 8.184 → 7.412 | 224.2 → 210.5 |
+
+On the twelve builds, Luna passed ten before review and Sol passed twelve. Sol repaired both misses. Estimated credits fell 63.7% with observed caching and 52.8% with no discounts. Total time fell 14.5%.
+
+The mixed sample shows why it matters to record which model actually ran. Estimated credits fell 9.4% with observed caching but rose 3.4% without discounts. Elapsed time fell 6.1%. All three repairs kept Sol on both sides. Those repeated Sol runs accounted for the entire apparent time advantage. The three builds that switched to Luna took 57.07 seconds together against 57.02 seconds for Sol.
+
+Both comparisons include implementation, checks, review and repairs. They exclude shared preparation and independent grading. Their [aggregate figures](results.json) are separate from the launcher rows, and their tokens are already in the retained subtotal. The [broader workload study](expanded.md) examines other possible uses of pre-launch selection.

@@ -1,6 +1,22 @@
 # How we tested Orchestrator
 
-[README](../README.md) · [Workflow data](build-workflows.csv) · [Stage data](build-stages.csv) · [Results](results.json)
+[README](../README.md) · [Study totals](results.json) · [Research](../references/research.md)
+
+## Which result answers my question?
+
+| Question | Where to look |
+| --- | --- |
+| What does the reviewed build command do? | [Six launcher pairs, three repeats and two checks on when the result applies](launch.md) |
+| Would the same approach help with other tasks? | [Thirty coding jobs and five reversed repeats](expanded.md), including diagnosis, test generation, adapters, features and direct controls |
+| Can another model repair a bug in an existing repository? | [Six repairs in Django, SymPy and youtube-dl](repository-repairs.md) |
+| What if the host has already chosen the implementer? | [Six independent builds](#who-should-implement-a-small-build) with their [workflow](build-workflows.csv) and [stage](build-stages.csv) records |
+| How much usage did the studies record? | [Retained token ledger](#how-many-tokens-went-into-testing) |
+
+## Testing a broader selection rule
+
+The [expanded comparison](expanded.md) covers 70 complete deliveries on 30 distinct tasks. Each approach got the same starting files and the same review obligation. Both passed 30/30 after verification. Selection used 26.3% fewer estimated credits and took 8.1% longer. The rule was experimental. The public runner still accepts the smaller build contract.
+
+The [workflow rows](expanded-workflows.csv) include all completed attempts and grades. Join them to the [stage rows](expanded-stages.csv) on `workflow` to include every implementation and booked review. The [offline checks](../tests/test_expanded.py) reconstruct the totals and verify repeat order, task coverage, model choice and review parity.
 
 ## Finding a fault in a repository
 
@@ -93,7 +109,7 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 
 ## How many tokens went into testing?
 
-**397,098,730 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
+**398,002,030 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
 
 | Records | Tokens |
 | --- | ---: |
@@ -105,11 +121,15 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 | Routing and matched-build evaluations | 744,123 |
 | Repository repair evaluation | 2,967,105 |
 | Launch and confirmation studies | 3,539,130 |
-| **Retained subtotal** | **397,098,730** |
+| Installed launcher check | 11,026 |
+| Expanded workload study | 892,274 |
+| **Retained subtotal** | **398,002,030** |
 
 The December Codex row combines three separate sets of receipts (9,837,945 + 6,727,498 + 5,211,550). The public [owner stages](owner-stages.csv) account for 1,986,919 tokens, plus 40,163 in separately metered qualification and other unscored activity. The [forecast stages](guardrail-stages.csv) and [matched builds](build-stages.csv) account for 359,233 tokens together. The remaining 384,890 in the routing subtotal come from privately retained optimisation and qualification records. The public CSV files alone cannot verify these additional amounts.
 
 The [launch stages](launch-stages.csv) account for 218,154 tokens. A further 3,320,976 metered tokens cover related comparisons, confirmation and qualification outside the paired launcher results.
+
+The separate installed launcher check verified one implementation and review after installation. Its 11,026 tokens add no benchmark pair. The [expanded stages](expanded-stages.csv) account for all 892,274 tokens in that study, including repeats. The two additional selector comparisons described in the [launcher report](launch.md#where-the-launcher-result-applies) are already included in the launch and confirmation row.
 
 The [repository repair stages](repair-stages.csv) account for 1,925,386 tokens. A further 1,041,719 metered tokens cover qualification and optimisation outside the six-pair comparison.
 
@@ -125,4 +145,4 @@ From the repository root, run the offline suite.
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-Join [workflow rows](build-workflows.csv) to [stage rows](build-stages.csv) on `workflow`. Each has one implementer and one reviewer. `first` and `accepted` record the two grades. `wall` covers the whole delivery in seconds. The [offline tests](../tests/test_paired_builds.py) reconstruct credits, timing and acceptance from the rows. [Results](results.json) also contains the wider study totals. Raw sessions and withheld fixtures stay private, so the published data supports an arithmetic audit, not a full benchmark rerun.
+For the small builds, join [workflow rows](build-workflows.csv) to [stage rows](build-stages.csv) on `workflow`. Each has one implementer and one reviewer. `first` and `accepted` record the two grades. `wall` covers the whole delivery in seconds. The [offline tests](../tests/test_paired_builds.py) reconstruct credits, timing and acceptance from the rows. [Results](results.json) also contains the wider study totals. Raw sessions and withheld fixtures stay private, so the published data supports an arithmetic audit, not a full benchmark rerun.

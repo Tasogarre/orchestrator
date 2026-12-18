@@ -23,6 +23,8 @@ This recommends one `gpt-6-luna` owner at `low` with `review_owner=harness`. Giv
 
 Omitting any confirmation keeps the job with Sol High. So does `--priority speed`. Cost is the default. No flag changes the service tier. Use direct execution for existing repositories that require exploration, shared state, reviews or new kinds of work.
 
+The [broader study](../docs/expanded.md) supplied selected source files for each task. Its experimental assignments do not qualify other work for this command. Keep repository diagnosis and feature work with the current owner.
+
 ### Running a reviewed build
 
 The `build` command chooses the first model locally, starts one implementer and hands its submission to one fresh GPT-6.2 Sol High reviewer. The existing `run` and `batch` commands continue to honour their explicit roles. Installing the skill leaves active chats and their starting models alone.
