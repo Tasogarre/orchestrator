@@ -1,6 +1,21 @@
 # Why the routing rules work this way
 
-Research and product guidance checked on 10 December 2026. The figures for this skill come from its own [evaluation](evaluation.md).
+Start with the [local testing guide](../docs/testing.md) for measurements. The [reviewed launcher](../docs/launch.md) measures a command you can run. The [broader workload study](../docs/expanded.md) tests an experimental choice of implementer. The sources below explain the design of those tests. Their performance figures do not transfer to this skill.
+
+## Testing work in an existing project
+
+We checked the benchmark methods on 18 December 2026.
+
+| Question | Research | How we tested it |
+| --- | --- | --- |
+| Can a generated test isolate the reported defect? | [SWT-Bench](https://swtbench.com/) checks whether a proposed test fails on faulty code and passes after repair. | We also required it to pass an alternative repair and a version with an unrelated change. A test tied to one implementation can fail even when the behaviour is correct. |
+| Can a feature work without breaking its neighbours? | [FeatureBench](https://libercoders.github.io/FeatureBench/) pairs behaviour that needs to change with behaviour that must still pass. | We tested changes spanning modules and kept checks for established callers. Models received selected source files. They did not have to find those files themselves. |
+| Can the agent trace a real issue? | [SWE-bench Lite](https://www.swebench.com/lite.html) and [BugsInPy](https://github.com/soarsmu/BugsInPy) supply faults tied to repository revisions. | We used six [repository repairs](../docs/repository-repairs.md) and separately injected faults into code extracts. The latter let us check a precise location and reproduction without claiming a new upstream discovery. |
+| Does a lower individual rate reduce total cost? | [AI Agents That Matter](https://arxiv.org/abs/2407.01502) argues for measuring cost alongside task success. [Anthropic’s evaluation guide](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) distinguishes the actual outcome from an agent’s account of its work. | We kept failures and required reviews, compared accepted results and repriced the same inputs without cache discounts. We separated jobs that switched models from repeat runs of the same model. |
+
+## Choosing an owner
+
+The product guidance in this section was checked on 10 December 2026. Confirm availability, permissions and rates on your own host.
 
 | Design question | What the source supports | Decision in this skill |
 | --- | --- | --- |

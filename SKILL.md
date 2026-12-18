@@ -40,4 +40,4 @@ Stay direct when the comparison is missing or uncertain. A warm session that alr
 
 Delegation grants no new permissions, spend, publication, deletion, secret access or provider transfers. Keep subscription work within confirmed included allowance. Stop on quota, billing or identity changes. Worktrees separate writes. Blind or sensitive jobs require enforced read and tool boundaries. Only create authorised, necessary resources. Preserve evidence and clean up.
 
-[Codex](references/routing.md) · [Other hosts](references/hosts.md) · [Evidence](references/evaluation.md) · [Offline checks](references/acceptance-test.md) · [Claude protocol](references/claude-confirmation.md)
+[Codex](references/routing.md) · [Other hosts](references/hosts.md) · [Evidence](docs/testing.md) · [Offline checks](references/acceptance-test.md) · [Claude protocol](references/claude-confirmation.md)
