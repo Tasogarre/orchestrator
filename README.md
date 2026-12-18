@@ -35,7 +35,7 @@ flowchart LR
     class G blocked
 ```
 
-**Which route should I use?** Prefer lower total cost at equivalent quality, even if delivery takes longer. For a bounded build with independent parts, settled decisions, behavioural checks, authorised isolated Luna Max access and a fresh Sol High finish already booked, assign the whole build to one Luna owner before launch. Keep a capable owner for deadlines, shared state, judgement calls or uncertain savings. Every route must pass the same checks. Check the [eligibility rules and offline selector](references/routing.md#choosing-before-the-first-model-call) before launch.
+**Which route should I use?** Prefer lower total cost at equivalent quality within a time budget. For a bounded build with independent parts, settled decisions, behavioural checks, authorised isolated Luna Max access and a fresh Sol High finish already booked, assign the whole build to one Luna owner only if forecasts pass. Require at least 20% expected savings. Allow at most 15 extra seconds for jobs up to 30 seconds, otherwise 50% extra. Also cap the projected increase at 25% across the committed serial workload, including when it is a single job. With no reliable estimates, stay direct. Keep a capable owner for deadlines, shared state, judgement calls or uncertain savings. Every route must pass the same checks. Check the [eligibility rules and offline selector](references/routing.md#choosing-before-the-first-model-call) before launch.
 
 **Who plans and signs off?** GPT-6.2 Sol High for GPT work and Opus 5.5 High for Claude work. When a task needs a plan, that model makes the consequential decisions itself. A cheaper worker can implement the plan and run checks. Sol or Opus confirms success from the actual submission, the final checks and any required review. When it is already the parent, that confirmation happens in the same session. Use a fresh finisher when independent review is required or the checks leave a material question open.
 
@@ -47,7 +47,13 @@ The parent already has the context. Opening a cheaper model, briefing it and ask
 
 ## What we measured
 
-### Choosing the first owner
+### Cost and time limits
+
+The goal is 15 to 25% lower total cost without weakening quality. **The latest test did not establish those savings.** The final selector kept all nine held-out tasks with GPT-6.2 Sol High. Both arms passed 9/9. Guarded runs took 133.9 seconds against 140.2 direct and used 4.008 estimated credits against 3.748. This measures variation between Sol runs.
+
+Each route includes all owner and independent Sol High finishing activity. Estimates use observed caching and frozen Standard rates from 17 December 2026. The host supplied forecasts before launch. The selector cannot enforce a running timer. [Held-out study and limits](references/guardrail-study.md) · [Workflow data](docs/guardrail-workflows.csv) · [Stage data](docs/guardrail-stages.csv)
+
+### Earlier first-owner study before time limits
 
 On 18 fresh tasks, choosing the owner **before launch** saved **18.8%** in estimated credits and took **20.8% longer** than direct Sol. Running the tested candidate inside Sol cost **72.0% more** and took **61.9% longer**. All three routes passed 18/18. The selector missed the study’s 20% savings target. The cost-first default reflects a preference for smaller savings at equivalent quality. On the six eligible builds it saved 49.1% and took 62.6% longer. Equal test results cannot guarantee equivalent quality on future tasks.
 

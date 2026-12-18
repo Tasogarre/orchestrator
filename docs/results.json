@@ -1,6 +1,6 @@
 {
   "schema": "orchestrator-final-insights/v1",
-  "as_of": "2026-12-17",
+  "as_of": "2026-12-18",
   "scope": "The top-level results, unmeasured and research_and_testing fields describe the September GPT-6 study. December studies including owner_study have separate receipts and price bases. Do not add overlapping arm subtotals.",
   "implementation": {
     "treatment": "gpt-6-luna/max",
@@ -6106,6 +6106,62 @@
           "time_wins": 1,
           "median_token_change_pct": 8.552420527873384
         }
+      }
+    }
+  },
+  "guardrail_study": {
+    "date": "2026-12-18",
+    "rates_reference": "owner_study.rates_per_million_input_cached_output",
+    "reference_date": "2026-12-17",
+    "scope": "Nine held-out pairs at Standard speed. All owner and independent finishing activity included. Shared setup, qualification and grading excluded.",
+    "held_out": {
+      "forecast": {
+        "BD": [
+          0.512159,
+          24.010986
+        ],
+        "BH": [
+          0.282426,
+          47.432485
+        ],
+        "CD": [
+          0.44652,
+          20.910596
+        ],
+        "RD": [
+          0.37571,
+          10.972137
+        ]
+      },
+      "frozen": "9f26446ec1a9b5fc2088ca3643161d16346d700cb20544bb64ef40c94050b0fe",
+      "blind_grades": "345cf94e73d063f5dc46fc0ba4a3e1e6bc43b42eaf3a6d63c421e23b8ee212b7",
+      "selector": "6c944f7a6bec9eb5babd6a278a12273bd18cf31c9a333e443c94e8301b6a74e5",
+      "skill": "8c1fd1ce9801fc138a53aa7470664f36733096df4f55ac3873263ac60f09e59b",
+      "delegated": 0,
+      "delegated_delay_misses": 0,
+      "same_owner_delay_misses": 0,
+      "delegated_savings_misses": 0,
+      "D": {
+        "n": 9,
+        "first": 9,
+        "accepted": 9,
+        "credits": 3.74806,
+        "cold": 6.1983,
+        "wall": 140.225069761,
+        "tokens": 105290,
+        "requests": 18,
+        "stages": 18
+      },
+      "H": {
+        "n": 9,
+        "first": 9,
+        "accepted": 9,
+        "credits": 4.00782,
+        "cold": 6.0811,
+        "wall": 133.900441885,
+        "tokens": 104762,
+        "requests": 18,
+        "stages": 18
       }
     }
   }
