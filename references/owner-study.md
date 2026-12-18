@@ -80,7 +80,7 @@ The host used Sol on both coupled changes and reviews. Differences on those rout
 
 [Version 1.3.0](https://github.com/Tasogarre/orchestrator/tree/5d57cac7446bd135c3e7f885bef0c9137a3679a9) kept direct ownership by default. It added one sentence before the experimental conditions, “Stay direct unless the user explicitly opts into this experiment.” Removing that sentence and its trailing space recovers the tested inline text. Its selector matched the trial. The extra restriction was verified offline.
 
-[Version 1.4.0](https://github.com/Tasogarre/orchestrator/tree/v1.4.0) preferred lower total cost at equivalent quality. Its selector assumed the same cost priority used in the trial when the caller omits it. The subsequent [time and cost rules](routing.md#forecasts-and-reservations) additionally require comparable estimates. This is a policy preference for accepting a smaller saving when time permits. Both candidates still missed the original study threshold. An offline replay checks all 18 host decisions. It adds no live workflows. Neither release wording nor a warm coordinator with existing history was measured live.
+[Version 1.4.0](https://github.com/Tasogarre/orchestrator/tree/v1.4.0) preferred lower total cost at equivalent quality. Its selector assumed the same cost priority used in the trial when the caller omits it. The [forecast experiment](guardrail-study.md) tested an additional time constraint. The original host assignments remain in the data for all 18 cases. Neither release wording nor a warm coordinator with existing history was measured live.
 
 ## Measurement boundaries
 

@@ -1,4 +1,4 @@
-"""The preflight decision uses only caller declarations and starts no models."""
+"""Exercise the offline recommendation through its public entry point."""
 import json
 from pathlib import Path
 import subprocess
@@ -6,11 +6,13 @@ import sys
 import unittest
 
 
-SELECTOR = Path(__file__).resolve().parents[1] / "scripts/first_owner.py"
-READY = ["--work", "independent-build",
-            "--settled", "--checks", "--luna-ready", "--sol-finish-booked"]
-FORECAST = ["--forecast", "10", "8", "60", "75"]
-ELIGIBLE = READY + FORECAST
+ROOT = Path(__file__).resolve().parents[1]
+SELECTOR = ROOT / "scripts/first_owner.py"
+READY = ["--work", "independent-build", "--settled", "--checks", "--luna-ready",
+         "--sol-finish-booked"]
+MATCH = READY + ["--matches-panel"]
+SOL = "gpt-6.2-sol"
+LUNA = "gpt-6-luna"
 
 
 class FirstOwnerTests(unittest.TestCase):
@@ -24,69 +26,73 @@ class FirstOwnerTests(unittest.TestCase):
         return json.loads(result.stdout)
 
     def test_one_owner_with_a_real_finish(self):
-        plan = self.choose(*ELIGIBLE)
-        self.assertEqual((plan["model"], plan["effort"]), ("gpt-6-luna", "max"))
+        plan = self.choose(*MATCH)
+        evidence = json.loads((ROOT / "docs/results.json").read_text())["paired_builds"]
+        self.assertEqual((plan["model"], plan["effort"]), (LUNA, evidence["effort"]))
         self.assertEqual(plan["review_owner"], "harness")
-        self.assertEqual(plan, self.choose(*ELIGIBLE, "--priority", "cost"))
+        self.assertEqual(plan, self.choose(*MATCH, "--priority", "cost"))
+
+    def test_dry_run_previews_model_and_effort_only(self):
+        plan = self.choose(*MATCH)
+        output = subprocess.check_output([
+            sys.executable, str(ROOT / "scripts/run_codex_agent.py"), "run",
+            "--role", "worker", "--effort", plan["effort"],
+            "--service-tier", "default", "--review-owner", plan["review_owner"],
+            "--cwd", str(ROOT), "--prompt", "Implement the four modules.", "--dry-run",
+        ], text=True)
+        request = json.loads(output)
+        self.assertEqual(request["status"], "dry-run")
+        self.assertEqual(request["model"], plan["model"])
+        self.assertIn('model_reasoning_effort="low"', request["command"])
+        self.assertIn('service_tier="default"', request["command"])
+        self.assertIn("external harness", request["review_handoff"])
+        self.assertEqual(request["sandbox"], "workspace-write")
 
     def test_missing_evidence_never_earns_a_handoff(self):
-        for missing in ["--work", *READY[2:]]:
+        for missing in ["--work", *MATCH[2:]]:
             with self.subTest(missing=missing):
-                args = ELIGIBLE[2:] if missing == "--work" else [a for a in ELIGIBLE if a != missing]
+                args = MATCH[2:] if missing == "--work" else [a for a in MATCH if a != missing]
                 plan = self.choose(*args)
-                self.assertEqual((plan["model"], plan["effort"]), ("gpt-6.2-sol", "high"))
+                self.assertEqual((plan["model"], plan["effort"]), (SOL, "high"))
                 self.assertEqual(plan["review_owner"], None if missing == "--sol-finish-booked" else "harness")
 
     def test_speed_or_shared_work_stays_direct(self):
         for work in ("coupled", "review"):
-            self.assertEqual(self.choose("--work", work, *ELIGIBLE[2:])["model"], "gpt-6.2-sol")
-        self.assertEqual(self.choose(*ELIGIBLE, "--priority", "speed")["model"], "gpt-6.2-sol")
+            self.assertEqual(self.choose("--work", work, *MATCH[2:])["model"], SOL)
+        self.assertEqual(self.choose(*MATCH, "--priority", "speed")["model"], SOL)
         self.assertIsNone(self.choose()["review_owner"])
 
-    def test_missing_forecast_stays_direct(self):
-        self.assertEqual(self.choose(*READY)["model"], "gpt-6.2-sol")
+    def test_legacy_predictions_cannot_prove_a_match(self):
+        plan = self.choose(*READY, "--forecast", "10", "1", "20", "1",
+                           "--batch-seconds", "60", "3")
+        self.assertEqual(plan["model"], SOL)
+        self.assertEqual(plan["next_reserved_seconds"], "3")
 
-    def test_exact_cost_and_time_boundaries(self):
-        for cost, direct, routed, batch, reserved, eligible in [
-            ("0.8", "20", "35", "60", "0", True),
-            ("0.800001", "20", "35", "60", "0", False),
-            ("0.7", "20", "35.01", "100", "0", False),
-            ("0.7", "60", "90", "150", "7.5", True),
-            ("0.7", "60", "90.01", "200", "0", False),
-            ("0.7", "60", "90", "150", "7.51", False),
-            ("0.7", "60", "70", "59", "0", False),
-            ("0.7", "60", "50", "100", "26", False),
+    def test_local_measurements_can_veto_the_panel(self):
+        for cost, seconds, owner in [
+            ("1", "10", SOL), ("1.01", "9", SOL), ("0.5", "10.01", SOL),
+            ("0.99", "10", LUNA), ("0.5", "9", LUNA),
         ]:
-            with self.subTest(cost=cost, direct=direct, routed=routed, batch=batch, reserved=reserved):
-                plan = self.choose(*READY, "--forecast", "1", cost, direct, routed,
-                                   "--batch-seconds", batch, reserved)
-                self.assertEqual(plan["model"] == "gpt-6-luna", eligible)
+            with self.subTest(cost=cost, seconds=seconds):
+                plan = self.choose(*MATCH, "--forecast", "1", cost, "10", seconds)
+                self.assertEqual(plan["model"], owner)
 
-    def test_batch_carries_reservations_forward_without_borrowing_speedups(self):
-        reserved = "0"
-        for seconds, expected, next_total in [("34.1", "gpt-6-luna", "14.1"),
-                                               ("19", "gpt-6-luna", "14.1"),
-                                               ("31", "gpt-6.2-sol", "14.1"),
-                                               ("30.9", "gpt-6-luna", "25.0")]:
-            plan = self.choose(*READY, "--forecast", "1", "0.7", "20", seconds,
-                               "--batch-seconds", "100", reserved)
-            self.assertEqual(plan["model"], expected)
-            reserved = plan["next_reserved_seconds"]
-            self.assertEqual(reserved, next_total)
+    def test_no_borrowing_from_other_jobs(self):
+        for seconds, owner in [("10", LUNA), ("11", SOL)]:
+            plan = self.choose(*MATCH, "--forecast", "1", "0.5", "10", seconds,
+                               "--batch-seconds", "100", "2.5")
+            self.assertEqual(plan["model"], owner)
+            self.assertEqual(plan["next_reserved_seconds"], "2.5")
+        self.assertEqual(self.choose(*MATCH, "--forecast", "1", "0.5", "10", "8",
+                                     "--batch-seconds", "9", "0")["model"], SOL)
 
-    def test_single_job_uses_its_own_budget(self):
-        plan = self.choose(*READY, "--forecast", "1", "0.75", "20", "25.1")
-        self.assertEqual(plan["model"], "gpt-6.2-sol")
-
-    def test_invalid_forecasts_fail_closed(self):
+    def test_invalid_values_fail_closed(self):
         for value in ("nan", "inf", "0", "-2", "1e300", "0.1/2"):
-            r = self.invoke(*READY, "--forecast", "1", value, "40", "45")
-            self.assertNotEqual(r.returncode, 0)
-            self.assertEqual(r.stdout, "")
-        self.assertNotEqual(self.invoke(*ELIGIBLE, "--batch-seconds", "100", "-1").returncode, 0)
+            self.assertNotEqual(self.invoke(*MATCH, "--forecast", "1", value, "40", "45").returncode, 0)
+        self.assertNotEqual(self.invoke(*MATCH, "--batch-seconds", "100", "-1").returncode, 0)
 
     def test_bad_input_is_not_a_route(self):
-        for flag in ("--sol-finish", "--launch"):
+        for flag in ("--sol-finish", "--launch", "--matches"):
             result = self.invoke(flag)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout, "")

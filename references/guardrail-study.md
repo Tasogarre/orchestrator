@@ -1,6 +1,6 @@
 # Can a cheaper owner keep the wait reasonable?
 
-**The selector kept all nine held-out tasks with GPT-6.2 Sol High. The 15 to 25% savings target remains unproven.** Both routes passed every check. The comparison measures variation between fresh Sol runs and cannot establish the benefit of delegating to GPT-6 Luna Max.
+**The selector kept all nine held-out tasks with GPT-6.2 Sol High. This test established fallback behaviour only.** Both routes passed every check. The comparison measures variation between fresh Sol runs and cannot establish the benefit of delegating to GPT-6 Luna Max.
 
 ## Held-out results
 
@@ -11,9 +11,9 @@
 
 Guarded selection used 6.9% more estimated credits and took 4.5% less time. The cost ratio was 1.069, with a 95% interval of 0.804 to 1.420 from 10,000 paired resamples within job classes (seed 20261217). Repricing all input cold reversed the cost difference. The small sample and cache sensitivity limit interpretation.
 
-## Decision rule
+## What this tested
 
-The [selector](../scripts/first_owner.py) requires a forecast saving of at least 20% before a handoff. It allows up to 15 extra seconds for a direct estimate of at most 30 seconds or half the direct time for longer work. The committed serial workload must also stay within 25% of its direct time. These are [forecast limits](routing.md#forecasts-and-reservations). They cannot guarantee a completion time.
+The [frozen selector](https://github.com/Tasogarre/orchestrator/blob/v1.5.0/scripts/first_owner.py) used forecast cut-offs for savings, delay and total batch time. The experiment never demonstrated those cut-offs saved anything. The [current decision](routing.md#choosing-before-the-first-model-call) uses a [separate paired test](../docs/testing.md) that ran both implementers on every task.
 
 For the three independent builds, the host estimated 24.0 seconds direct and 47.4 seconds with Luna including review. The predicted 23.4 seconds of additional work exceeded the 15-second limit. The three coupled changes and three read-only reviews stayed direct by design. No actual handoff occurred, so this panel validates the fallback only.
 
@@ -28,4 +28,4 @@ For the three independent builds, the host estimated 24.0 seconds direct and 47.
 
 Join [workflows](../docs/guardrail-workflows.csv) by order to the workflow number in [stages](../docs/guardrail-stages.csv). D means direct and H means host selection. B, C and R identify independent builds, coupled changes and reviews. First and accepted are binary grades before and after review. Wall time is in seconds.
 
-The [summary](../docs/results.json) contains the held-out panel under `guardrail_study.held_out`. Forecast pairs give estimated credits and seconds. BD, CD and RD are direct estimates. BH is the proposed Luna route including review. The [offline checks](../tests/test_guardrail_study.py) enforce the public scope, reconstruct costs, compare delays and replay the build forecasts. Private fixtures and raw sessions are excluded.
+The [summary](../docs/results.json) contains the held-out panel under `guardrail_study.held_out`. Forecast pairs give estimated credits and seconds. BD, CD and RD are direct estimates. BH is the proposed Luna route including review. The [offline checks](../tests/test_guardrail_study.py) enforce the public scope, reconstruct costs, compare delays and verify that the frozen forecast passed the historical cost check but failed its delay check. Private fixtures and raw sessions are excluded.

@@ -6164,5 +6164,59 @@
         "stages": 18
       }
     }
+  },
+  "paired_builds": {
+    "date": "2026-12-18",
+    "effort": "low",
+    "rate_date": "2026-12-17",
+    "rates_reference": "owner_study.rates_per_million_input_cached_output",
+    "scope": "Six matched four-module Python builds, Standard speed. Both arms include one independent GPT-6.2 Sol High finish with repair, visible checks and all attempts. Shared preparation, qualification, grading and conversation excluded.",
+    "Sol": {
+      "first": 6,
+      "accepted": 6,
+      "credits": 3.83775,
+      "cold": 5.72255,
+      "wall": 215.050233,
+      "tokens": 77975
+    },
+    "Luna": {
+      "first": 5,
+      "accepted": 6,
+      "credits": 1.0026505,
+      "cold": 2.1836425,
+      "wall": 90.593938,
+      "tokens": 71206
+    },
+    "credits_ratio": {
+      "value": 0.26126,
+      "lower": 0.1981652,
+      "upper": 0.3579291,
+      "lower_pairs": 6
+    },
+    "cold_ratio": {
+      "value": 0.3815856,
+      "lower": 0.3074708,
+      "upper": 0.4648802,
+      "lower_pairs": 6
+    },
+    "wall_ratio": {
+      "value": 0.4212687,
+      "lower": 0.2757434,
+      "upper": 0.6941147,
+      "lower_pairs": 6
+    }
+  },
+  "retained_tokens": {
+    "as_of": "2026-12-18",
+    "components": {
+      "september": 345097261,
+      "codex_december": 21776993,
+      "claude_december": 16021842,
+      "review_ownership": 4925194,
+      "owner_comparisons": 2027082,
+      "routing_evaluation": 744123
+    },
+    "total": 390592495,
+    "scope": "Distinct retained research, testing and optimisation programmes, including metered qualification. Each receipt counted once. Excludes conversations, design, unmetered work and missing archives. A subtotal, not lifetime usage."
   }
 }

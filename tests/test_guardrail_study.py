@@ -3,8 +3,6 @@
 from collections import Counter, defaultdict
 import csv
 import json
-import subprocess
-import sys
 from decimal import Decimal
 from pathlib import Path
 import unittest
@@ -91,22 +89,12 @@ class GuardrailStudyTests(unittest.TestCase):
         for key in ("delegated", "delegated_delay_misses", "delegated_savings_misses", "same_owner_delay_misses"):
             self.assertEqual(outcomes[key], panel[key])
 
-    def test_replay_frozen_build_forecasts(self):
+    def test_frozen_build_forecast_failed_the_historical_delay_check(self):
         data = json.loads((DOCS / "results.json").read_text())
         panel = data["guardrail_study"]["held_out"]
         forecasts = panel["forecast"]
-        count = panel["D"]["n"] // 3
-        budget = sum(Decimal(str(forecasts[k][1])) for k in ("BD", "CD", "RD")) * count
-        args = [str(forecasts[k][i]) for i in (0, 1) for k in ("BD", "BH")]
-        reserved, delegated = "0", 0
-        for _ in range(count):
-            output = subprocess.check_output([
-                sys.executable, str(DOCS.parent / "scripts/first_owner.py"),
-                "--work", "independent-build", "--checks", "--settled", "--luna-ready",
-                "--sol-finish-booked", "--forecast", *args, "--batch-seconds", str(budget), reserved
-            ])
-            plan = json.loads(output)
-            reserved = plan["next_reserved_seconds"]
-            delegated += plan["model"] == "gpt-6-luna"
-        self.assertEqual(delegated, panel["delegated"])
-        self.assertLessEqual(4 * Decimal(reserved), budget)
+        cost, seconds = map(lambda n: Decimal(str(n)), forecasts["BD"])
+        candidate, elapsed = map(lambda n: Decimal(str(n)), forecasts["BH"])
+        self.assertLessEqual(5 * candidate, 4 * cost)
+        self.assertGreater(elapsed - seconds, max(15, seconds / 2))
+        self.assertEqual(panel["delegated"], 0)

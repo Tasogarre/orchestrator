@@ -43,12 +43,14 @@ class PublicPackageTests(unittest.TestCase):
                              (0, 0))
             self.assertTrue(tactic["pass"] and direct["pass"])
         readme = (ROOT / "README.md").read_text()
-        self.assertIn("345,097,261", readme)
-        self.assertIn("not executions of the published automatic-routing skill", readme)
+        testing = (ROOT / "docs/testing.md").read_text()
+        self.assertIn("345,097,261", testing)
+        self.assertIn("not executions of the published automatic-routing skill", testing)
         self.assertIn("Results are not guaranteed", readme)
 
     def test_packaged_relative_links_exist(self):
         paths = [ROOT / "README.md", ROOT / "SKILL.md", ROOT / "AGENTS.md"]
+        paths.append(ROOT / "docs/testing.md")
         paths.extend((ROOT / "references").glob("*.md"))
         for source in paths:
             for target in re.findall(r"\]\(([^)]+)\)", source.read_text()):
@@ -60,7 +62,8 @@ class PublicPackageTests(unittest.TestCase):
 
     def test_no_personal_paths_or_credential_shapes_in_payload(self):
         files = [ROOT / "README.md", ROOT / "SKILL.md", ROOT / "AGENTS.md",
-                 ROOT / "docs/results.json"]
+                 ROOT / "docs/results.json", ROOT / "docs/testing.md"]
+        files.extend((ROOT / "docs").glob("build-*.csv"))
         for folder in ("references", "scripts", "agents", "assets"):
             files.extend(p for p in (ROOT / folder).rglob("*") if p.is_file())
         patterns = (
@@ -77,7 +80,12 @@ class PublicPackageTests(unittest.TestCase):
                 self.assertIsNone(re.search(pattern, content), path.name)
 
     def test_banner_is_self_contained_accessible_svg(self):
-        svg = ET.parse(ROOT / "assets/orchestrator.svg").getroot()
+        readme = (ROOT / "README.md").read_text()
+        for filename in ("assets/orchestrator.svg", "assets/orchestrator-compact.svg"):
+            self.assertIn(filename, readme)
+            self.check_banner(ET.parse(ROOT / filename).getroot())
+
+    def check_banner(self, svg):
         ns = "{http://www.w3.org/2000/svg}"
         self.assertIsNotNone(svg.find(ns + "title"))
         self.assertIsNotNone(svg.find(ns + "desc"))

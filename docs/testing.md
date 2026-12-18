@@ -1,0 +1,99 @@
+# How we tested Orchestrator
+
+[README](../README.md) · [Workflow data](build-workflows.csv) · [Stage data](build-stages.csv) · [Results](results.json)
+
+## Who should implement a small build?
+
+We gave the same six jobs to **GPT-6.2 Sol High** and **GPT-6 Luna Low**. Each implementer worked alone. A fresh GPT-6.2 Sol High reviewer then checked the actual files, saw the visible test result and could repair the submission. We counted that step on both sides, including when Sol had written the code.
+
+The question was whether switching the implementer could reduce the cost of a correct delivery without increasing total elapsed time. We chose the effort setting before using any of these six cases. We kept failed checks, repairs and slow runs in the totals.
+
+| Task | Sol credits | Luna credits | Sol seconds | Luna seconds |
+| --- | ---: | ---: | ---: | ---: |
+| Stock records | 0.690 | 0.196 | 30.9 | 17.7 |
+| Repeat orders | 1.138 | 0.177 | 80.8 | 15.5 |
+| Sensor windows | 0.621 | 0.157 | 38.8 | 14.0 |
+| Paired readings | 0.548 | 0.139 | 18.5 | 13.6 |
+| Balance checks | 0.505 | 0.158 | 29.4 | 14.0 |
+| Circular queues | 0.336 | 0.176 | 16.5 | 15.8 |
+| **Total from unrounded data** | **3.838** | **1.003** | **215.1** | **90.6** |
+
+Luna used fewer estimated credits and finished sooner in all six pairs. The totals fell by **73.9% in credits** and **57.9% in elapsed time**. Pricing every input token as uncached gives 5.723 credits for Sol and 2.184 for Luna, a **61.8%** reduction. The 24 stages recorded 149,181 tokens, including 77,975 on the direct route and 71,206 on the Luna route.
+
+**Review changed one result.** Direct Sol passed 6/6 before review. Luna passed 5/6. On Balance checks, Luna returned values where the contract required indices. The visible example had no balance point, so both answers looked the same. The independent reviewer corrected the implementation and both routes finished at 6/6. For a discriminating example, `[2, 9, 2]` should return `[1]`, not `[9]`.
+
+**How sensitive is the result?** The direct Repeat orders review spent 60.8 seconds revising an already passing submission. Dropping that entire pair leaves a 69.4% credit reduction and 44.1% less time. Dropping any one pair leaves savings of 69.4–76.4% and a time reduction of 44.1–62.3%.
+
+We resampled six whole pairs with replacement 10,000 times using seed 20261218. The middle 95% of ratios of Luna totals to Sol totals spanned 0.198–0.358 for credits and 0.276–0.694 for time. These intervals describe variation across these tasks. They cannot capture variation from repeating a task or establish equal quality beyond the checks.
+
+The [selector](../scripts/first_owner.py) uses this result only for a comparable fresh build with an existing independent finish. The six jobs share one task shape and each route ran once per job. The findings do not establish a benefit for repository changes, concurrent work, other models, a warm session or an unreviewed implementation.
+
+## The six jobs
+
+Each job supplied four separate Python 3.9 modules with an empty `solve(xs)` function. Every function had to return a list, leave its input intact, handle an empty list and reject non-integers, including booleans, with `ValueError`. The specification fixed the interface, module boundaries and output order.
+
+| Job | The four behaviours we checked |
+| --- | --- |
+| Stock records | Indices of strict new highs and lows, running range, distance above the running minimum. Ties must never set records. |
+| Repeat orders | Earlier and later counts of the same value, indices of last occurrences in order, first index for each value. |
+| Sensor windows | Sum and median of every complete sliding triple, then strict interior peaks and troughs. Endpoints and plateaux cannot qualify. |
+| Paired readings | Sums and maxima of non-overlapping pairs, then even and odd positions. Drop an unmatched tail only for the pair operations. |
+| Balance checks | Exclusive prefix and suffix sums, indices with equal sums on both sides, sum of all other positions. |
+| Circular queues | One-step left and right rotations, next minus current, matches with the previous value. Wrap at both ends, including a singleton. |
+
+For example, the visible input `[3, 1, 3, 2]` in **Paired readings** must produce `[4, 5]`, `[3, 3]`, `[3, 3]` and `[1, 2]` respectively. An implementation that silently discards the last item of every odd-length list can pass this example. The hidden suite also checks odd lengths.
+
+### How the checks earn trust
+
+1. Run each visible example against the empty starter and require it to fail. Run the reference implementation against both visible and hidden checks and require it to pass.
+2. Introduce two faults separately in each module. Accept booleans as integers, or return an empty result whenever a negative number appears. All **48 faulty submissions** passed the visible example and failed the hidden checks. These controls test input handling. They cannot guarantee coverage of every algorithmic mistake.
+3. Check ten withheld integer lists and four invalid lists per module. Include negatives, repeated values, empty and singleton lists. Check output type, elements, order and input preservation. Expected values come from the reference implementations.
+4. Grade both the original and reviewed snapshots in random order on clean copies without route labels. Lock the verdicts before joining them to timings and usage. A delivery passes only if all four modules pass every check.
+
+### What a run includes
+
+The host assigned the implementer directly. Each fresh Standard session received the same brief, starter files, public example, JSON submission format and notice that the harness owned review. Models had no shell, project access or access to hidden checks. The isolated grader denied network access. We alternated which implementer went first and ran one workflow at a time.
+
+The clock covers both model calls, startup, transfer and visible checks. Credits cover all model work on each route. Shared preparation, qualification, blind grading and the coordinating conversation sit outside the comparison. There was no paid routing call. This measures a host assigning work before launch. It cannot show how often an existing chat will follow the skill.
+
+For each stage we used the [17 December 2026 Standard rate table](../references/owner-study.md#question-and-controls). Per million uncached input, cached input and output tokens, Sol cost 50, 2.5 and 250 estimated credits. Luna cost 2.5, 0.25 and 12.5. We subtract cached tokens from input before pricing uncached input. The cold calculation prices all input as uncached. These subscription runs establish no cash saving.
+
+## What else did we test?
+
+| Question | Finding and evidence |
+| --- | --- |
+| Does splitting a build four ways help? | [Single owner and four-worker comparison](../references/owner-study.md) tested simultaneous workers, a single implementer and a coordinator. The four-worker route needed integration and did not consistently beat direct work. |
+| Can a forecast prove savings? | [Nine matched jobs](../references/guardrail-study.md) kept Sol on both sides. This tests the fallback. It cannot measure a benefit from Luna. |
+| When does review help? | [Repository, coding and screenshot tests](../references/subscription-study.md) include a CLI failure missed by the ordinary suite and the cost of repairs. |
+| Who should request review? | [Claude 5.5 coding study](../references/claude-subscription-study.md) and [review ownership test](../references/duplicate-review-study.md) showed why the task itself must say when the harness has booked a review. |
+| Which results are historical? | [September diagnostics](../references/evaluation.md) studied GPT-6 on two selected tasks. They were **not executions of the published automatic-routing skill**. [External research](../references/research.md) is separate from our measurements. |
+
+## How many tokens went into testing?
+
+**390,592,495 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six pairs above are already in the final row.
+
+| Records | Tokens |
+| --- | ---: |
+| September GPT research and testing | 345,097,261 |
+| December Codex coding, repository and visual studies | 21,776,993 |
+| Claude 5.5 coding and effort study | 16,021,842 |
+| Claude review ownership | 4,925,194 |
+| Single-owner and team comparisons | 2,027,082 |
+| Routing and matched-build evaluations | 744,123 |
+| **Retained subtotal** | **390,592,495** |
+
+The December Codex row combines three separate sets of receipts (9,837,945 + 6,727,498 + 5,211,550). The public [owner stages](owner-stages.csv) account for 1,986,919 tokens, plus 40,163 in separately metered qualification and other unscored activity. The [forecast stages](guardrail-stages.csv) and [matched builds](build-stages.csv) account for 359,233 tokens together. The remaining 384,890 in the routing subtotal come from privately retained optimisation and qualification records. The public CSV files alone cannot verify these additional amounts.
+
+We counted reported usage on failed attempts and qualification work where recorded. For repeated cumulative usage events we counted the increase only. Cached input is part of input, and reasoning is part of output. We didn't add either twice.
+
+This is a lower bound on recorded research and optimisation work, not a lifetime total. Coordinating conversations, design, missing archives and unmetered work are excluded. Some early attempts had no final usage record. Unknown usage remains unknown.
+
+## Check the arithmetic
+
+From the repository root, run the offline suite.
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+```
+
+Join [workflow rows](build-workflows.csv) to [stage rows](build-stages.csv) on `workflow`. Each has one implementer and one reviewer. `first` and `accepted` record the two grades. `wall` covers the whole delivery in seconds. The [offline tests](../tests/test_paired_builds.py) reconstruct credits, timing and acceptance from the rows. [Results](results.json) also contains the wider study totals. Raw sessions and withheld fixtures stay private, so the published data supports an arithmetic audit, not a full benchmark rerun.

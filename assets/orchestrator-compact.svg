@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="172" viewBox="0 0 640 172" role="img" aria-labelledby="t d">
+  <title id="t">Orchestrator</title>
+  <desc id="d">Prefers the lower-cost route when quality is the same and stays direct when the evidence is unclear. A ring shows four steps in order: one owner builds, checks run, a fresh reviewer verifies the result, and a repair follows only if needed.</desc>
+  <defs>
+    <pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#252d38" fill-opacity=".55"/></pattern>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="960" y1="76" x2="1044" y2="160"><stop stop-color="#f778ba"/><stop offset="1" stop-color="#d085e8"/></linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="1044" y1="160" x2="960" y2="244"><stop stop-color="#d085e8"/><stop offset=".5" stop-color="#bc8cff"/><stop offset="1" stop-color="#929bc5"/></linearGradient>
+    <linearGradient id="c" gradientUnits="userSpaceOnUse" x1="960" y1="244" x2="876" y2="160"><stop stop-color="#929bc5"/><stop offset="1" stop-color="#3fb950"/></linearGradient>
+  </defs>
+  <rect width="640" height="172" rx="16" fill="#0d1017"/>
+  <rect width="640" height="172" rx="16" fill="url(#p)"/>
+  <g transform="translate(22 42) scale(1.65)" fill="#e6edf3">
+    <rect x="4" y="6" width="12" height="3.2" rx="1.6"/>
+    <rect x="4" y="12.4" width="16" height="3.2" rx="1.6"/>
+    <rect x="4" y="18.8" width="20" height="3.2" rx="1.6"/>
+  </g>
+  <g font-family="Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+    <text x="77" y="83" font-size="51" font-weight="600" letter-spacing="-1.5" fill="#e6edf3">Orchestrator</text>
+    <text x="28" y="126" font-size="26" fill="#949daa">A skill for coding agents</text>
+  </g>
+  <g transform="translate(516 86) scale(.73) translate(-960 -160)">
+  <circle cx="960" cy="160" r="84" fill="#111820" stroke="#29323e" stroke-width="10"/>
+  <g fill="none" stroke-width="10" stroke-linecap="round">
+    <path d="M960 76A84 84 0 0 1 1044 160" stroke="url(#a)"/>
+    <path d="M1044 160A84 84 0 0 1 960 244" stroke="url(#b)"/>
+    <path d="M960 244A84 84 0 0 1 876 160" stroke="url(#c)"/>
+  </g>
+  <g stroke="#0d1017" stroke-width="4">
+    <circle cx="960" cy="76" r="11" fill="#3fb950"/>
+    <circle cx="1044" cy="160" r="11" fill="#58a6ff"/>
+    <circle cx="960" cy="244" r="11" fill="#bc8cff"/>
+    <circle cx="876" cy="160" r="11" fill="#d29922"/>
+  </g>
+  </g>
+</svg>

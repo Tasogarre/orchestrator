@@ -1,0 +1,13 @@
+workflow,case,owner,first,accepted,format_owner,format_finish,wall
+1,Stock records,Sol,1,1,1,1,30.886736
+2,Stock records,Luna,1,1,1,1,17.717914
+3,Repeat orders,Luna,1,1,1,1,15.539838
+4,Repeat orders,Sol,1,1,1,1,80.838966
+5,Sensor windows,Sol,1,1,1,1,38.842252
+6,Sensor windows,Luna,1,1,1,1,13.951457
+7,Paired readings,Luna,1,1,1,1,13.610057
+8,Paired readings,Sol,1,1,1,1,18.510224
+9,Balance checks,Sol,1,1,1,1,29.435455
+10,Balance checks,Luna,0,1,1,1,13.963819
+11,Circular queues,Luna,1,1,1,1,15.810853
+12,Circular queues,Sol,1,1,1,1,16.5366
