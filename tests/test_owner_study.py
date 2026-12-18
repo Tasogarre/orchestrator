@@ -31,18 +31,27 @@ class OwnerStudyTests(unittest.TestCase):
         for row in read_csv("owner-stages.csv"):
             cls.stages[row["study"], row["workflow"]].append(row)
 
-    def test_default_replays_all_measured_host_assignments(self):
+    def test_historical_mix_with_class_means_replays_host_assignments(self):
         selector = DOCS.parent / "scripts/first_owner.py"
         work = {"B": "independent-build", "C": "coupled", "R": "review"}
         hosts = [j for j in self.jobs if j["cohort"] == "retest" and j["arm"] == "H"]
         self.assertEqual(len(hosts), 18)
+        # Retrospective sensitivity only. These estimates use outcomes from this same panel.
+        builds = [self.totals(j for j in self.jobs if j["cohort"] == "retest"
+                              and j["case"].startswith("B") and j["arm"] == arm)
+                  for arm in "DH"]
+        forecast = [f"{b[key] / b['n']:.6f}" for key in ("credits", "wall") for b in builds]
+        batch = self.data["studies"]["retest"]["D"]["wall"]
+        reserved = "0"
         for job in hosts:
             with self.subTest(case=job["case"]):
                 output = subprocess.check_output([
                     sys.executable, str(selector), "--work", work[job["case"][0]],
-                    "--settled", "--checks", "--luna-ready", "--sol-finish-booked"
+                    "--settled", "--checks", "--luna-ready", "--sol-finish-booked",
+                    "--forecast", *forecast, "--batch-seconds", f"{batch:.6f}", reserved
                 ])
                 route = json.loads(output)
+                reserved = route["next_reserved_seconds"]
                 stages = self.stages["retest", job["order"]]
                 owner, = [s for s in stages if s["role"] == "owner"]
                 self.assertEqual((route["model"], route["effort"], route["review_owner"]),

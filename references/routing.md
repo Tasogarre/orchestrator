@@ -8,8 +8,11 @@ Prefer lower total cost at equivalent quality by default. Use speed when the use
 
 ```bash
 python3 scripts/first_owner.py --work independent-build \
-  --settled --checks --luna-ready --sol-finish-booked
+  --settled --checks --luna-ready --sol-finish-booked \
+  --forecast 1.00 0.70 20 33 --batch-seconds 80 4
 ```
+
+These illustrative forecasts compare 1.00 credit and 20 seconds with 0.70 credits and 33 seconds. A 30% saving and 13 seconds of extra time pass the individual checks. The committed 80-second batch has 20 seconds of headroom. Four seconds were already reserved, so the new total is 17. On its own this job would stay direct because 13 seconds exceeds its standalone allowance of five seconds.
 
 This recommends one `gpt-6-luna` owner at `max` with `review_owner=harness`. To request that owner through the runner, use `--role worker --effort max --review-owner harness`. The caller must already have arranged a fresh GPT-6.2 Sol High reviewer with permission to repair and must still run it. Check actual model identity, isolation, allowance and authority for both stages. The recommendation cannot certify these.
 
@@ -21,7 +24,14 @@ This recommends one `gpt-6-luna` owner at `max` with `review_owner=harness`. To 
 | `--luna-ready` | The host supports and authorises isolated Luna Max execution for this job. |
 | `--sol-finish-booked` | The harness owns one confirmed, independent Sol High finish with access to the actual work. |
 
-A missing prerequisite yields a Sol High recommendation. A null review owner means the caller still needs to establish any required review assignment. If Sol is unavailable, resolve that constraint before launching. Always honour explicit user choices. With an existing coordinator, apply the [skill](../SKILL.md) inline and include remaining handoff costs. Installing the skill does not install a pre-launch hook.
+### Forecasts and reservations
+
+- Supply `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` with positive decimal estimates in consistent cost units and elapsed seconds. Compare the full delivery on both sides including launch, handoff, checks, failed attempts, repairs and equivalent finishing. Use recent comparable evidence. After repeated overruns, take the higher of the mean routed time and the mean direct time plus the median extra wait across matched pairs. If the evidence is stale or not comparable, stay direct. Never invent estimates or start a model to price a job. Missing forecasts keep the work direct. Malformed numbers stop the command.
+- Require at least **20% expected savings**. Allow up to **15 seconds extra** for a direct estimate of at most 30 seconds, otherwise up to **50% extra**. Both tests include equality.
+- Keep the planned increase within **25% of the direct serial total**. For one standalone job this tighter limit always applies. For a committed batch, pass `--batch-seconds DIRECT_TOTAL RESERVED_EXTRA` including the current job once in DIRECT_TOTAL. Start at zero reserved. Use the returned `next_reserved_seconds` for the next choice. The host serialises these decisions and owns the ledger. No capacity is created by a forecast speedup. Never pool unrelated work or sum overlapping jobs to inflate the allowance.
+- Aim for **15 to 25% aggregate savings** without sacrificing quality. A larger saving is welcome. This is a workload target, not an admission rule for each job. Record actual cost and time against forecasts. Reforecast outstanding work after delays, charge actual overruns against remaining headroom and honour tighter deadlines. Do not cancel a required finish to meet a target.
+
+The helper checks supplied values. It cannot estimate a job, learn from a run, enforce a timer or update a shared budget itself. A missing prerequisite yields a Sol High recommendation. A null review owner means the caller still needs to establish any required review assignment. If Sol is unavailable, resolve that constraint before launching. Always honour explicit user choices. With an existing coordinator, apply the [skill](../SKILL.md) inline and include remaining handoff costs. Installing the skill does not install a pre-launch hook.
 
 ## Execution roles
 

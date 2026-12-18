@@ -34,4 +34,4 @@ For Claude, the suite checks the versioned IDs, role-specific effort, allowed to
 
 ## First owner
 
-Run `python3 scripts/first_owner.py` without arguments and confirm Sol High with an unassigned reviewer. Then try the [fully specified cost-first example](routing.md#choosing-before-the-first-model-call). Confirm Luna Max and the existing harness booking without a priority flag. Explicit `--priority cost` should give the same result. Change priority to speed or omit any required confirmation and expect Sol High. The package tests exercise these boundaries without model calls.
+Run `python3 scripts/first_owner.py` without arguments and confirm Sol High with an unassigned reviewer. Then try the [fully specified cost-first example](routing.md#choosing-before-the-first-model-call). Confirm Luna Max and the existing harness booking without a priority flag. Explicit `--priority cost` should give the same result. Confirm the new reservation is 17 seconds. Omit the forecast, omit the batch from this example, change priority to speed or remove any required confirmation and expect Sol High each time. The package tests exercise these boundaries without model calls.
