@@ -1,6 +1,6 @@
 # September GPT-6 findings and their limits
 
-For current measurements, start with the [testing guide](../docs/testing.md), [reviewed builds](../docs/launch.md) and [broader workload comparison](../docs/expanded.md). The historical figures below use a different model generation, price basis and timing window.
+For current measurements, start with the [testing guide](../docs/testing.md), [reviewed builds](../docs/launch.md), [broader workload comparison](../docs/expanded.md) and [diagnosis and format study](../docs/final.md). The historical figures below use a different model generation, price basis and timing window.
 
 In the September study, the strongest retained final tactic was one coherent GPT-6 Luna Max owner
 followed by a fresh GPT-6 Sol High finish-and-repair pass. On two bounded tasks,

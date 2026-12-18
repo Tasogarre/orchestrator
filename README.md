@@ -86,13 +86,27 @@ On six new four-module Python builds, starting GPT-6 Luna Low used **75.4% fewer
 
 The clock included startup, selection, checks, review, repairs and shutdown. The jobs arrived as structured inputs. Preparing those inputs was outside the comparison. A repeat exposed an ordering error that Sol repaired. [Read the launcher study](docs/launch.md).
 
-### Can it handle a wider range of work?
+### What if the relevant files are already in hand?
+
+On **60 new faults**, starting GPT-6 Luna Low used **43.0% fewer estimated credits and took 16.8% less time** than starting GPT-6.2 Sol High. Both had one independent Sol High reviewer with permission to repair the report.
+
+| Correct diagnoses | Sol then Sol | Luna then Sol |
+| --- | ---: | ---: |
+| First report passed the executable checks and named the fault | 58/60 | 32/60 |
+| First report also explained the cause correctly | 58/60 | 29/60 |
+| Passed after review, including the explanation | 57/60 | 59/60 |
+
+**Keep the reviewer.** Sol rescued 27 Luna reports that failed the objective checks and corrected three more explanations. Two direct Sol reports gave useful explanations but missed the exact injected line, so the small final score difference is inconclusive. The task began with the relevant files and ended with a diagnosis and a test that reproduced the fault. Searching a repository and repairing the code were outside the comparison.
+
+On 12 separate implementation tasks, enforcing a JSON schema cut Luna’s malformed answers from six to zero. Working first submissions rose from 5 to 11. With review included, enforcement took 5.6% longer and used 0.3% fewer estimated credits. All 12 passed after review either way. [See the cases, review decisions and cost breakdown](docs/final.md).
+
+### How well does selection work across different jobs?
 
 We tested a separate experimental rule on **30 jobs** covering diagnosis, regression tests, data adapters, features and cases that should stay with Sol. The rule assigned 24 jobs to GPT-6 Luna Low and kept six with GPT-6.2 Sol High. Direct Sol High handled all 30 in the comparison. Both routes included a fresh Sol High reviewer on the same 29 jobs.
 
 Both routes passed 30/30 at delivery. The candidate used **26.3% fewer estimated credits and took 8.1% longer**. Direct Sol passed all 30 at first submission. The candidate needed ten rescues.
 
-Diagnosis was the only new group that saved both credits and time. The model received the relevant files up front. **The installed command stays limited to the reviewed builds above.** [See all 30 cases, five reversed repeats and the effect of malformed submissions](docs/expanded.md).
+The 30 jobs were deliberately balanced across five groups. Your project may have a different mix. **The installed command stays limited to the reviewed builds above.** [See all 30 cases and five reversed repeats](docs/expanded.md).
 
 These comparisons used Standard service and rates frozen on 17 December 2026. We counted observed cache use and all model work required for delivery, including the same review obligation on each side. Shared preparation and independent grading are excluded. Estimated credits measure model consumption. Your subscription bill may stay the same.
 
@@ -139,7 +153,7 @@ The host controls model access and permissions. A live session can choose differ
 
 ## Testing and research
 
-**398,002,030 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
+**400,129,570 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
 
 [Token breakdown](docs/testing.md#how-many-tokens-went-into-testing) · [Study data](docs/results.json) · [Research sources](references/research.md)
 
@@ -147,6 +161,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.8.2](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.2) | 18 Dec 2026 | Documented 60 paired diagnoses and 12 submission tasks, with separate checks on cause, file format and review costs. |
 | [1.8.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.1) | 18 Dec 2026 | Published results for 30 coding jobs and five repeat pairs, with case descriptions, cost breakdowns and checks on review quality. |
 | [1.8.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.0) | 18 Dec 2026 | Added a Codex command that chooses the implementer before launch, checks the files and runs one booked review. |
 | [1.7.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.7.0) | 18 Dec 2026 | Added guidance for tracing repository bugs and checking disputed requirements, with six paired repairs and review results. |

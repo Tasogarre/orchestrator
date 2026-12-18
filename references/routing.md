@@ -23,7 +23,7 @@ This recommends one `gpt-6-luna` owner at `low` with `review_owner=harness`. Giv
 
 Omitting any confirmation keeps the job with Sol High. So does `--priority speed`. Cost is the default. No flag changes the service tier. Use direct execution for existing repositories that require exploration, shared state, reviews or new kinds of work.
 
-The [broader study](../docs/expanded.md) supplied selected source files for each task. Its experimental assignments do not qualify other work for this command. Keep repository diagnosis and feature work with the current owner.
+The [broader study](../docs/expanded.md) supplied selected source files for each task. Its experimental assignments do not qualify other work for this command. The [60-diagnosis comparison](../docs/final.md) started with the relevant files and a booked Sol review. Finding those files, repairing the repository and implementing a feature remain with the current owner. A valid response format alone cannot qualify a task.
 
 ### Running a reviewed build
 

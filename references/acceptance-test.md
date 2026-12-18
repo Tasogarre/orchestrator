@@ -43,4 +43,4 @@ python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
   --review-booked --verified-independent --dry-run
 ```
 
-Expect one Luna Low owner and one Sol High reviewer. The [launcher checks](../tests/test_launch_evidence.py) cover that route. The [expanded workload checks](../tests/test_expanded.py) verify a separate experimental comparison, including jobs that stayed with Sol and a task with no review. Neither offline check changes a live assignment.
+Expect one Luna Low owner and one Sol High reviewer. The [launcher checks](../tests/test_launch_evidence.py) cover that route. The [expanded workload checks](../tests/test_expanded.py) verify a separate experimental comparison, including jobs that stayed with Sol and a task with no review. The [diagnosis and submission checks](../tests/test_final_evidence.py) verify the ten-round schedule, model pairings, schema placement, first and final grades, pricing and sensitivity by source and order. These checks read published records and make no model calls.

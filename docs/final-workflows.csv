@@ -1,0 +1,169 @@
+workflow,round,case,panel,project,arm,model,format,first_valid,first_visible,first,first_cause,edited,final_valid,final_visible,accepted,final_cause,wall,tokens,credits,cold
+1,1,paging,fresh,,selected,gpt-6-luna,enforced,1,1,1,,0,1,1,1,,14.604417,11298,0.15324,0.34172
+2,1,paging,fresh,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,22.548866,11838,0.56742,0.75590
+3,1,paging,fresh,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,19.243455,11547,0.33059,0.70755
+4,1,paging,fresh,,selected,gpt-6-luna,plain,1,1,1,,0,1,1,1,,15.391456,11326,0.1438005,0.3406325
+5,1,connections,prior,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,40.640867,14150,0.85562,1.0441
+6,1,connections,prior,,selected,gpt-6-luna,plain,0,0,0,,1,1,1,1,,45.973551,13580,0.467533,0.664365
+7,1,connections,prior,,selected,gpt-6-luna,enforced,1,1,1,,0,1,1,1,,22.826624,13092,0.22534,0.41382
+8,1,connections,prior,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,44.93798,14211,0.71119,1.08815
+9,1,iter-hops,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,0,0,unclear,1,1,1,1,correct,18.763552,12221,0.2555255,0.4523575
+10,1,iter-hops,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,19.827268,12332,0.37304,0.750
+11,1,service-printdesk,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.11717,11834,0.144718,0.34155
+12,1,service-printdesk,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,14.113979,12089,0.30349,0.68045
+13,1,iter-seating,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,0,incorrect,0,1,1,0,incorrect,29.612514,12796,0.48924,0.8662
+14,1,iter-seating,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,0,0,incorrect,1,1,1,0,incorrect,22.549654,12402,0.2929305,0.4897625
+15,1,pkg-universal,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,15.997536,12843,0.35399,0.73095
+16,1,pkg-universal,diagnosis,packaging,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.576231,12439,0.1487955,0.3456275
+17,1,service-stationery,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,17.834414,12189,0.34789,0.72485
+18,1,service-stationery,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.347597,11705,0.1471205,0.3439525
+19,1,pkg-nightlies,diagnosis,packaging,selected,gpt-6-luna,plain,1,1,0,incorrect,1,1,1,1,correct,13.308401,14865,0.2535505,0.4503825
+20,1,pkg-nightlies,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,22.781406,15407,0.54979,0.92675
+21,2,dispatch,prior,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,50.510285,14188,0.96052,1.1490
+22,2,dispatch,prior,,selected,gpt-6-luna,plain,0,0,0,,1,1,1,1,,41.431462,12979,0.620148,0.62850
+23,2,dispatch,prior,,selected,gpt-6-luna,enforced,1,1,1,,1,1,1,1,,54.585844,14231,0.625015,0.813495
+24,2,dispatch,prior,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,47.666427,13963,0.91947,1.10795
+25,2,pkg-builds,diagnosis,packaging,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,10.801584,13119,0.373853,0.382205
+26,2,pkg-builds,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,12.891935,13300,0.73020,0.73020
+27,2,iter-roster,diagnosis,more-itertools,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,18.93751,12144,0.425208,0.43356
+28,2,iter-roster,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,0,correct,0,1,1,0,correct,22.773912,12451,0.77975,0.77975
+29,2,service-availability,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.275148,11710,0.3347305,0.3430825
+30,2,service-availability,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,11.856963,11815,0.45595,0.63835
+31,2,pkg-links,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.306173,12067,0.49015,0.67255
+32,2,pkg-links,diagnosis,packaging,selected,gpt-6-luna,plain,1,1,1,unclear,1,1,1,1,correct,16.449748,12147,0.223068,0.41382
+33,2,iter-medals,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,12.648586,12044,0.47200,0.65440
+34,2,iter-medals,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,12.243324,11996,0.3592055,0.3675575
+35,2,service-ledger,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,19.755764,12349,0.75225,0.75225
+36,2,service-ledger,diagnosis,Original services,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,15.732894,11879,0.3836355,0.3919875
+37,3,windows,fresh,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,33.170397,12369,0.88545,0.88545
+38,3,windows,fresh,,selected,gpt-6-luna,enforced,1,1,1,,0,1,1,1,,23.224927,11896,0.22513,0.40753
+39,3,windows,fresh,,selected,gpt-6-luna,plain,1,1,1,,0,1,1,1,,24.834894,11913,0.4432955,0.4516475
+40,3,windows,fresh,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,22.927388,11924,0.75300,0.75300
+41,3,cli-swatches,diagnosis,Click,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.87773,13239,0.3643455,0.3726975
+42,3,cli-swatches,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,11.410423,13365,0.53025,0.71265
+43,3,pkg-fallback,diagnosis,packaging,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.482126,12456,0.1702255,0.3609775
+44,3,pkg-fallback,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.181418,12630,0.51070,0.69310
+45,3,service-mailrun,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.724806,11762,0.3161155,0.3244675
+46,3,service-mailrun,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.612579,11990,0.30470,0.66950
+47,3,db-purge,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,1,1,1,0,correct,20.909978,13375,0.62615,0.80855
+48,3,db-purge,diagnosis,tinydb,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.459297,12815,0.355798,0.36415
+49,3,service-linerows,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,17.102172,12140,0.5240,0.7064
+50,3,service-linerows,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,unclear,1,1,1,1,correct,15.84817,12018,0.2233855,0.4141375
+51,3,iter-payload,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,11.469152,11782,0.4581,0.6405
+52,3,iter-payload,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,0,correct,1,1,1,1,correct,11.008244,11700,0.162423,0.353175
+53,4,aliases,prior,,selected,gpt-6-luna,enforced,1,1,1,,1,1,1,1,,38.064423,14467,0.4318975,0.6142975
+54,4,aliases,prior,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,30.955388,14243,0.95955,0.95955
+55,4,aliases,prior,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,32.225026,14200,0.6012,0.9660
+56,4,aliases,prior,,selected,gpt-6-luna,plain,1,1,0,,1,1,1,1,,36.501298,14427,0.418793,0.609545
+57,4,cli-aliases,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,15.834051,13610,0.5735,0.7559
+58,4,cli-aliases,diagnosis,Click,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,12.639353,13466,0.2162405,0.4069925
+59,4,cli-hashtags,diagnosis,Click,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,11.498797,11753,0.3349705,0.3433225
+60,4,cli-hashtags,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,19.405489,12268,0.3732,0.7380
+61,4,service-station,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,16.094747,12096,0.3240,0.6888
+62,4,service-station,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,11.791034,11861,0.3447355,0.3530875
+63,4,db-checkpoint,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,15.500928,12382,0.52510,0.70750
+64,4,db-checkpoint,diagnosis,tinydb,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.452932,11988,0.143958,0.33471
+65,4,cache-rotation,diagnosis,cachetools,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,13.039709,13508,0.411633,0.419985
+66,4,cache-rotation,diagnosis,cachetools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,12.360009,13510,0.5471,0.7295
+67,4,service-crates,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,8.479505,11649,0.3145005,0.3228525
+68,4,service-crates,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,10.824446,11822,0.6349,0.6349
+69,5,channels,fresh,,selected,gpt-6-luna,plain,1,1,1,,0,1,1,1,,19.833129,11472,0.3849655,0.3933175
+70,5,channels,fresh,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,31.409992,12085,0.66865,0.85105
+71,5,channels,fresh,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,28.721938,12033,0.64025,0.82265
+72,5,channels,fresh,,selected,gpt-6-luna,enforced,1,1,1,,1,1,1,1,,41.249805,12508,0.658465,0.658465
+73,5,service-playbill,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,11.400534,11796,0.4576,0.6400
+74,5,service-playbill,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.236977,11628,0.1297355,0.3204875
+75,5,db-pagination,diagnosis,tinydb,selected,gpt-6-luna,plain,1,1,0,incorrect,1,1,1,1,correct,12.455087,12408,0.3676955,0.3760475
+76,5,db-pagination,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.805817,12556,0.51840,0.70080
+77,5,cli-priority,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.190983,11853,0.27945,0.64425
+78,5,cli-priority,diagnosis,Click,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.795466,11653,0.317033,0.325385
+79,5,db-cohorts,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.960689,15199,0.46655,0.83135
+80,5,db-cohorts,diagnosis,tinydb,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,13.379227,15097,0.2665455,0.4572975
+81,5,service-stocktake,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,8.854071,11646,0.1291905,0.3199425
+82,5,service-stocktake,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,16.995461,12118,0.33610,0.70090
+83,5,iter-edges,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.074301,11701,0.1420155,0.3327675
+84,5,iter-edges,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,11.099718,11843,0.27235,0.63715
+85,6,manifest,fresh,,selected,gpt-6-luna,enforced,1,1,1,,0,1,1,1,,21.322705,11655,0.2273625,0.4097625
+86,6,manifest,fresh,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,43.842103,12852,0.9990,0.9990
+87,6,manifest,fresh,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,40.969645,12725,0.61645,0.98125
+88,6,manifest,fresh,,selected,gpt-6-luna,plain,0,0,0,,1,1,1,1,,34.855906,11969,0.5583755,0.5667275
+89,6,replay,prior,,selected,gpt-6-luna,plain,1,1,1,,0,1,1,1,,21.858253,12716,0.3843755,0.3927275
+90,6,replay,prior,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,38.872549,13482,0.8083,0.9907
+91,6,replay,prior,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,32.23648,13264,0.73640,0.91880
+92,6,replay,prior,,selected,gpt-6-luna,enforced,1,1,1,,1,1,1,1,,48.51998,14055,0.72046,0.72046
+93,6,cache-dispatch,diagnosis,cachetools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,12.103844,13073,0.53045,0.71285
+94,6,cache-dispatch,diagnosis,cachetools,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,11.075019,12859,0.1872705,0.3780225
+95,6,iter-tokens,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,10.909961,12675,0.31515,0.67995
+96,6,iter-tokens,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,0,correct,1,1,1,1,correct,10.291786,12581,0.1726755,0.3634275
+97,6,pkg-markers,diagnosis,packaging,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,20.413817,12575,0.4553955,0.4637475
+98,6,pkg-markers,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,17.603903,12603,0.37335,0.73815
+99,6,iter-samples,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,15.519917,12170,0.217013,0.407765
+100,6,iter-samples,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,18.818477,12347,0.35575,0.72055
+101,6,service-roster,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.340929,11929,0.29765,0.66245
+102,6,service-roster,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,11.614024,11781,0.3519155,0.3602675
+103,6,service-timers,diagnosis,Original services,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,15.658234,11886,0.1933755,0.3841275
+104,6,service-timers,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.053132,11956,0.29420,0.65900
+105,7,partials,prior,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,26.58323,12909,0.47685,0.84165
+106,7,partials,prior,,selected,gpt-6-luna,enforced,1,1,0,,1,1,1,1,,31.569275,13317,0.524975,0.524975
+107,7,partials,prior,,selected,gpt-6-luna,plain,0,0,0,,1,1,1,1,,35.783962,12819,0.534028,0.54238
+108,7,partials,prior,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,24.620305,12889,0.64185,0.82425
+109,7,service-polls,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.02697,11661,0.314278,0.32263
+110,7,service-polls,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,14.775063,12035,0.31975,0.68455
+111,7,iter-sampling,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,0,incorrect,1,1,1,1,correct,11.880338,13183,0.385158,0.39351
+112,7,iter-sampling,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,18.466486,13530,0.42450,0.78930
+113,7,pkg-threaded,diagnosis,packaging,selected,gpt-6-luna,plain,1,1,0,incorrect,1,1,1,1,correct,11.319111,12258,0.175838,0.36659
+114,7,pkg-threaded,diagnosis,packaging,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,14.035855,12405,0.50085,0.68325
+115,7,iter-outline,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,15.348621,11900,0.3182,0.6830
+116,7,iter-outline,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,0,incorrect,1,1,1,1,correct,14.295827,11786,0.1921255,0.3828775
+117,7,service-podium,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,12.643901,12006,0.29430,0.65910
+118,7,service-podium,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,18.017535,12187,0.2453205,0.4360725
+119,7,cache-frequency,diagnosis,cachetools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,16.585734,14171,0.62695,0.80935
+120,7,cache-frequency,diagnosis,cachetools,selected,gpt-6-luna,plain,1,1,1,correct,1,1,1,1,correct,15.457948,14017,0.261708,0.45246
+121,8,redirects,fresh,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,25.976122,12117,0.80005,0.80005
+122,8,redirects,fresh,,selected,gpt-6-luna,plain,0,0,0,,1,1,1,1,,32.308972,11881,0.290128,0.48088
+123,8,redirects,fresh,,selected,gpt-6-luna,enforced,1,1,1,,0,1,1,1,,22.550541,11975,0.4099775,0.4099775
+124,8,redirects,fresh,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,24.627289,11962,0.5977,0.7801
+125,8,iter-alerts,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,20.857585,12398,0.5749,0.7573
+126,8,iter-alerts,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,0,correct,1,1,1,1,correct,18.036463,12211,0.4274455,0.4357975
+127,8,cache-leases,diagnosis,cachetools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,18.27816,14075,0.63695,0.81935
+128,8,cache-leases,diagnosis,cachetools,selected,gpt-6-luna,plain,1,1,0,incorrect,1,1,1,1,correct,12.278938,13743,0.4110655,0.4194175
+129,8,cli-progress,diagnosis,Click,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.145048,12796,0.1594105,0.3501625
+130,8,cli-progress,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,14.389917,13131,0.36715,0.73195
+131,8,service-tramways,diagnosis,Original services,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,13.513787,11784,0.173268,0.36402
+132,8,service-tramways,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,12.622174,11851,0.28975,0.65455
+133,8,db-restock,diagnosis,tinydb,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.668289,13124,0.3593105,0.3676625
+134,8,db-restock,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,14.635137,13486,0.3869,0.7517
+135,8,service-colourmode,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.388228,11877,0.29285,0.65765
+136,8,service-colourmode,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,14.424924,11891,0.202378,0.39313
+137,9,webhook,prior,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,30.601333,12716,0.5092,0.8740
+138,9,webhook,prior,,selected,gpt-6-luna,enforced,1,1,1,,1,1,1,1,,59.298385,14306,0.672445,0.854845
+139,9,webhook,prior,,selected,gpt-6-luna,plain,0,0,0,,1,1,1,1,,44.265875,12944,0.6108955,0.6192475
+140,9,webhook,prior,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,36.965196,13183,0.78475,0.96715
+141,9,db-capabilities,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,14.761786,14404,0.44220,0.80700
+142,9,db-capabilities,diagnosis,tinydb,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,14.476512,14322,0.436308,0.44466
+143,9,service-stickers,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.784011,11928,0.2958,0.6606
+144,9,service-stickers,diagnosis,Original services,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,12.387147,11737,0.1628955,0.3536475
+145,9,db-sequence,diagnosis,tinydb,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,14.593972,12996,0.2051805,0.3959325
+146,9,db-sequence,diagnosis,tinydb,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.510229,13100,0.5356,0.718
+147,9,cli-snippets,diagnosis,Click,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,9.715941,12181,0.1591505,0.3499025
+148,9,cli-snippets,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.388265,12420,0.68980,0.68980
+149,9,service-sayings,diagnosis,Original services,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,14.08937,11898,0.3679205,0.3762725
+150,9,service-sayings,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,16.255572,12127,0.51815,0.70055
+151,9,cli-sliders,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,11.682108,14726,0.5977,0.7801
+152,9,cli-sliders,diagnosis,Click,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,13.32848,14739,0.253408,0.44416
+153,10,inbox,fresh,,selected,gpt-6-luna,plain,1,1,1,,1,1,1,1,,37.597186,12501,0.424348,0.61510
+154,10,inbox,fresh,,direct,gpt-6.2-sol,plain,1,1,1,,0,1,1,1,,38.928521,12577,0.56845,0.93325
+155,10,inbox,fresh,,direct,gpt-6.2-sol,enforced,1,1,1,,0,1,1,1,,30.265539,12289,0.84885,0.84885
+156,10,inbox,fresh,,selected,gpt-6-luna,enforced,1,1,1,,1,1,1,1,,34.849189,12394,0.39063,0.57303
+157,10,iter-journal,diagnosis,more-itertools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,19.643279,13214,0.6031,0.7855
+158,10,iter-journal,diagnosis,more-itertools,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,10.655028,12690,0.170283,0.361035
+159,10,cache-backfill,diagnosis,cachetools,selected,gpt-6-luna,plain,0,0,0,missing,1,1,1,1,correct,13.89691,12009,0.1877705,0.3785225
+160,10,cache-backfill,diagnosis,cachetools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.307303,12193,0.67825,0.67825
+161,10,cli-inline,diagnosis,Click,selected,gpt-6-luna,plain,1,0,0,incorrect,1,1,1,1,correct,11.819498,15224,0.251128,0.44188
+162,10,cli-inline,diagnosis,Click,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,15.025871,15440,0.67180,0.85420
+163,10,service-announcer,diagnosis,Original services,selected,gpt-6-luna,plain,1,0,0,correct,1,1,1,1,correct,14.353879,11908,0.198643,0.389395
+164,10,service-announcer,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,20.613627,12235,0.37455,0.73935
+165,10,cache-window,diagnosis,cachetools,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,13.04014,12772,0.32380,0.68860
+166,10,cache-window,diagnosis,cachetools,selected,gpt-6-luna,plain,1,1,1,correct,0,1,1,1,correct,13.337357,12769,0.2079305,0.3986825
+167,10,service-portfolios,diagnosis,Original services,direct,gpt-6.2-sol,plain,1,1,1,correct,0,1,1,1,correct,17.012707,12231,0.34815,0.71295
+168,10,service-portfolios,diagnosis,Original services,selected,gpt-6-luna,plain,1,1,1,incorrect,1,1,1,1,correct,15.205203,12073,0.2071455,0.3978975
