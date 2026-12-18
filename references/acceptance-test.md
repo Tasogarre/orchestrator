@@ -5,7 +5,7 @@ Run from the skill checkout:
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 python3 scripts/run_codex_agent.py --help
-python3 scripts/run_codex_agent.py run --role worker --effort max --service-tier default \
+python3 scripts/run_codex_agent.py run --role worker --effort low --service-tier default \
   --cwd . --prompt "Offline routing check only." --dry-run
 python3 scripts/run_codex_agent.py run --role complex-worker --service-tier default \
   --cwd . --prompt "Offline finisher check only." --dry-run
@@ -34,4 +34,4 @@ For Claude, the suite checks the versioned IDs, role-specific effort, allowed to
 
 ## First owner
 
-Run `python3 scripts/first_owner.py` without arguments and confirm Sol High with an unassigned reviewer. Then try the [fully specified cost-first example](routing.md#choosing-before-the-first-model-call). Confirm Luna Max and the existing harness booking without a priority flag. Explicit `--priority cost` should give the same result. Confirm the new reservation is 17 seconds. Omit the forecast, omit the batch from this example, change priority to speed or remove any required confirmation and expect Sol High each time. The package tests exercise these boundaries without model calls.
+Run `python3 scripts/first_owner.py` without arguments and confirm Sol High with an unassigned reviewer. The [matched build example](routing.md#choosing-before-the-first-model-call) should recommend Luna Low with the existing harness booking. Remove any required confirmation, request speed, or supply a local comparison with higher cost or longer elapsed time. Each should return Sol High. The tests also replay the published pairs, reprice the stage records and reconcile the retained token subtotal without calling a model.

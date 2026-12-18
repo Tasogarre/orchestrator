@@ -18,21 +18,18 @@ def positive(value):
     return number
 
 
-def assess_forecast(forecast, batch):
+def local_objection(forecast, batch):
+    """A local comparison can rule out the tested route, never qualify a new one."""
     if not forecast:
-        return "missing comparable cost and time estimates", 0
+        return None
     direct_cost, routed_cost, direct, routed = forecast
-    total, reserved = batch or (direct, 0)
-    if total < direct:
-        return "batch must include the current job", 0
-    if routed_cost * 5 > direct_cost * 4:
-        return "expected saving below 20%", 0
-    extra = max(0, routed - direct)
-    if extra > max(15, direct / 2):
-        return "individual time limit exceeded", 0
-    if (reserved + extra) * 4 > total:
-        return "batch time limit exceeded", 0
-    return None, extra
+    if batch and batch[0] < direct:
+        return "batch must include the current job"
+    if routed_cost >= direct_cost:
+        return "no local cost advantage"
+    if routed > direct:
+        return "local evidence predicts a delay"
+    return None
 
 
 def choose(args):
@@ -41,23 +38,22 @@ def choose(args):
         (args.priority == "cost", "speed takes priority"),
         (args.settled, "implementation boundaries are not confirmed"),
         (args.checks, "observable acceptance checks are not confirmed"),
-        (args.luna_ready, "Luna Max access and isolation are not confirmed"),
+        (args.matches_panel, "no match to the measured four-module Python builds"),
+        (args.luna_ready, "Luna Low access and isolation are not confirmed"),
         (args.sol_finish_booked, "no confirmed independent Sol High finish"),
     )
     reason = next((why for ok, why in requirements if not ok), None)
-    extra = 0
     if reason is None:
-        reason, extra = assess_forecast(args.forecast, args.batch_seconds)
+        reason = local_objection(args.forecast, args.batch_seconds)
     plan = {
         "model": "gpt-6.2-sol" if reason else "gpt-6-luna",
-        "effort": "high" if reason else "max",
+        "effort": "high" if reason else "low",
         "review_owner": "harness" if args.sol_finish_booked else None,
-        "reason": reason or "one bounded owner with an existing Sol finish",
+        "reason": reason or "matched Python build with an existing Sol finish",
     }
 
     if args.batch_seconds:
-        reserved = args.batch_seconds[1] + extra
-        plan["next_reserved_seconds"] = format(reserved, "f")
+        plan["next_reserved_seconds"] = format(args.batch_seconds[1], "f")
     return plan
 
 
@@ -68,13 +64,15 @@ def main():
                         help="Prefer lower cost by default. Use speed for urgent work.")
     parser.add_argument("--settled", action="store_true", help="Scope and shared decisions are settled")
     parser.add_argument("--checks", action="store_true", help="Behaviour and failure checks are available")
-    parser.add_argument("--luna-ready", action="store_true", help="Luna Max is authorised, supported and isolated")
+    parser.add_argument("--matches-panel", action="store_true",
+                        help="Four independent Python list transforms, Standard, data only, no tools, project or network access (docs/testing.md)")
+    parser.add_argument("--luna-ready", action="store_true", help="Luna Low is authorised, supported and isolated")
     parser.add_argument("--sol-finish-booked", action="store_true", help="Harness will run one fresh Sol High review with repair access")
     parser.add_argument("--forecast", type=positive, nargs=4,
                         metavar=("SOL_COST", "LUNA_COST", "SOL_SECONDS", "LUNA_SECONDS"),
-                        help="All-in estimates including checks, repairs and the same finish")
+                        help="Optional local comparison including checks, repairs and the same finish")
     parser.add_argument("--batch-seconds", type=amount, nargs=2, metavar=("DIRECT_TOTAL", "RESERVED_EXTRA"),
-                        help="Serial total including this job and extra time already committed for other jobs")
+                        help="Legacy serial total and reservation, passed through without borrowing")
     print(json.dumps(choose(parser.parse_args())))
 
 

@@ -4,34 +4,30 @@ Choose ownership in the current session. A preset selects a worker when the host
 
 ## Choosing before the first model call
 
-Prefer lower total cost at equivalent quality by default. Use speed when the user requests it or the slower route risks a deadline. If a host already knows the job properties, it can ask for a recommendation locally. The selector needs no provider connection. It does not start an agent, inspect the project, book a reviewer or grant permission.
+For a fresh job the host can choose the first implementer offline. This example assumes four small Python list transformations, fixed interfaces, executable checks, Standard speed and an independent review the caller has already booked. [Check the actual tasks and limitations](../docs/testing.md) before declaring a match.
 
 ```bash
 python3 scripts/first_owner.py --work independent-build \
-  --settled --checks --luna-ready --sol-finish-booked \
-  --forecast 1.00 0.70 20 33 --batch-seconds 80 4
+  --settled --checks --matches-panel --luna-ready --sol-finish-booked
 ```
 
-These illustrative forecasts compare 1.00 credit and 20 seconds with 0.70 credits and 33 seconds. A 30% saving and 13 seconds of extra time pass the individual checks. The committed 80-second batch has 20 seconds of headroom. Four seconds were already reserved, so the new total is 17. On its own this job would stay direct because 13 seconds exceeds its standalone allowance of five seconds.
+This recommends one `gpt-6-luna` owner at `low` with `review_owner=harness`. Give the owner all four modules together as data. The host must block shell, network, tools and project access for each model, accept only the agreed file submissions and run checks separately. If the host cannot enforce these boundaries, stay direct. The harness must then run the booked independent Sol High review on the submitted files. The helper starts no model, grants no access and cannot inspect the project or verify a booking.
 
-This recommends one `gpt-6-luna` owner at `max` with `review_owner=harness`. To request that owner through the runner, use `--role worker --effort max --review-owner harness`. The caller must already have arranged a fresh GPT-6.2 Sol High reviewer with permission to repair and must still run it. Check actual model identity, isolation, allowance and authority for both stages. The recommendation cannot certify these.
-
-| Job property | Evidence the caller needs |
+| Confirmation | What the host has verified |
 | --- | --- |
-| `--work independent-build` | A bounded implementation of separable behaviours against fixed interfaces. For example, four encoders with one settled input schema. Use `coupled` for shared decisions or state, and `review` for judgement work. |
-| Optional `--priority` | Omit for cost or specify `cost`. Choose `speed` for urgent work. This selects an owner and does not change the service tier. |
-| `--settled` and `--checks` | Decisions made, writable scope known and tests for normal, compatibility and failure behaviour available. |
-| `--luna-ready` | The host supports and authorises isolated Luna Max execution for this job. |
-| `--sol-finish-booked` | The harness owns one confirmed, independent Sol High finish with access to the actual work. |
+| `--work independent-build` | The modules have separate outputs and no shared state or open design decisions. |
+| `--settled --checks` | The scope is fixed. Checks cover normal use, compatibility and failures. |
+| `--matches-panel` | The host enforces data-only submissions, with no shell, network, tools or project access. Task, effort, context and review match the paired builds. There is no local evidence of weaker quality, higher cost or longer time. |
+| `--luna-ready` | The host can run an authorised and isolated Luna Low session at Standard speed. |
+| `--sol-finish-booked` | A fresh GPT-6.2 Sol High reviewer has access to the work and permission to repair it. |
 
-### Forecasts and reservations
+Omitting any confirmation keeps the job with Sol High. So does `--priority speed`. Cost is the default. No flag changes the service tier. Use direct execution for existing repositories that require exploration, shared state, reviews or new kinds of work.
 
-- Supply `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` with positive decimal estimates in consistent cost units and elapsed seconds. Compare the full delivery on both sides including launch, handoff, checks, failed attempts, repairs and equivalent finishing. Use recent comparable evidence. After repeated overruns, take the higher of the mean routed time and the mean direct time plus the median extra wait across matched pairs. If the evidence is stale or not comparable, stay direct. Never invent estimates or start a model to price a job. Missing forecasts keep the work direct. Malformed numbers stop the command.
-- Require at least **20% expected savings**. Allow up to **15 seconds extra** for a direct estimate of at most 30 seconds, otherwise up to **50% extra**. Both tests include equality.
-- Keep the planned increase within **25% of the direct serial total**. For one standalone job this tighter limit always applies. For a committed batch, pass `--batch-seconds DIRECT_TOTAL RESERVED_EXTRA` including the current job once in DIRECT_TOTAL. Start at zero reserved. Use the returned `next_reserved_seconds` for the next choice. The host serialises these decisions and owns the ledger. No capacity is created by a forecast speedup. Never pool unrelated work or sum overlapping jobs to inflate the allowance.
-- Aim for **15 to 25% aggregate savings** without sacrificing quality. A larger saving is welcome. This is a workload target, not an admission rule for each job. Record actual cost and time against forecasts. Reforecast outstanding work after delays, charge actual overruns against remaining headroom and honour tighter deadlines. Do not cancel a required finish to meet a target.
+### Local comparisons
 
-The helper checks supplied values. It cannot estimate a job, learn from a run, enforce a timer or update a shared budget itself. A missing prerequisite yields a Sol High recommendation. A null review owner means the caller still needs to establish any required review assignment. If Sol is unavailable, resolve that constraint before launching. Always honour explicit user choices. With an existing coordinator, apply the [skill](../SKILL.md) inline and include remaining handoff costs. Installing the skill does not install a pre-launch hook.
+Use `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` to supply comparable full-delivery estimates in the same cost units and elapsed seconds. Include failures and the same review on both sides. Local figures showing no saving or a slower delivery veto the recommendation. A forecast alone cannot establish a match.
+
+For compatibility, `--batch-seconds DIRECT_TOTAL RESERVED_EXTRA` still returns the existing reservation as `next_reserved_seconds`. It cannot fund a slower job. A supplied direct total smaller than the direct job estimate invalidates the comparison. No automatic time or savings allowance applies.
 
 ## Execution roles
 
@@ -39,7 +35,7 @@ The helper checks supplied values. It cannot estimate a job, learn from a run, e
 | --- | --- | --- | --- |
 | explorer / probe | GPT-6 Luna | Low / Medium | Read-only |
 | worker / worker-high | GPT-6 Luna | High / XHigh | Write |
-| worker with explicit Max override | GPT-6 Luna | Max | Write |
+| worker with explicit effort override | GPT-6 Luna | Low for the paired builds, Max for a requested Max run | Write |
 | terra-worker | GPT-6.1 Terra | High | Write |
 | complex-worker | GPT-6.2 Sol | High | Write |
 | reviewer / critical-reviewer | GPT-6.2 Sol | High / XHigh | Read-only |
@@ -59,10 +55,10 @@ Without an explicit value, the helper honours a review assignment already writte
 
 ## Offline examples
 
-From the installed skill directory, these commands show exactly what the helper would send. They make no model calls.
+From the installed skill directory, preview the model, effort and review assignment without calling a model. The worker preset uses `workspace-write`, which permits tools and project access. These previews cannot reproduce the isolated experiment. Keep `--dry-run` in place when checking a matched recommendation.
 
 ```bash
-python3 scripts/run_codex_agent.py run --role worker --effort max \
+python3 scripts/run_codex_agent.py run --role worker --effort low --review-owner harness \
   --service-tier default --cwd . --prompt "Implement the scoped change." --dry-run
 python3 scripts/run_codex_agent.py run --role terra-worker \
   --service-tier default --cwd . --prompt "Check the narrow repair." --dry-run
