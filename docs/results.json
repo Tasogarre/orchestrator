@@ -6214,9 +6214,127 @@
       "claude_december": 16021842,
       "review_ownership": 4925194,
       "owner_comparisons": 2027082,
-      "routing_evaluation": 744123
+      "routing_evaluation": 744123,
+      "repository_repairs": 2967105
     },
-    "total": 390592495,
+    "total": 393559600,
     "scope": "Distinct retained research, testing and optimisation programmes, including metered qualification. Each receipt counted once. Excludes conversations, design, unmetered work and missing archives. A subtotal, not lifetime usage."
+  },
+  "repository_repairs": {
+    "date": "2026-12-18",
+    "rate_date": "2026-12-17",
+    "rates_per_million_input_cached_output": {
+      "gpt-6.2-sol": [
+        50,
+        2.5,
+        250
+      ],
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ]
+    },
+    "scope": "Paired fresh Python repository repairs, Standard. Each owner followed by a new GPT-6.2 Sol High reviewer with repair access. All model calls and source searches included. Shared preparation, external grading and coordination excluded.",
+    "cases": [
+      "Django 13315",
+      "youtube-dl 19",
+      "SymPy 17630",
+      "Django 13757",
+      "youtube-dl 23",
+      "Django 14667"
+    ],
+    "controls": {
+      "passed": 128,
+      "skipped": 8,
+      "expected_failure": 1,
+      "additional_probes": 6
+    },
+    "tokens": 1925386,
+    "Sol": {
+      "first": 5,
+      "review_edit": 3,
+      "accepted": 5,
+      "credits": 20.7972425,
+      "cold": 57.54595,
+      "wall": 794.706127,
+      "implement": {
+        "inspections": 33,
+        "credits": 10.409885,
+        "seconds": 414.652
+      },
+      "review": {
+        "inspections": 31,
+        "credits": 10.3873575,
+        "seconds": 378.857
+      },
+      "rescued": 0,
+      "lost": 0
+    },
+    "Luna": {
+      "first": 2,
+      "review_edit": 6,
+      "accepted": 5,
+      "credits": 13.7150745,
+      "cold": 38.881885,
+      "wall": 654.857677,
+      "implement": {
+        "inspections": 22,
+        "credits": 0.271072,
+        "seconds": 139.012
+      },
+      "review": {
+        "inspections": 36,
+        "credits": 13.4440025,
+        "seconds": 514.706
+      },
+      "rescued": 3,
+      "lost": 0
+    },
+    "sensitivity": {
+      "credits": {
+        "ratio": 0.659466009,
+        "lower_pairs": 6,
+        "omit_one_range": [
+          0.632133602,
+          0.703116464
+        ]
+      },
+      "cold": {
+        "ratio": 0.67566675,
+        "lower_pairs": 6,
+        "omit_one_range": [
+          0.584025171,
+          0.725283357
+        ]
+      },
+      "wall": {
+        "ratio": 0.824024951,
+        "lower_pairs": 5,
+        "omit_one_range": [
+          0.75975234,
+          0.886437284
+        ]
+      }
+    },
+    "other_metered_tokens": 1041719,
+    "candidate_qualified": false,
+    "interpretation": "Both routes failed the same upstream contract. A separate check against the issue report passed on both original and reviewed submissions but failed on the reference. Keep the frozen grade.",
+    "secondary_check": {
+      "case": "Django 14667",
+      "issue_expectation": {
+        "base": false,
+        "reference": false,
+        "Sol": [
+          true,
+          true
+        ],
+        "Luna": [
+          true,
+          true
+        ]
+      },
+      "affects_grade": false
+    }
   }
 }

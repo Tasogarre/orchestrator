@@ -2,6 +2,10 @@
 
 [README](../README.md) · [Workflow data](build-workflows.csv) · [Stage data](build-stages.csv) · [Results](results.json)
 
+## Finding a fault in a repository
+
+[Six paired repairs](repository-repairs.md) cover Django queries and forms, SymPy matrix operations and youtube-dl parsing and filename handling. Both implementers searched production source. We graded each patch before and after review against upstream regressions and new inputs. We keep these results separate from the small builds below because the work, tools and effort differ.
+
 ## Who should implement a small build?
 
 We gave the same six jobs to **GPT-6.2 Sol High** and **GPT-6 Luna Low**. Each implementer worked alone. A fresh GPT-6.2 Sol High reviewer then checked the actual files, saw the visible test result and could repair the submission. We counted that step on both sides, including when Sol had written the code.
@@ -85,7 +89,7 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 
 ## How many tokens went into testing?
 
-**390,592,495 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six pairs above are already in the final row.
+**393,559,600 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
 
 | Records | Tokens |
 | --- | ---: |
@@ -95,9 +99,12 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 | Claude review ownership | 4,925,194 |
 | Single-owner and team comparisons | 2,027,082 |
 | Routing and matched-build evaluations | 744,123 |
-| **Retained subtotal** | **390,592,495** |
+| Repository repair evaluation | 2,967,105 |
+| **Retained subtotal** | **393,559,600** |
 
 The December Codex row combines three separate sets of receipts (9,837,945 + 6,727,498 + 5,211,550). The public [owner stages](owner-stages.csv) account for 1,986,919 tokens, plus 40,163 in separately metered qualification and other unscored activity. The [forecast stages](guardrail-stages.csv) and [matched builds](build-stages.csv) account for 359,233 tokens together. The remaining 384,890 in the routing subtotal come from privately retained optimisation and qualification records. The public CSV files alone cannot verify these additional amounts.
+
+The [repository repair stages](repair-stages.csv) account for 1,925,386 tokens. A further 1,041,719 metered tokens cover qualification and optimisation outside the six-pair comparison.
 
 We counted reported usage on failed attempts and qualification work where recorded. For repeated cumulative usage events we counted the increase only. Cached input is part of input, and reasoning is part of output. We didn't add either twice.
 

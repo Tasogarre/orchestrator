@@ -63,6 +63,21 @@ With no job details, expect Sol High and no review booking. [Try the matched exa
 
 ## What we measured
 
+### Finding a bug in an existing project
+
+**Keep Sol High in charge of repository repairs.** On six bugs in Django, SymPy and youtube-dl, direct GPT-6.2 Sol High passed five before review. GPT-6 Luna High passed two. With a fresh GPT-6.2 Sol High reviewer able to repair either submission, both finished at **5/6**.
+
+| Six repository bugs | Sol High | Luna High |
+| --- | ---: | ---: |
+| Estimated credits including review | 20.797 | 13.715 |
+| Total elapsed time | 794.7 s | 654.9 s |
+
+Luna with review used **34.1% fewer estimated credits** and took **17.6% less time**. Sol had to rescue three Luna submissions. Both routes missed the same Django case, where the issue report and the upstream tests disagree. [See the cases, conflicting expectations and grades](docs/repository-repairs.md).
+
+These are fresh sessions with read-only source search. Estimates include implementation and review at Standard rates frozen on 17 December 2026 with observed cache use. Six pairs cannot establish equal reliability on other projects.
+
+### Building small, independent functions
+
 **One Luna Low implementer with Sol High review used 73.9% fewer estimated credits and took 57.9% less time** across six small Python builds. Both routes passed all six after review.
 
 | Six matched builds | GPT-6.2 Sol High | GPT-6 Luna Low |
@@ -88,7 +103,7 @@ The host controls model access and permissions. A live session can choose differ
 
 ## Testing and research
 
-**390,592,495 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
+**393,559,600 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
 
 [Token breakdown](docs/testing.md#how-many-tokens-went-into-testing) · [Study data](docs/results.json) · [Research sources](references/research.md)
 
@@ -96,6 +111,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.7.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.7.0) | 18 Dec 2026 | Added guidance for tracing repository bugs and checking disputed requirements, with six paired repairs and review results. |
 | [1.6.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.1) | 18 Dec 2026 | Added a check for confusing positions with values, including repeated matches. |
 | [1.6.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.0) | 18 Dec 2026 | Matched small Python builds to Luna Low with Sol review. Published six paired tests and a token ledger. |
 | [1.5.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.5.0) | 18 Dec 2026 | Added cost and time forecasts for individual jobs and batches. |
