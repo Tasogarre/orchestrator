@@ -7,10 +7,18 @@
 | Question | Where to look |
 | --- | --- |
 | What does the reviewed build command do? | [Six launcher pairs, three repeats and two checks on when the result applies](launch.md) |
+| Can a cheaper model diagnose a fault if I supply the code? | [60 matched diagnoses](final.md#where-the-savings-came-from), with first attempts, review outcomes and disputed line numbers |
+| Does a required file format make the code more reliable? | [12 jobs on both models, with and without a schema](final.md#does-enforcing-the-submission-format-help) |
 | Would the same approach help with other tasks? | [Thirty coding jobs and five reversed repeats](expanded.md), including diagnosis, test generation, adapters, features and direct controls |
 | Can another model repair a bug in an existing repository? | [Six repairs in Django, SymPy and youtube-dl](repository-repairs.md) |
 | What if the host has already chosen the implementer? | [Six independent builds](#who-should-implement-a-small-build) with their [workflow](build-workflows.csv) and [stage](build-stages.csv) records |
 | How much usage did the studies record? | [Retained token ledger](#how-many-tokens-went-into-testing) |
+
+## Diagnosis and structured submissions
+
+We ran [ten fixed rounds](final.md) with two separate questions. For 60 supplied faults, GPT-6 Luna Low followed by independent GPT-6.2 Sol High review used 43.0% fewer estimated credits and took 16.8% less time than starting with Sol High under the same review. The routes passed 59 and 57 cases after review. Direct Sol gave two useful diagnoses on different lines from the injected faults. The result supports a saving under the tested conditions. It does not establish superior quality.
+
+On 12 different jobs, requiring a precise JSON file map eliminated six invalid Luna submissions. Both models passed every job after review with or without enforcement. The format change alone did not consistently reduce costs or time. See [all 72 cases](final.md#what-each-case-tested), [168 deliveries](final-workflows.csv), [336 model stages](final-stages.csv) and [offline checks](../tests/test_final_evidence.py). No study results are pooled across the two questions.
 
 ## Testing a broader selection rule
 
@@ -109,7 +117,7 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 
 ## How many tokens went into testing?
 
-**398,002,030 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
+**400,129,570 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
 
 | Records | Tokens |
 | --- | ---: |
@@ -123,13 +131,16 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 | Launch and confirmation studies | 3,539,130 |
 | Installed launcher check | 11,026 |
 | Expanded workload study | 892,274 |
-| **Retained subtotal** | **398,002,030** |
+| Diagnosis and structured submissions | 2,127,540 |
+| **Retained subtotal** | **400,129,570** |
 
 The December Codex row combines three separate sets of receipts (9,837,945 + 6,727,498 + 5,211,550). The public [owner stages](owner-stages.csv) account for 1,986,919 tokens, plus 40,163 in separately metered qualification and other unscored activity. The [forecast stages](guardrail-stages.csv) and [matched builds](build-stages.csv) account for 359,233 tokens together. The remaining 384,890 in the routing subtotal come from privately retained optimisation and qualification records. The public CSV files alone cannot verify these additional amounts.
 
 The [launch stages](launch-stages.csv) account for 218,154 tokens. A further 3,320,976 metered tokens cover related comparisons, confirmation and qualification outside the paired launcher results.
 
 The separate installed launcher check verified one implementation and review after installation. Its 11,026 tokens add no benchmark pair. The [expanded stages](expanded-stages.csv) account for all 892,274 tokens in that study, including repeats. The two additional selector comparisons described in the [launcher report](launch.md#where-the-launcher-result-applies) are already included in the launch and confirmation row.
+
+The [final study stages](final-stages.csv) cover 1,512,103 tokens for diagnosis and 615,437 for the submission comparison. The row includes each owner and reviewer once. Offline replay and the separate reading of explanations add no model tokens to that row.
 
 The [repository repair stages](repair-stages.csv) account for 1,925,386 tokens. A further 1,041,719 metered tokens cover qualification and optimisation outside the six-pair comparison.
 

@@ -2,6 +2,14 @@
 
 Start with the [local testing guide](../docs/testing.md) for measurements. The [reviewed launcher](../docs/launch.md) measures a command you can run. The [broader workload study](../docs/expanded.md) tests an experimental choice of implementer. The sources below explain the design of those tests. Their performance figures do not transfer to this skill.
 
+## Separating a valid answer from a correct one
+
+The [diagnosis and submission study](../docs/final.md) tested two distinct hypotheses. With the source already selected, a cheaper first diagnosis could leave enough savings to cover corrections. Separately, a required JSON file map could prevent unusable submissions even when the model had written working code.
+
+The [Codex app server reference](https://learn.chatgpt.com/docs/app-server) describes a per-turn output schema. The [Structured Outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs) explains why schema-conforming content can still be mistaken. We checked these sources on 18 December 2026. We held the prompt fixed, changed enforcement on the implementation turn only and counted malformed JSON separately from behaviour failures. Both models had the same review obligation.
+
+Locally, the larger diagnosis sample retained the credit and time advantage after review. A blind reading found three first reports with an exact location and working test but a weak or wrong explanation. Reviewing those reports mattered. On the separate implementation tasks, enforcement removed the observed formatting failures without consistently reducing total cost or time. These are measurements on supplied Python examples. The sources explain the mechanism.
+
 ## Testing work in an existing project
 
 We checked the benchmark methods on 18 December 2026.

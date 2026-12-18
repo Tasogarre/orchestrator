@@ -17,7 +17,7 @@ Updating the skill does not update a Codex `--profile` entry. A profile chooses
 configuration; the skill chooses task ownership within that configuration.
 Do not add or change a global profile as an implicit installation step.
 
-On supported macOS hosts, the [reviewed build command](routing.md#running-a-reviewed-build) can assign one implementer before a new session starts. It requires a structured four-module contract. The [experimental tasks](../docs/expanded.md) measure the supplied examples only.
+On supported macOS hosts, the [reviewed build command](routing.md#running-a-reviewed-build) can assign one implementer before a new session starts. It requires a structured four-module contract. The [broader tasks](../docs/expanded.md) and [schema comparison](../docs/final.md) used a research host. The launcher’s structured build specification describes the input. Enforcing a schema on the model’s answer is a separate control.
 
 ## Claude Code
 

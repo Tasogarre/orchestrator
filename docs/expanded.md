@@ -2,7 +2,7 @@
 
 [Testing guide](testing.md) · [Cases](#what-the-30-cases-tested) · [Workflow rows](expanded-workflows.csv) · [Stage rows](expanded-stages.csv) · [Totals](results.json)
 
-**Diagnosis was the only new workload that cost less and finished sooner.** Given the relevant source files, GPT-6 Luna Low with a fresh GPT-6.2 Sol High reviewer used 43.4% fewer estimated credits and finished 14.1% sooner across six diagnoses. The reviewer had to correct two of the six. The next question is whether the advantage survives when somebody has to find the relevant files first.
+**Diagnosis was the only new workload that cost less and finished sooner.** Given the relevant source files, GPT-6 Luna Low with a fresh GPT-6.2 Sol High reviewer used 43.4% fewer estimated credits and finished 14.1% sooner across six diagnoses. The reviewer had to correct two of the six. A [separate study of 60 new faults](final.md) also found savings with the files supplied. Neither study measured the work of finding those files.
 
 The experiment tested a broader selection rule than the [released command](launch.md). It leaves the installed defaults unchanged. In particular, locating a fault in supplied code and repairing a live repository are different jobs.
 
@@ -29,7 +29,7 @@ On the 24 switches, implementation fell from 8.089 to 0.275 estimated credits, b
 
 Direct Sol passed 24/24 at first submission. Luna passed 14/24. Sol edited 18 Luna submissions and rescued ten. No accepted submission became a failure. Three of the ten misses passed the visible checks, including a diagnosis that blamed the counter update instead of the earlier calculation that discarded a decrease.
 
-Six first submissions in the primary sample contained invalid JSON. In five, the second file sat outside the required file map. One had stray punctuation. The reviewer received an empty submission in those cases and had to supply the files. In a separate **post-hoc check**, correcting only the response structure made five of the six pass without changing any Python. The package alias case still failed. The [recorded grades and costs](expanded-workflows.csv) retain all six failures and their actual reviews. The repeated ticket export also failed on the response structure and passed after the same offline correction. A future comparison should test enforced structured output on both routes.
+Six first submissions in the primary sample contained invalid JSON. In five, the second file sat outside the required file map. One had stray punctuation. The reviewer received an empty submission in those cases and had to supply the files. In a separate **post-hoc check**, correcting only the response structure made five of the six pass without changing any Python. The package alias case still failed. The [recorded grades and costs](expanded-workflows.csv) retain all six failures and their actual reviews. The repeated ticket export also failed on the response structure and passed after the same offline correction. The [controlled format comparison](final.md#does-enforcing-the-submission-format-help) tested enforcement on both routes using those six tasks and six new ones.
 
 ### How stable was the result?
 
