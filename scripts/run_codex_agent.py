@@ -628,6 +628,14 @@ def add_task_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--dry-run", action="store_true")
 
 
+def build_command(args: argparse.Namespace) -> int:
+    from reviewed_build import deliver
+
+    result = deliver(args)
+    print_json(result)
+    return 0 if result["status"] in {"dry-run", "verified"} else 1
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -644,6 +652,20 @@ def build_parser() -> argparse.ArgumentParser:
     batch_parser.add_argument("--allow-yolo", action="store_true")
     batch_parser.add_argument("--dry-run", action="store_true")
     batch_parser.set_defaults(handler=batch_command)
+
+    build = subparsers.add_parser("build", allow_abbrev=False,
+                                  help="choose the first model for a reviewed, data-only Python build")
+    build.add_argument("--spec", required=True, help="structured build JSON, never a command")
+    build.add_argument("--review-booked", action="store_true", required=True,
+                       help="this job already requires one fresh Sol High review with repair rights")
+    owner = build.add_mutually_exclusive_group()
+    owner.add_argument("--verified-independent", action="store_true",
+                       help="host verified four fresh independent tasks, including prose and scope")
+    owner.add_argument("--direct", action="store_true", help="force the reviewed Sol High baseline")
+    build.add_argument("--forecast", nargs=4, metavar=("SOL_COST", "LUNA_COST", "SOL_SECONDS", "LUNA_SECONDS"))
+    build.add_argument("--scratch", help="existing, trusted directory for isolated temporary sessions")
+    build.add_argument("--dry-run", action="store_true", help="offline preview only")
+    build.set_defaults(handler=build_command)
 
     doctor_parser = subparsers.add_parser("doctor", help="live-test all model/effort tiers")
     doctor_parser.add_argument("--cwd", required=True)
