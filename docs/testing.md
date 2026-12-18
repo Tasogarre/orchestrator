@@ -28,6 +28,21 @@ We resampled six whole pairs with replacement 10,000 times using seed 20261218. 
 
 The [selector](../scripts/first_owner.py) uses this result only for a comparable fresh build with an existing independent finish. The six jobs share one task shape and each route ran once per job. The findings do not establish a benefit for repository changes, concurrent work, other models, a warm session or an unreviewed implementation.
 
+## Catching an index error
+
+A balance point has the same sum on its left and right. The caller wants every zero-based position in order. The [worked example](examples/balance_indices.py) keeps the position and value separate. It uses the value for the two running sums and appends the position to the result.
+
+| Input | Expected indices | What this catches |
+| --- | --- | --- |
+| `[2, 9, 2]` | `[1]` | Returning the middle value `9` or the one-based position `2`. |
+| `[7]` | `[0]` | Skipping a valid match at the first position. |
+| `[0, 0, 0]` | `[0, 1, 2]` | Returning only the first match or collapsing duplicates. |
+| `[3, 1, 3, 2]` | `[]` | Inventing a match when none exists. This case alone missed the bug. |
+
+Give the implementer the examples before work begins. In the isolated grader, pass the submitted function to `check_balance_indices`. The check rejects the original submission and accepts the repaired one. The [offline regression tests](../tests/test_balance_indices.py) also compare the example implementation with independent slice sums.
+
+**Additional verification after scoring.** We replayed each of the 12 submissions before and after review on all 19,531 lists of length zero through six with values from −2 to 2. Four functions per submission gave 937,488 checks at each stage. Before review, 9,364 inputs exposed the same balance-index bug. After review, all 937,488 checks passed. This replay added no new model runs and left the blind scores unchanged.
+
 ## The six jobs
 
 Each job supplied four separate Python 3.9 modules with an empty `solve(xs)` function. Every function had to return a list, leave its input intact, handle an empty list and reject non-integers, including booleans, with `ValueError`. The specification fixed the interface, module boundaries and output order.

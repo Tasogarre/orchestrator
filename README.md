@@ -72,7 +72,7 @@ With no job details, expect Sol High and no review booking. [Try the matched exa
 | Estimated credits | 3.838 | 1.003 |
 | Total elapsed time | 215.1 s | 90.6 s |
 
-Each job required four independent list transformations. Both routes included the same checks and a fresh **GPT-6.2 Sol High** reviewer with permission to repair the submitted files. On one task Luna returned the values at balance points when the caller needed their indices. The visible example missed it. Sol corrected it.
+Each job required four independent list transformations. Both routes included the same checks and a fresh **GPT-6.2 Sol High** reviewer with permission to repair the submitted files. On one task Luna returned the values at balance points when the caller needed their indices. Sol corrected it. [See the check that catches this mistake](docs/testing.md#catching-an-index-error).
 
 One long Sol review widened the gap. Removing that pair still left Luna **69.4% cheaper and 44.1% quicker** across the other five jobs. Estimates use Standard rates frozen on 17 December 2026 and observed cache use. They measure model usage, not changes to a subscription bill.
 
@@ -96,6 +96,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.6.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.1) | 18 Dec 2026 | Added a check for confusing positions with values, including repeated matches. |
 | [1.6.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.0) | 18 Dec 2026 | Matched small Python builds to Luna Low with Sol review. Published six paired tests and a token ledger. |
 | [1.5.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.5.0) | 18 Dec 2026 | Added cost and time forecasts for individual jobs and batches. |
 | [1.4.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.4.0) | 17 Dec 2026 | Made the lowest total cost at equivalent quality the default. |

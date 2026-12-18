@@ -64,6 +64,7 @@ class PublicPackageTests(unittest.TestCase):
         files = [ROOT / "README.md", ROOT / "SKILL.md", ROOT / "AGENTS.md",
                  ROOT / "docs/results.json", ROOT / "docs/testing.md"]
         files.extend((ROOT / "docs").glob("build-*.csv"))
+        files.extend((ROOT / "docs/examples").glob("*.py"))
         for folder in ("references", "scripts", "agents", "assets"):
             files.extend(p for p in (ROOT / folder).rglob("*") if p.is_file())
         patterns = (
