@@ -23,6 +23,27 @@ This recommends one `gpt-6-luna` owner at `low` with `review_owner=harness`. Giv
 
 Omitting any confirmation keeps the job with Sol High. So does `--priority speed`. Cost is the default. No flag changes the service tier. Use direct execution for existing repositories that require exploration, shared state, reviews or new kinds of work.
 
+### Running a reviewed build
+
+The `build` command chooses the first model locally, starts one implementer and hands its submission to one fresh GPT-6.2 Sol High reviewer. The existing `run` and `batch` commands continue to honour their explicit roles. Installing the skill leaves active chats and their starting models alone.
+
+Try a [sample contract](../docs/examples/build.json) offline from the repository root.
+
+```bash
+python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
+  --review-booked --verified-independent --dry-run
+```
+
+The preview should show GPT-6 Luna Low and one Sol High review. It performs no account lookup, model call or code execution. Omit `--verified-independent` for the conservative Sol route, or use `--direct` to request Sol explicitly. A speed priority or an unfavourable [local forecast](../scripts/first_owner.py) also keeps the job with Sol. Supply forecasts as `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` including the same review and verification on both sides.
+
+**What the host must verify.** Only use this command with trusted job specifications for four fresh Python list transformations. The host must already require and authorise the independent review. The command performs that review itself. Do not book another one. Check each description against the task, including urgency, independence, hidden dependencies and data permissions. Pass `--verified-independent` only after verifying the complete match above. A description that quietly asks to read a project file still depends on a project, whatever the JSON says. Keep repository work, mixed requirements and arbitrary text outside this command.
+
+The JSON accepts only `priority` (cost or speed) and four `modules`. Each module has a distinct lowercase Python `name`, a `contract` and `examples` containing pairs of input and expected output lists. Include empty and nonempty cases. For positions, show an example where the position differs from the value. Each file must implement `solve(xs)`, preserve the input and return an integer list. Non-integer elements, including Booleans, must raise `ValueError`. The host checks the examples and a bad input before review and again afterwards.
+
+**Live operation.** This adapter requires macOS with `sandbox-exec`, the system developer tools Python, a native Codex CLI on PATH and a signed-in ChatGPT Pro profile with file authentication and included allowance. For authorised live work replace `--dry-run` with `--scratch` and an existing trusted directory for disposable sessions. Both stages use Standard speed. The transport starts in a fresh directory with model tools disabled. A separate sandbox runs the submitted functions without project or network access. Missing isolation, model changes, unavailable allowance or missing accounting stop the job. The reserve and balance checks cannot change account billing settings. Never authorise a paid fallback implicitly.
+
+Read the exit status and the JSON together. `verified` means that the reviewed files passed the supplied checks. Check the returned `files` against any additional requirements before integrating them. The command returns source as data and never applies it to your checkout. The response also contains the first submission, both check results, the route, stage receipts and timings. Keep it private. On failure preserve any receipts and investigate before retrying.
+
 ### Debugging an existing repository
 
 Use `python3 scripts/first_owner.py --work repository-repair` for a fault that requires tracing existing code. It keeps Sol High in charge even if a local forecast favours a handoff. The [paired repairs](../docs/repository-repairs.md) found substantial dependence on a reviewer and one disputed requirement. The small-build flags cannot qualify repository work.

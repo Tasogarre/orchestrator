@@ -61,6 +61,19 @@ With no job details, expect Sol High and no review booking. [Try the matched exa
 
 </details>
 
+## Choose the model before launch
+
+For a fresh build of four independent Python functions with an existing review requirement, the Codex runner can choose the implementer locally. A fresh Sol High reviewer checks the submitted files and can repair them. Preview both assignments without a model call.
+
+```bash
+python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
+  --review-booked --verified-independent --dry-run
+```
+
+The live runner supports macOS with a signed-in Codex Pro profile. It returns files for inspection and leaves your checkout untouched. [See the requirements and live command](references/routing.md#running-a-reviewed-build).
+
+[See the launcher retest](docs/launch.md) for pass rates, cost and elapsed time through the final checks.
+
 ## What we measured
 
 ### Finding a bug in an existing project
@@ -103,7 +116,7 @@ The host controls model access and permissions. A live session can choose differ
 
 ## Testing and research
 
-**393,559,600 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
+**397,098,730 tokens** are accounted for across retained research, testing and optimisation records. This is a verified subtotal. It excludes missing records, unmetered work and coordinating conversations.
 
 [Token breakdown](docs/testing.md#how-many-tokens-went-into-testing) · [Study data](docs/results.json) · [Research sources](references/research.md)
 
@@ -111,6 +124,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.8.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.0) | 18 Dec 2026 | Added a Codex command that chooses the implementer before launch, checks the files and runs one booked review. |
 | [1.7.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.7.0) | 18 Dec 2026 | Added guidance for tracing repository bugs and checking disputed requirements, with six paired repairs and review results. |
 | [1.6.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.1) | 18 Dec 2026 | Added a check for confusing positions with values, including repeated matches. |
 | [1.6.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.6.0) | 18 Dec 2026 | Matched small Python builds to Luna Low with Sol review. Published six paired tests and a token ledger. |

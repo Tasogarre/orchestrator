@@ -6215,9 +6215,10 @@
       "review_ownership": 4925194,
       "owner_comparisons": 2027082,
       "routing_evaluation": 744123,
-      "repository_repairs": 2967105
+      "repository_repairs": 2967105,
+      "launch_evaluation": 3539130
     },
-    "total": 393559600,
+    "total": 397098730,
     "scope": "Distinct retained research, testing and optimisation programmes, including metered qualification. Each receipt counted once. Excludes conversations, design, unmetered work and missing archives. A subtotal, not lifetime usage."
   },
   "repository_repairs": {
@@ -6336,5 +6337,126 @@
       },
       "affects_grade": false
     }
+  },
+  "launch_builds": {
+    "date": "2026-12-18",
+    "rate_date": "2026-12-17",
+    "rates_per_million_input_cached_output": {
+      "gpt-6.2-sol": [
+        50,
+        2.5,
+        250
+      ],
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ]
+    },
+    "tokens": 218154,
+    "requests": 36,
+    "other_retained_tokens": 3320976,
+    "primary": {
+      "Sol": {
+        "credits": 3.98941,
+        "cold": 4.55485,
+        "wall": 133.116026,
+        "tokens": 73805,
+        "first": 6,
+        "accepted": 6,
+        "edited": 0,
+        "jobs": 6,
+        "median": 22.943525
+      },
+      "Luna": {
+        "credits": 0.9821595,
+        "cold": 2.1464475,
+        "wall": 100.808452,
+        "tokens": 71585,
+        "first": 6,
+        "accepted": 6,
+        "edited": 0,
+        "jobs": 6,
+        "median": 16.309086
+      },
+      "sensitivity": {
+        "credits": {
+          "ratio": 0.246191667,
+          "lower_pairs": 6,
+          "omit_one_range": [
+            0.234258567,
+            0.260321047
+          ]
+        },
+        "cold": {
+          "ratio": 0.471244388,
+          "lower_pairs": 6,
+          "omit_one_range": [
+            0.46501406,
+            0.476390598
+          ]
+        },
+        "wall": {
+          "ratio": 0.757297637,
+          "lower_pairs": 6,
+          "omit_one_range": [
+            0.738898543,
+            0.775695606
+          ]
+        }
+      }
+    },
+    "repeat": {
+      "Sol": {
+        "credits": 1.71211,
+        "cold": 2.27755,
+        "wall": 68.381988,
+        "tokens": 36927,
+        "first": 3,
+        "accepted": 3,
+        "edited": 0,
+        "jobs": 3,
+        "median": 23.23122
+      },
+      "Luna": {
+        "credits": 0.450419,
+        "cold": 1.040915,
+        "wall": 48.659288,
+        "tokens": 35837,
+        "first": 2,
+        "accepted": 3,
+        "edited": 1,
+        "jobs": 3,
+        "median": 15.973898
+      },
+      "sensitivity": {
+        "credits": {
+          "ratio": 0.263078307,
+          "lower_pairs": 3,
+          "omit_one_range": [
+            0.233581148,
+            0.306715373
+          ]
+        },
+        "cold": {
+          "ratio": 0.457032776,
+          "lower_pairs": 3,
+          "omit_one_range": [
+            0.452711303,
+            0.464815978
+          ]
+        },
+        "wall": {
+          "ratio": 0.711580482,
+          "lower_pairs": 3,
+          "omit_one_range": [
+            0.685340672,
+            0.753639811
+          ]
+        }
+      }
+    },
+    "scope": "Six new structured Python builds with three reverse-order repeats. CLI start through shutdown, including an independent Sol High review, all repairs and example checks. Excludes shared preparation and hidden grading. Cold reprices the same input without cache discounts.",
+    "models": "GPT-6.2 Sol High direct or GPT-6 Luna Low selected before launch. Standard speed. Independent GPT-6.2 Sol High finish on both."
   }
 }
