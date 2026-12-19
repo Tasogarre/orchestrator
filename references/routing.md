@@ -70,7 +70,7 @@ The owner names the first faulty operation. The reviewer sees the report, host c
 
 A successful live run returns `status: reproduced`, a reviewed `report` and a `reproduction` with the entry point, arguments, expected and observed values. The accent example returns 4 where the check expects 5. The host checks that the cited one-based line ran when Python imported the supplied modules or called the entry point for the failing example. It then repeats the check in a fresh interpreter and compares the mismatch and executed lines. This proves coverage and reproducibility. Assess the cause separately before acting on it. An empty or invalid review fails the job.
 
-The [60-case study](../docs/final.md) used an injected fault, a model-written reproducer and two reference repairs. The live command has no answer key. Its named checks and structured report are a narrower interface, tested offline.
+The [60-case study](../docs/final.md) used an injected fault, a model-written reproducer and two reference repairs. The live command has no answer key. The [live comparison](../docs/live.md) used supplied checks and a structured report. The Luna-first route delivered 46 of 48 correct diagnoses. Direct Sol with the same review delivered 48. When exact fault location is essential, replace `--verified-source` with `--direct`. The selector cannot infer that requirement from the symptoms.
 
 ### Running a reviewed build
 
@@ -85,7 +85,7 @@ Verify the complete scope outside the job data. A description that quietly asks 
 
 The JSON accepts only `priority` (`cost` or `speed`) and four `modules`. Each module has a distinct lowercase Python `name`, a `contract` and `examples` containing pairs of input and expected output lists. Include empty and nonempty cases. For positions, show an example where the position differs from the value. Each file must implement `solve(xs)`, preserve the input and return an integer list. Non-integer elements, including Booleans, must raise `ValueError`. The host checks the examples and a bad input before review and again afterwards.
 
-Luna’s schema requires exactly the four named files. The reviewer can submit a correction or keep the originals. A live result of `verified` means the reviewed files passed these checks. Inspect the returned `files` and test other requirements before integrating them. The command never applies them to your checkout. The [build comparison](../docs/launch.md) measured the route before schema enforcement.
+Luna’s schema requires exactly the four named files. The reviewer can submit a correction or keep the originals. A live result of `verified` means the reviewed files passed these checks. Inspect the returned `files` and test other requirements before integrating them. The command never applies them to your checkout. The [live comparison](../docs/live.md) measured the released route on 12 builds. The [earlier comparison](../docs/launch.md) measured six before schema enforcement.
 
 ### Debugging an existing repository
 

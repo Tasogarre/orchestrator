@@ -1,6 +1,6 @@
 {
   "schema": "orchestrator-final-insights/v1",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "scope": "The top-level results, unmeasured and research_and_testing fields describe the September GPT-6 study. December studies including owner_study have separate receipts and price bases. Do not add overlapping arm subtotals.",
   "implementation": {
     "treatment": "gpt-6-luna/max",
@@ -6207,7 +6207,7 @@
     }
   },
   "retained_tokens": {
-    "as_of": "2026-12-18",
+    "as_of": "2026-12-19",
     "components": {
       "september": 345097261,
       "codex_december": 21776993,
@@ -6219,9 +6219,10 @@
       "launch_evaluation": 3539130,
       "installed_check": 11026,
       "expanded_workloads": 892274,
-      "final_confirmation": 2127540
+      "final_confirmation": 2127540,
+      "installed_routes": 1480199
     },
-    "total": 400129570,
+    "total": 401609769,
     "scope": "Distinct retained research, testing and optimisation programmes, including metered qualification. Each receipt counted once. Excludes conversations, design, unmetered work and missing archives. A subtotal, not lifetime usage."
   },
   "repository_repairs": {
@@ -8736,6 +8737,1227 @@
             "webhook"
           ],
           "meets_observed_rule": false
+        }
+      }
+    }
+  },
+  "installed_routes": {
+    "date": "2026-12-19",
+    "release": "1.9.0",
+    "commit": "c4dd0eae160cd65506b846c8a15c5f3672269b5e",
+    "workflows": 120,
+    "stages": 239,
+    "metered_stages": 238,
+    "tokens": 1480199,
+    "requests": 238,
+    "by_model": {
+      "gpt-6.2-sol": {
+        "input": 1088338,
+        "cached": 549120,
+        "output": 34838,
+        "reasoning": 14605,
+        "tokens": 1123176,
+        "requests": 179,
+        "credits": 37.0432,
+        "cold": 63.1264,
+        "stages": 179
+      },
+      "gpt-6-luna": {
+        "input": 349227,
+        "cached": 0,
+        "output": 7796,
+        "reasoning": 0,
+        "tokens": 357023,
+        "requests": 59,
+        "credits": 0.9705175,
+        "cold": 0.9705175,
+        "stages": 59
+      }
+    },
+    "rates_per_million_input_cached_output": {
+      "gpt-6.2-sol": [
+        50,
+        2.5,
+        250
+      ],
+      "gpt-6-luna": [
+        2.5,
+        0.25,
+        12.5
+      ]
+    },
+    "rate_date": "2026-12-17",
+    "scope": "Standard. Both routes booked a fresh Sol High review. Time from launcher start to exit. Excludes common preparation, outer allowance probes, grading and coordination. Attempts include failures. Costs and intervals compare complete matched pairs only. Missing receipt excluded from retained token subtotal.",
+    "panels": {
+      "diagnosis": {
+        "n": 47,
+        "direct": {
+          "first": 46,
+          "accepted": 47,
+          "initial_host": 47,
+          "final_host": 47,
+          "changed": 43,
+          "tokens": 587819,
+          "before_review": 290.859296,
+          "runner": 616.788883,
+          "credits": 19.97215,
+          "cold": 32.37535,
+          "wall": 625.799013,
+          "rescued": 1,
+          "regressed": 0,
+          "median_seconds": 12.982936,
+          "slowest": 23.506718,
+          "p95": 18.930002,
+          "per_accepted": 0.4249394,
+          "owner": {
+            "input": 282240,
+            "cached": 142080,
+            "output": 6298,
+            "reasoning": 1944,
+            "tokens": 288538,
+            "requests": 47,
+            "credits": 8.9377,
+            "cold": 15.6865
+          },
+          "review": {
+            "input": 290657,
+            "cached": 119040,
+            "output": 8624,
+            "reasoning": 3547,
+            "tokens": 299281,
+            "requests": 47,
+            "credits": 11.03445,
+            "cold": 16.68885
+          }
+        },
+        "routed": {
+          "first": 34,
+          "accepted": 46,
+          "initial_host": 46,
+          "final_host": 47,
+          "changed": 47,
+          "tokens": 584083,
+          "before_review": 205.206533,
+          "runner": 544.942211,
+          "credits": 9.64475,
+          "cold": 17.48795,
+          "wall": 553.964789,
+          "rescued": 12,
+          "regressed": 0,
+          "median_seconds": 11.332635,
+          "slowest": 23.024568,
+          "p95": 13.54903,
+          "per_accepted": 0.2096685,
+          "owner": {
+            "input": 281495,
+            "cached": 0,
+            "output": 3477,
+            "reasoning": 0,
+            "tokens": 284972,
+            "requests": 47,
+            "credits": 0.7472,
+            "cold": 0.7472
+          },
+          "review": {
+            "input": 290185,
+            "cached": 165120,
+            "output": 8926,
+            "reasoning": 3677,
+            "tokens": 299111,
+            "requests": 47,
+            "credits": 8.89755,
+            "cold": 16.74075
+          }
+        },
+        "savings_pct": {
+          "credits": 51.709,
+          "cold": 45.9837,
+          "wall": 11.4788,
+          "tokens": 0.6356,
+          "runner": 11.6485
+        },
+        "wins": [],
+        "losses": [
+          "library-a-roster"
+        ],
+        "slower": 4,
+        "largest_delay": 1.222408,
+        "worst_delay_case": "library-a-hops",
+        "cheaper": 46,
+        "new_loss_upper_95": null,
+        "observed_gate": false,
+        "attempts": {
+          "direct": {
+            "n": 48,
+            "first": 47,
+            "accepted": 48,
+            "metered": 48,
+            "wall": 638.299463,
+            "recorded_credits": 20.4437,
+            "recorded_cold": 33.0293
+          },
+          "routed": {
+            "n": 48,
+            "first": 34,
+            "accepted": 46,
+            "metered": 47,
+            "wall": 559.172392,
+            "recorded_credits": 9.64475,
+            "recorded_cold": 17.48795
+          },
+          "losses": [
+            "library-a-roster",
+            "fulfilment-sleeves"
+          ],
+          "wins": []
+        },
+        "decision": "incomplete",
+        "intervals": {
+          "credits": [
+            46.0571,
+            56.7874
+          ],
+          "cold": [
+            45.4125,
+            46.4865
+          ],
+          "wall": [
+            8.6745,
+            14.3581
+          ],
+          "accepted": [
+            -6.383,
+            0.0
+          ]
+        },
+        "leave_block_out": [
+          {
+            "credits": 52.1501,
+            "cold": 45.9318,
+            "wall": 11.2678,
+            "tokens": 0.6183,
+            "runner": 11.44,
+            "pairs": 39,
+            "losses": 1
+          },
+          {
+            "credits": 50.2484,
+            "cold": 45.7378,
+            "wall": 9.7998,
+            "tokens": 0.5552,
+            "runner": 9.9507,
+            "pairs": 39,
+            "losses": 1
+          },
+          {
+            "credits": 52.7545,
+            "cold": 46.2474,
+            "wall": 11.7161,
+            "tokens": 0.6529,
+            "runner": 11.8927,
+            "pairs": 39,
+            "losses": 0
+          },
+          {
+            "credits": 49.4393,
+            "cold": 46.0094,
+            "wall": 11.5201,
+            "tokens": 0.6447,
+            "runner": 11.6898,
+            "pairs": 40,
+            "losses": 1
+          },
+          {
+            "credits": 52.8727,
+            "cold": 46.0216,
+            "wall": 12.9497,
+            "tokens": 0.6737,
+            "runner": 13.1348,
+            "pairs": 39,
+            "losses": 1
+          },
+          {
+            "credits": 52.6987,
+            "cold": 45.9555,
+            "wall": 11.6019,
+            "tokens": 0.6687,
+            "runner": 11.7652,
+            "pairs": 39,
+            "losses": 1
+          }
+        ],
+        "pre_stop": {
+          "credits": 51.6451,
+          "cold": 46.0416,
+          "wall": 14.0686,
+          "tokens": 0.7675,
+          "runner": 14.2514,
+          "pairs": 24,
+          "losses": 1
+        },
+        "after_stop": {
+          "credits": 50.6701,
+          "cold": 45.9793,
+          "wall": 8.871,
+          "tokens": 0.5066,
+          "runner": 9.0337,
+          "pairs": 21,
+          "losses": 0
+        },
+        "first_arm": {
+          "direct": {
+            "credits": 48.5246,
+            "cold": 46.2527,
+            "wall": 12.507,
+            "tokens": 0.6895,
+            "runner": 12.6901,
+            "pairs": 23,
+            "losses": 0
+          },
+          "routed": {
+            "credits": 54.2894,
+            "cold": 45.7309,
+            "wall": 10.5441,
+            "tokens": 0.5845,
+            "runner": 10.7023,
+            "pairs": 24,
+            "losses": 1
+          }
+        }
+      },
+      "build": {
+        "n": 12,
+        "direct": {
+          "first": 12,
+          "accepted": 12,
+          "initial_host": 12,
+          "final_host": 12,
+          "changed": 0,
+          "tokens": 149581,
+          "before_review": 179.208141,
+          "runner": 259.395132,
+          "credits": 5.54245,
+          "cold": 9.19045,
+          "wall": 261.695973,
+          "rescued": 0,
+          "regressed": 0,
+          "median_seconds": 19.471417,
+          "slowest": 28.549555,
+          "p95": 28.549555,
+          "per_accepted": 0.4618708,
+          "owner": {
+            "input": 67990,
+            "cached": 38400,
+            "output": 6697,
+            "reasoning": 1776,
+            "tokens": 74687,
+            "requests": 12,
+            "credits": 3.24975,
+            "cold": 5.07375
+          },
+          "review": {
+            "input": 73034,
+            "cached": 38400,
+            "output": 1860,
+            "reasoning": 1728,
+            "tokens": 74894,
+            "requests": 12,
+            "credits": 2.2927,
+            "cold": 4.1167
+          }
+        },
+        "routed": {
+          "first": 12,
+          "accepted": 12,
+          "initial_host": 12,
+          "final_host": 12,
+          "changed": 2,
+          "tokens": 146793,
+          "before_review": 114.225209,
+          "runner": 200.19366,
+          "credits": 2.3828175,
+          "cold": 4.3892175,
+          "wall": 202.48066,
+          "rescued": 0,
+          "regressed": 0,
+          "median_seconds": 15.684729,
+          "slowest": 24.241261,
+          "p95": 24.241261,
+          "per_accepted": 0.1985681,
+          "owner": {
+            "input": 67732,
+            "cached": 0,
+            "output": 4319,
+            "reasoning": 0,
+            "tokens": 72051,
+            "requests": 12,
+            "credits": 0.2233175,
+            "cold": 0.2233175
+          },
+          "review": {
+            "input": 72598,
+            "cached": 42240,
+            "output": 2144,
+            "reasoning": 1850,
+            "tokens": 74742,
+            "requests": 12,
+            "credits": 2.1595,
+            "cold": 4.1659
+          }
+        },
+        "savings_pct": {
+          "credits": 57.0079,
+          "cold": 52.2415,
+          "wall": 22.6275,
+          "tokens": 1.8639,
+          "runner": 22.8229
+        },
+        "wins": [],
+        "losses": [],
+        "slower": 1,
+        "largest_delay": 0.72479,
+        "worst_delay_case": "builds-signals",
+        "cheaper": 12,
+        "new_loss_upper_95": 22.09,
+        "observed_gate": true,
+        "attempts": {
+          "direct": {
+            "n": 12,
+            "first": 12,
+            "accepted": 12,
+            "metered": 12,
+            "wall": 261.695973,
+            "recorded_credits": 5.54245,
+            "recorded_cold": 9.19045
+          },
+          "routed": {
+            "n": 12,
+            "first": 12,
+            "accepted": 12,
+            "metered": 12,
+            "wall": 202.48066,
+            "recorded_credits": 2.3828175,
+            "recorded_cold": 4.3892175
+          },
+          "losses": [],
+          "wins": []
+        },
+        "decision": "met",
+        "intervals": {
+          "credits": [
+            45.9959,
+            65.6592
+          ],
+          "cold": [
+            50.1446,
+            54.1612
+          ],
+          "wall": [
+            15.4436,
+            29.7641
+          ],
+          "accepted": [
+            0.0,
+            0.0
+          ]
+        },
+        "leave_block_out": [
+          {
+            "credits": 58.3714,
+            "cold": 52.7445,
+            "wall": 23.2253,
+            "tokens": 1.8012,
+            "runner": 23.4374,
+            "pairs": 10,
+            "losses": 0
+          },
+          {
+            "credits": 54.8601,
+            "cold": 51.6819,
+            "wall": 20.1081,
+            "tokens": 1.6438,
+            "runner": 20.286,
+            "pairs": 10,
+            "losses": 0
+          },
+          {
+            "credits": 53.6925,
+            "cold": 52.1209,
+            "wall": 23.7379,
+            "tokens": 1.9516,
+            "runner": 23.9396,
+            "pairs": 10,
+            "losses": 0
+          },
+          {
+            "credits": 57.1738,
+            "cold": 52.1126,
+            "wall": 22.3376,
+            "tokens": 1.9355,
+            "runner": 22.532,
+            "pairs": 10,
+            "losses": 0
+          },
+          {
+            "credits": 56.0188,
+            "cold": 52.3746,
+            "wall": 22.7752,
+            "tokens": 1.8788,
+            "runner": 22.9635,
+            "pairs": 10,
+            "losses": 0
+          },
+          {
+            "credits": 61.5638,
+            "cold": 52.4185,
+            "wall": 23.5298,
+            "tokens": 1.9714,
+            "runner": 23.7269,
+            "pairs": 10,
+            "losses": 0
+          }
+        ],
+        "pre_stop": {
+          "credits": 62.9715,
+          "cold": 52.5366,
+          "wall": 23.8564,
+          "tokens": 2.1868,
+          "runner": 24.0417,
+          "pairs": 6,
+          "losses": 0
+        },
+        "after_stop": {
+          "credits": 49.8627,
+          "cold": 51.9377,
+          "wall": 21.3318,
+          "tokens": 1.5392,
+          "runner": 21.5376,
+          "pairs": 6,
+          "losses": 0
+        },
+        "first_arm": {
+          "direct": {
+            "credits": 44.1568,
+            "cold": 51.0575,
+            "wall": 20.3413,
+            "tokens": 1.4752,
+            "runner": 20.5181,
+            "pairs": 6,
+            "losses": 0
+          },
+          "routed": {
+            "credits": 66.1766,
+            "cold": 53.3759,
+            "wall": 24.7283,
+            "tokens": 2.2461,
+            "runner": 24.9387,
+            "pairs": 6,
+            "losses": 0
+          }
+        }
+      },
+      "combined": {
+        "n": 59,
+        "direct": {
+          "first": 58,
+          "accepted": 59,
+          "initial_host": 59,
+          "final_host": 59,
+          "changed": 43,
+          "tokens": 737400,
+          "before_review": 470.067437,
+          "runner": 876.184015,
+          "credits": 25.5146,
+          "cold": 41.5658,
+          "wall": 887.494986,
+          "rescued": 1,
+          "regressed": 0,
+          "median_seconds": 13.448943,
+          "slowest": 28.549555,
+          "p95": 27.475853,
+          "per_accepted": 0.4324508,
+          "owner": {
+            "input": 350230,
+            "cached": 180480,
+            "output": 12995,
+            "reasoning": 3720,
+            "tokens": 363225,
+            "requests": 59,
+            "credits": 12.18745,
+            "cold": 20.76025
+          },
+          "review": {
+            "input": 363691,
+            "cached": 157440,
+            "output": 10484,
+            "reasoning": 5275,
+            "tokens": 374175,
+            "requests": 59,
+            "credits": 13.32715,
+            "cold": 20.80555
+          }
+        },
+        "routed": {
+          "first": 46,
+          "accepted": 58,
+          "initial_host": 58,
+          "final_host": 59,
+          "changed": 49,
+          "tokens": 730876,
+          "before_review": 319.431742,
+          "runner": 745.135871,
+          "credits": 12.0275675,
+          "cold": 21.8771675,
+          "wall": 756.445449,
+          "rescued": 12,
+          "regressed": 0,
+          "median_seconds": 11.820001,
+          "slowest": 24.241261,
+          "p95": 21.1118,
+          "per_accepted": 0.2073719,
+          "owner": {
+            "input": 349227,
+            "cached": 0,
+            "output": 7796,
+            "reasoning": 0,
+            "tokens": 357023,
+            "requests": 59,
+            "credits": 0.9705175,
+            "cold": 0.9705175
+          },
+          "review": {
+            "input": 362783,
+            "cached": 207360,
+            "output": 11070,
+            "reasoning": 5527,
+            "tokens": 373853,
+            "requests": 59,
+            "credits": 11.05705,
+            "cold": 20.90665
+          }
+        },
+        "savings_pct": {
+          "credits": 52.8601,
+          "cold": 47.3674,
+          "wall": 14.7662,
+          "tokens": 0.8847,
+          "runner": 14.9567
+        },
+        "wins": [],
+        "losses": [
+          "library-a-roster"
+        ],
+        "slower": 5,
+        "largest_delay": 1.222408,
+        "worst_delay_case": "library-a-hops",
+        "cheaper": 58,
+        "new_loss_upper_95": null,
+        "observed_gate": false,
+        "attempts": {
+          "direct": {
+            "n": 60,
+            "first": 59,
+            "accepted": 60,
+            "metered": 60,
+            "wall": 899.995436,
+            "recorded_credits": 25.98615,
+            "recorded_cold": 42.21975
+          },
+          "routed": {
+            "n": 60,
+            "first": 46,
+            "accepted": 58,
+            "metered": 59,
+            "wall": 761.653052,
+            "recorded_credits": 12.0275675,
+            "recorded_cold": 21.8771675
+          },
+          "losses": [
+            "library-a-roster",
+            "fulfilment-sleeves"
+          ],
+          "wins": []
+        },
+        "decision": "incomplete",
+        "intervals": {
+          "credits": [
+            47.9465,
+            57.3741
+          ],
+          "cold": [
+            46.735,
+            47.9599
+          ],
+          "wall": [
+            11.8485,
+            17.7443
+          ],
+          "accepted": [
+            -5.0847,
+            0.0
+          ]
+        },
+        "leave_block_out": [
+          {
+            "credits": 53.5032,
+            "cold": 47.4258,
+            "wall": 14.7228,
+            "tokens": 0.8578,
+            "runner": 14.9197,
+            "pairs": 49,
+            "losses": 1
+          },
+          {
+            "credits": 51.2403,
+            "cold": 47.0504,
+            "wall": 12.8366,
+            "tokens": 0.7762,
+            "runner": 13.0078,
+            "pairs": 49,
+            "losses": 1
+          },
+          {
+            "credits": 52.9528,
+            "cold": 47.5621,
+            "wall": 15.3726,
+            "tokens": 0.9181,
+            "runner": 15.5726,
+            "pairs": 49,
+            "losses": 0
+          },
+          {
+            "credits": 51.2048,
+            "cold": 47.3526,
+            "wall": 14.7125,
+            "tokens": 0.9039,
+            "runner": 14.9028,
+            "pairs": 50,
+            "losses": 1
+          },
+          {
+            "credits": 53.5399,
+            "cold": 47.4271,
+            "wall": 15.8218,
+            "tokens": 0.9188,
+            "runner": 16.019,
+            "pairs": 49,
+            "losses": 1
+          },
+          {
+            "credits": 54.6405,
+            "cold": 47.3864,
+            "wall": 15.1101,
+            "tokens": 0.9335,
+            "runner": 15.297,
+            "pairs": 49,
+            "losses": 1
+          }
+        ],
+        "pre_stop": {
+          "credits": 54.2453,
+          "cold": 47.4711,
+          "wall": 16.9071,
+          "tokens": 1.0528,
+          "runner": 17.1015,
+          "pairs": 30,
+          "losses": 1
+        },
+        "after_stop": {
+          "credits": 50.4897,
+          "cold": 47.4034,
+          "wall": 12.8721,
+          "tokens": 0.7343,
+          "runner": 13.0652,
+          "pairs": 27,
+          "losses": 0
+        },
+        "first_arm": {
+          "direct": {
+            "credits": 47.6284,
+            "cold": 47.3231,
+            "wall": 14.8262,
+            "tokens": 0.8513,
+            "runner": 15.0167,
+            "pairs": 29,
+            "losses": 0
+          },
+          "routed": {
+            "credits": 56.9845,
+            "cold": 47.4092,
+            "wall": 14.7116,
+            "tokens": 0.9167,
+            "runner": 14.9021,
+            "pairs": 30,
+            "losses": 1
+          }
+        }
+      },
+      "fresh": {
+        "n": 23,
+        "direct": {
+          "first": 22,
+          "accepted": 23,
+          "initial_host": 23,
+          "final_host": 23,
+          "changed": 20,
+          "tokens": 275572,
+          "before_review": 135.7302,
+          "runner": 289.633896,
+          "credits": 9.1142,
+          "cold": 15.1334,
+          "wall": 294.017658,
+          "rescued": 1,
+          "regressed": 0,
+          "median_seconds": 11.929071,
+          "slowest": 20.318797,
+          "p95": 15.203914,
+          "per_accepted": 0.3962696,
+          "owner": {
+            "input": 132142,
+            "cached": 72960,
+            "output": 2811,
+            "reasoning": 693,
+            "tokens": 134953,
+            "requests": 23,
+            "credits": 3.84425,
+            "cold": 7.30985
+          },
+          "review": {
+            "input": 136656,
+            "cached": 53760,
+            "output": 3963,
+            "reasoning": 1550,
+            "tokens": 140619,
+            "requests": 23,
+            "credits": 5.26995,
+            "cold": 7.82355
+          }
+        },
+        "routed": {
+          "first": 20,
+          "accepted": 23,
+          "initial_host": 23,
+          "final_host": 23,
+          "changed": 23,
+          "tokens": 273621,
+          "before_review": 101.001148,
+          "runner": 254.68956,
+          "credits": 4.47408,
+          "cold": 8.12208,
+          "wall": 259.073147,
+          "rescued": 3,
+          "regressed": 0,
+          "median_seconds": 11.122909,
+          "slowest": 13.205827,
+          "p95": 12.721854,
+          "per_accepted": 0.1945252,
+          "owner": {
+            "input": 131757,
+            "cached": 0,
+            "output": 1667,
+            "reasoning": 0,
+            "tokens": 133424,
+            "requests": 23,
+            "credits": 0.35023,
+            "cold": 0.35023
+          },
+          "review": {
+            "input": 136387,
+            "cached": 76800,
+            "output": 3810,
+            "reasoning": 1372,
+            "tokens": 140197,
+            "requests": 23,
+            "credits": 4.12385,
+            "cold": 7.77185
+          }
+        },
+        "savings_pct": {
+          "credits": 50.9109,
+          "cold": 46.3301,
+          "wall": 11.8852,
+          "tokens": 0.708,
+          "runner": 12.065
+        },
+        "wins": [],
+        "losses": [],
+        "slower": 3,
+        "largest_delay": 0.492303,
+        "worst_delay_case": "processing-reelpack",
+        "cheaper": 22,
+        "new_loss_upper_95": 12.21,
+        "observed_gate": true,
+        "attempts": {
+          "direct": {
+            "n": 24,
+            "first": 23,
+            "accepted": 24,
+            "metered": 24,
+            "wall": 306.518108,
+            "recorded_credits": 9.58575,
+            "recorded_cold": 15.78735
+          },
+          "routed": {
+            "n": 24,
+            "first": 20,
+            "accepted": 23,
+            "metered": 23,
+            "wall": 264.28075,
+            "recorded_credits": 4.47408,
+            "recorded_cold": 8.12208
+          },
+          "losses": [
+            "fulfilment-sleeves"
+          ],
+          "wins": []
+        },
+        "decision": "incomplete",
+        "intervals": {
+          "credits": [
+            41.5309,
+            58.6587
+          ],
+          "cold": [
+            45.7234,
+            46.9843
+          ],
+          "wall": [
+            7.7667,
+            16.2812
+          ],
+          "accepted": [
+            0.0,
+            0.0
+          ]
+        },
+        "leave_block_out": [
+          {
+            "credits": 51.3072,
+            "cold": 46.4171,
+            "wall": 12.1706,
+            "tokens": 0.7298,
+            "runner": 12.3501,
+            "pairs": 19,
+            "losses": 0
+          },
+          {
+            "credits": 48.4297,
+            "cold": 46.1389,
+            "wall": 10.0164,
+            "tokens": 0.5746,
+            "runner": 10.1843,
+            "pairs": 19,
+            "losses": 0
+          },
+          {
+            "credits": 53.6799,
+            "cold": 46.4472,
+            "wall": 12.2082,
+            "tokens": 0.7232,
+            "runner": 12.3932,
+            "pairs": 19,
+            "losses": 0
+          },
+          {
+            "credits": 49.6574,
+            "cold": 46.3314,
+            "wall": 11.7727,
+            "tokens": 0.7031,
+            "runner": 11.9483,
+            "pairs": 20,
+            "losses": 0
+          },
+          {
+            "credits": 51.1383,
+            "cold": 46.3276,
+            "wall": 12.6915,
+            "tokens": 0.7558,
+            "runner": 12.8732,
+            "pairs": 19,
+            "losses": 0
+          },
+          {
+            "credits": 51.1573,
+            "cold": 46.3168,
+            "wall": 12.3909,
+            "tokens": 0.7617,
+            "runner": 12.5791,
+            "pairs": 19,
+            "losses": 0
+          }
+        ],
+        "pre_stop": {
+          "credits": 49.6079,
+          "cold": 46.3072,
+          "wall": 13.7445,
+          "tokens": 0.8607,
+          "runner": 13.9329,
+          "pairs": 12,
+          "losses": 0
+        },
+        "after_stop": {
+          "credits": 53.2178,
+          "cold": 46.3852,
+          "wall": 10.1285,
+          "tokens": 0.5203,
+          "runner": 10.3038,
+          "pairs": 10,
+          "losses": 0
+        },
+        "first_arm": {
+          "direct": {
+            "credits": 45.6031,
+            "cold": 46.4533,
+            "wall": 12.2657,
+            "tokens": 0.6905,
+            "runner": 12.4852,
+            "pairs": 11,
+            "losses": 0
+          },
+          "routed": {
+            "credits": 54.5893,
+            "cold": 46.2184,
+            "wall": 11.5599,
+            "tokens": 0.724,
+            "runner": 11.7061,
+            "pairs": 12,
+            "losses": 0
+          }
+        }
+      },
+      "adapted": {
+        "n": 24,
+        "direct": {
+          "first": 24,
+          "accepted": 24,
+          "initial_host": 24,
+          "final_host": 24,
+          "changed": 23,
+          "tokens": 312247,
+          "before_review": 155.129096,
+          "runner": 327.154987,
+          "credits": 10.85795,
+          "cold": 17.24195,
+          "wall": 331.781355,
+          "rescued": 0,
+          "regressed": 0,
+          "median_seconds": 13.181587,
+          "slowest": 23.506718,
+          "p95": 18.930002,
+          "per_accepted": 0.4524146,
+          "owner": {
+            "input": 150098,
+            "cached": 69120,
+            "output": 3487,
+            "reasoning": 1251,
+            "tokens": 153585,
+            "requests": 24,
+            "credits": 5.09345,
+            "cold": 8.37665
+          },
+          "review": {
+            "input": 154001,
+            "cached": 65280,
+            "output": 4661,
+            "reasoning": 1997,
+            "tokens": 158662,
+            "requests": 24,
+            "credits": 5.7645,
+            "cold": 8.8653
+          }
+        },
+        "routed": {
+          "first": 14,
+          "accepted": 23,
+          "initial_host": 23,
+          "final_host": 24,
+          "changed": 24,
+          "tokens": 310462,
+          "before_review": 104.205385,
+          "runner": 290.252651,
+          "credits": 5.17067,
+          "cold": 9.36587,
+          "wall": 294.891642,
+          "rescued": 9,
+          "regressed": 0,
+          "median_seconds": 11.390377,
+          "slowest": 23.024568,
+          "p95": 20.15241,
+          "per_accepted": 0.2248117,
+          "owner": {
+            "input": 149738,
+            "cached": 0,
+            "output": 1810,
+            "reasoning": 0,
+            "tokens": 151548,
+            "requests": 24,
+            "credits": 0.39697,
+            "cold": 0.39697
+          },
+          "review": {
+            "input": 153798,
+            "cached": 88320,
+            "output": 5116,
+            "reasoning": 2305,
+            "tokens": 158914,
+            "requests": 24,
+            "credits": 4.7737,
+            "cold": 8.9689
+          }
+        },
+        "savings_pct": {
+          "credits": 52.3789,
+          "cold": 45.6798,
+          "wall": 11.1187,
+          "tokens": 0.5717,
+          "runner": 11.2798
+        },
+        "wins": [],
+        "losses": [
+          "library-a-roster"
+        ],
+        "slower": 1,
+        "largest_delay": 1.222408,
+        "worst_delay_case": "library-a-hops",
+        "cheaper": 24,
+        "new_loss_upper_95": null,
+        "observed_gate": false,
+        "attempts": {
+          "direct": {
+            "n": 24,
+            "first": 24,
+            "accepted": 24,
+            "metered": 24,
+            "wall": 331.781355,
+            "recorded_credits": 10.85795,
+            "recorded_cold": 17.24195
+          },
+          "routed": {
+            "n": 24,
+            "first": 14,
+            "accepted": 23,
+            "metered": 24,
+            "wall": 294.891642,
+            "recorded_credits": 5.17067,
+            "recorded_cold": 9.36587
+          },
+          "losses": [
+            "library-a-roster"
+          ],
+          "wins": []
+        },
+        "decision": "missed",
+        "intervals": {
+          "credits": [
+            45.3872,
+            58.7038
+          ],
+          "cold": [
+            44.7454,
+            46.4002
+          ],
+          "wall": [
+            7.4714,
+            14.9373
+          ],
+          "accepted": [
+            -12.5,
+            0.0
+          ]
+        },
+        "leave_block_out": [
+          {
+            "credits": 52.8225,
+            "cold": 45.5099,
+            "wall": 10.4688,
+            "tokens": 0.521,
+            "runner": 10.6355,
+            "pairs": 20,
+            "losses": 1
+          },
+          {
+            "credits": 51.7036,
+            "cold": 45.3926,
+            "wall": 9.6156,
+            "tokens": 0.5383,
+            "runner": 9.7526,
+            "pairs": 20,
+            "losses": 1
+          },
+          {
+            "credits": 51.9365,
+            "cold": 46.072,
+            "wall": 11.2701,
+            "tokens": 0.5912,
+            "runner": 11.4393,
+            "pairs": 20,
+            "losses": 0
+          },
+          {
+            "credits": 49.2355,
+            "cold": 45.7122,
+            "wall": 11.2883,
+            "tokens": 0.5905,
+            "runner": 11.4528,
+            "pairs": 20,
+            "losses": 1
+          },
+          {
+            "credits": 54.3588,
+            "cold": 45.7549,
+            "wall": 13.177,
+            "tokens": 0.6017,
+            "runner": 13.365,
+            "pairs": 20,
+            "losses": 1
+          },
+          {
+            "credits": 53.8953,
+            "cold": 45.643,
+            "wall": 10.9087,
+            "tokens": 0.5879,
+            "runner": 11.0507,
+            "pairs": 20,
+            "losses": 1
+          }
+        ],
+        "pre_stop": {
+          "credits": 53.4914,
+          "cold": 45.7971,
+          "wall": 14.3652,
+          "tokens": 0.681,
+          "runner": 14.5428,
+          "pairs": 12,
+          "losses": 1
+        },
+        "after_stop": {
+          "credits": 48.5422,
+          "cold": 45.6422,
+          "wall": 7.804,
+          "tokens": 0.4952,
+          "runner": 7.9573,
+          "pairs": 11,
+          "losses": 0
+        },
+        "first_arm": {
+          "direct": {
+            "credits": 50.6171,
+            "cold": 46.0828,
+            "wall": 12.7081,
+            "tokens": 0.6886,
+            "runner": 12.8609,
+            "pairs": 12,
+            "losses": 0
+          },
+          "routed": {
+            "credits": 54.0036,
+            "cold": 45.2886,
+            "wall": 9.5927,
+            "tokens": 0.4575,
+            "runner": 9.7634,
+            "pairs": 12,
+            "losses": 1
+          }
         }
       }
     }

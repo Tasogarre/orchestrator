@@ -6,8 +6,9 @@
 
 | Question | Where to look |
 | --- | --- |
-| What does the reviewed build command do? | [Six launcher pairs, three repeats and two checks on when the result applies](launch.md) |
-| Can a cheaper model diagnose a fault if I supply the code? | [60 matched diagnoses](final.md#where-the-savings-came-from), with first attempts, review outcomes and disputed line numbers |
+| What happened when the released commands ran live? | [48 diagnoses and 12 builds](live.md), including first-pass results, review corrections and one interrupted attempt |
+| How did the earlier build launcher perform? | [Six launcher pairs, three repeats and two checks on when the result applies](launch.md) |
+| Can a cheaper model write its own reproducer and diagnose a fault? | [60 matched diagnoses](final.md#where-the-savings-came-from), with first attempts, review outcomes and disputed line numbers |
 | Does a required file format make the code more reliable? | [12 jobs on both models, with and without a schema](final.md#does-enforcing-the-submission-format-help) |
 | Would the same approach help with other tasks? | [Thirty coding jobs and five reversed repeats](expanded.md), including diagnosis, test generation, adapters, features and direct controls |
 | Can another model repair a bug in an existing repository? | [Six repairs in Django, SymPy and youtube-dl](repository-repairs.md) |
@@ -16,13 +17,16 @@
 
 ## How the current commands are checked
 
+The [live study](live.md) ran the two released commands with the same review obligation. It measured **12/12** accepted builds for both routes, and **46/48** diagnoses with Luna first versus **48/48** with Sol first. See the [workflow records](live-workflows.csv), [stage records](live-stages.csv) and [audit tests](../tests/test_live.py). The sections below distinguish live measurements from offline software checks.
+
+
 Run the [offline examples](../references/acceptance-test.md#first-owner) without account access. The [selector tests](../tests/test_first_owner.py) remove each confirmation in turn and check that a local forecast cannot qualify an unsupported task. They also cover exact decimal delay limits, urgent work and equal-cost comparisons. The [build tests](../tests/test_build.py) check the four required filenames and the schema sent on the first turn.
 
 The [diagnosis tests](../tests/test_diagnosis.py) use a text framing error. The “café” example returns a four-byte length where the receiver needs five. An ordinary ASCII example still works. Separate examples check what Python runs during import when it assigns a constant, evaluates a default argument or applies a decorator.
 
 On supported macOS hosts the tests run the framing example in the sandbox with simulated model replies, reject a repaired starter and reject import failures. They check that an unused function’s body stays out of the trace. Other hosts skip the macOS runtime test. The suite also checks line numbering, result types, review correction, failure to reproduce and a changed result on replay.
 
-These are functional tests. They add no live trials or token receipts to the studies below. The [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis) selects a supplied check and verifies the named line ran. The research exercise asked each model to write a test and name a known injected line. The new interface has no ground truth for the cause.
+These are functional tests. They add no live trials or token receipts to the studies below. The [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis) selects a supplied check and verifies the named line ran. The live benchmark adds a hidden answer key and independent causal assessment. The earlier research exercise asked each model to write a test and name the injected line.
 
 ## Diagnosis and structured submissions
 
@@ -127,7 +131,7 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 
 ## How many tokens went into testing?
 
-**400,129,570 retained tokens** through 18 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
+**401,609,769 retained tokens** through 19 December 2026. Each row covers a distinct group of records. The six small builds and six repository repairs are included in their respective rows.
 
 | Records | Tokens |
 | --- | ---: |
@@ -142,7 +146,10 @@ For each stage we used the [17 December 2026 Standard rate table](../references/
 | Installed launcher check | 11,026 |
 | Expanded workload study | 892,274 |
 | Diagnosis and structured submissions | 2,127,540 |
-| **Retained subtotal** | **400,129,570** |
+| [Released commands](live.md) | 1,480,199 |
+| **Retained subtotal** | **401,609,769** |
+
+The [released commands](live-stages.csv) contribute only their 238 metered stages. The missing turn has no assigned usage.
 
 The December Codex row combines three separate sets of receipts (9,837,945 + 6,727,498 + 5,211,550). The public [owner stages](owner-stages.csv) account for 1,986,919 tokens, plus 40,163 in separately metered qualification and other unscored activity. The [forecast stages](guardrail-stages.csv) and [matched builds](build-stages.csv) account for 359,233 tokens together. The remaining 384,890 in the routing subtotal come from privately retained optimisation and qualification records. The public CSV files alone cannot verify these additional amounts.
 
