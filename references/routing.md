@@ -68,7 +68,7 @@ The owner names the first faulty operation. The reviewer sees the report, host c
 }
 ```
 
-A successful live run returns `status: reproduced`, a reviewed `report` and a `reproduction` with the entry point, arguments, expected and observed values. The accent example returns 4 where the check expects 5. The host verifies that the cited one-based source line ran during the failing call and that the mismatch and executed lines repeat on a fresh copy. This proves coverage and reproducibility. Assess the cause separately before acting on it. An empty or invalid review fails the job.
+A successful live run returns `status: reproduced`, a reviewed `report` and a `reproduction` with the entry point, arguments, expected and observed values. The accent example returns 4 where the check expects 5. The host checks that the cited one-based line ran when Python imported the supplied modules or called the entry point for the failing example. It then repeats the check in a fresh interpreter and compares the mismatch and executed lines. This proves coverage and reproducibility. Assess the cause separately before acting on it. An empty or invalid review fails the job.
 
 The [60-case study](../docs/final.md) used an injected fault, a model-written reproducer and two reference repairs. The live command has no answer key. Its named checks and structured report are a narrower interface, tested offline.
 

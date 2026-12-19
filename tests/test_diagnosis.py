@@ -174,6 +174,24 @@ class DiagnosisContracts(unittest.TestCase):
             self.assertEqual(len(calls), len(replies))
             self.assertEqual(result["status"], "failed")
 
+    @unittest.skipUnless(sys.platform in ("linux", "darwin"), "driver requires POSIX resource limits")
+    def test_trace_includes_import_time_faults(self):
+        # Only these fixed test literals run the trace driver directly in CI.
+        for source, line in [
+            ("FACTOR = 2 - 1\ndef solve(x): return x * FACTOR", 1),
+            ("def solve(x, factor=2 - 1):\n    return x * factor", 1),
+            ("def scale(fn):\n    return lambda x: fn(x) * 1\n@scale\ndef solve(x): return x", 3),
+        ]:
+            with self.subTest(source=source):
+                files = {"entry.py": "from scaling import solve", "scaling.py": source}
+                trace = json.loads(subprocess.check_output(
+                    [sys.executable, "-I", "-B", "-S", "-c", diagnosis._DRIVER],
+                    input=json.dumps([files, "entry.solve", [3]]).encode(), timeout=10))
+                self.assertEqual(trace["value"], 3)
+                report = {"file": "scaling.py", "line": line, "check": "double",
+                          "cause": "The scale factor is one instead of two."}
+                self.assertEqual(diagnosis.check_report(report, {"double": trace}), "passed", trace)
+
     @unittest.skipUnless(sys.platform == "darwin" and Path(build_host.SANDBOX).is_file()
                          and str(Path(sys.executable).resolve()).startswith(("/usr/", "/Library/Developer/")),
                          "requires supported macOS sandbox and system Python")
@@ -189,9 +207,10 @@ class DiagnosisContracts(unittest.TestCase):
             self.job["files"]["framing.py"] = self.job["files"]["framing.py"].replace("len(text)", "len(payload)")
             with self.assertRaisesRegex(RuntimeError, "no check"):
                 diagnosis.reproduce(self.job, host.scratch)
-            self.job["files"]["captions.py"] = "def unused(): return 0\ndef send(x): return None"
+            self.job["files"]["captions.py"] = "def unused():\n    return 0\ndef send(x):\n    return None"
             sample = diagnosis.observe(self.job, "accent", host.scratch)
-            self.assertEqual(sample, {"value": None, "lines": [["captions.py", 2]]})
+            self.assertEqual(sample, {"value": None, "lines": [
+                ["captions.py", 1], ["captions.py", 3], ["captions.py", 4]]})
             for output in ["[{1: 0, '1': 1}]", "(1, 2)", "float('nan')"]:
                 self.job["files"]["captions.py"] = "def send(x): return " + output
                 with self.assertRaisesRegex(RuntimeError, "did not run"):

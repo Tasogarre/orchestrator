@@ -18,7 +18,9 @@
 
 Run the [offline examples](../references/acceptance-test.md#first-owner) without account access. The [selector tests](../tests/test_first_owner.py) remove each confirmation in turn and check that a local forecast cannot qualify an unsupported task. They also cover exact decimal delay limits, urgent work and equal-cost comparisons. The [build tests](../tests/test_build.py) check the four required filenames and the schema sent on the first turn.
 
-The [diagnosis tests](../tests/test_diagnosis.py) use a text framing error. The “café” example returns a four-byte length where the receiver needs five. An ordinary ASCII example still works. On supported macOS hosts the tests run these files in the sandbox with simulated model replies, reject a repaired starter and reject import failures. They check line numbering, result types, review correction, failure to reproduce and a changed result on replay. Other hosts skip the macOS runtime test.
+The [diagnosis tests](../tests/test_diagnosis.py) use a text framing error. The “café” example returns a four-byte length where the receiver needs five. An ordinary ASCII example still works. Separate examples check what Python runs during import when it assigns a constant, evaluates a default argument or applies a decorator.
+
+On supported macOS hosts the tests run the framing example in the sandbox with simulated model replies, reject a repaired starter and reject import failures. They check that an unused function’s body stays out of the trace. Other hosts skip the macOS runtime test. The suite also checks line numbering, result types, review correction, failure to reproduce and a changed result on replay.
 
 These are functional tests. They add no live trials or token receipts to the studies below. The [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis) selects a supplied check and verifies the named line ran. The research exercise asked each model to write a test and name a known injected line. The new interface has no ground truth for the cause.
 

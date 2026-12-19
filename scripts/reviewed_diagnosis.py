@@ -77,13 +77,14 @@ class Sources:
 
 lines = set()
 def trace(frame, event, arg):
-    if event == "line" and frame.f_code.co_name != "<module>" and frame.f_code.co_filename in files:
+    if event == "line" and frame.f_code.co_filename in files:
         lines.add((frame.f_code.co_filename, frame.f_lineno))
     return trace
 
 sys.meta_path.insert(0, Sources())
-target = getattr(__import__(module), function)
+# Initialisers, decorators and default arguments run while modules load.
 sys.settrace(trace)
+target = getattr(__import__(module), function)
 value = target(*args)
 sys.settrace(None)
 
