@@ -23,15 +23,20 @@ def require(condition, message):
 
 
 def check_allowance(response, previous):
-    limits = response.get("rateLimits") or {}
-    balance = (limits.get("credits") or {}).get("balance")
+    require(isinstance(response, dict), "missing subscription response")
+    limits = response.get("rateLimits")
+    require(isinstance(limits, dict) and isinstance(limits.get("credits"), dict),
+            "missing subscription limits or credits")
+    balance = limits["credits"].get("balance")
     require(response.get("ordinaryUsageAllowed") is True and limits.get("planType") == "pro"
             and limits.get("limitId") == "codex" and balance is not None,
             "included Pro allowance not confirmed")
     identity = response.get("accountId")
     require(isinstance(identity, str) and identity, "missing subscription identity")
     require(previous is None or previous == (identity, balance), "subscription or credit balance changed")
-    by_id = response.get("rateLimitsByLimitId") or {}
+    by_id = response.get("rateLimitsByLimitId")
+    require(isinstance(by_id, dict) and all(isinstance(item, dict) for item in by_id.values()),
+            "missing subscription windows")
     codex = by_id.get("codex")
     require(codex and limits.get("primary") and all(codex.get(k) == limits.get(k) for k in
             ("limitId", "planType", "primary", "secondary", "credits")), "missing or conflicting Codex limits")
@@ -243,7 +248,7 @@ class Host:
                         proc.wait()
             receipt["complete"] = True
             return answer
-        except (KeyError, TypeError, IndexError) as exc:
+        except (KeyError, TypeError, IndexError, AttributeError) as exc:
             raise RuntimeError("unrecognised Codex protocol response") from exc
         finally:
             receipt["seconds"] = time.monotonic() - start

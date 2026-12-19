@@ -79,6 +79,19 @@ class DiagnosisContracts(unittest.TestCase):
                     diagnosis.deliver(request())
             factory.assert_not_called()
 
+    def test_contradictory_checks_never_choose_a_model(self):
+        self.job["checks"] = {
+            "one": {"args": [{"a": True, "b": 1}], "expected": [1]},
+            "two": {"args": [{"b": 1, "a": True}], "expected": [True]},
+        }
+        with patch.object(Path, "read_text", return_value=json.dumps(self.job)), \
+                patch.object(diagnosis, "plan") as choose, self.assertRaisesRegex(ValueError, "conflict"):
+            diagnosis.deliver(request(dry_run=True))
+        choose.assert_not_called()
+        self.job["checks"]["two"]["args"][0]["a"] = 1
+        with patch.object(Path, "read_text", return_value=json.dumps(self.job)):
+            self.assertEqual(diagnosis.load_job(EXAMPLE), self.job)
+
     def test_source_numbers_follow_python_newlines(self):
         self.job["files"]["framing.py"] = "# first\u2028still a comment\r\ndef frame(text):\r    return text\n"
         brief = diagnosis.contract(self.job)

@@ -44,11 +44,15 @@ def load_job(path):
     checks = job["checks"]
     if not isinstance(checks, dict) or not checks:
         raise ValueError("provide named executable checks")
+    expectations = {}
     for name, check in checks.items():
         if (not name.strip() or not isinstance(check, dict) or set(check) != {"args", "expected"}
                 or not isinstance(check["args"], list)):
             raise ValueError("each check needs a name, positional args and an expected JSON result")
-    json.dumps(checks, allow_nan=False)
+        args = canonical(check["args"])
+        expected = canonical(check["expected"])
+        if expectations.setdefault(args, expected) != expected:
+            raise ValueError("conflicting expected results for the same arguments")
     return job
 
 
@@ -96,8 +100,12 @@ print(json.dumps({"value": value, "lines": sorted(lines)}, allow_nan=False))
 """
 
 
+def canonical(value):
+    return json.dumps(value, sort_keys=True, allow_nan=False)
+
+
 def same_json(left, right):
-    return json.dumps(left, sort_keys=True, allow_nan=False) == json.dumps(right, sort_keys=True, allow_nan=False)
+    return canonical(left) == canonical(right)
 
 
 def observe(job, name, scratch, timeout=CHECK_SECONDS):

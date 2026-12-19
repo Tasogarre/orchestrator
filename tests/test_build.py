@@ -125,10 +125,14 @@ class BuildContracts(unittest.TestCase):
 
     def test_turn_schema_only_on_the_requested_turn(self):
         runtime = host.Host.__new__(host.Host)
-        runtime.allowance = Mock()
         runtime.receipts = []
         runtime.executable = runtime.auth = ROOT
-        for schema in ({"type": "object"}, None):
+        for schema, failure in [({"type": "object"}, False), (None, False), (None, True)]:
+            def allowance(session, number):
+                if failure and number == 6:
+                    host.check_allowance(None, None)
+
+            runtime.allowance = allowance
             session = Mock(thread_id=None, turn_id=None)
             session.wait.return_value = "answer"
             settings = dict(model="gpt-6-luna", modelProvider="openai", serviceTier="default",
@@ -143,6 +147,12 @@ class BuildContracts(unittest.TestCase):
                     patch.object(host, "start_command", return_value=([], {})), \
                     patch.object(host.subprocess, "Popen"):
                 runtime.scratch = Path(scratch)
+                if failure:
+                    with self.assertRaises(RuntimeError):
+                        runtime.ask(route, "test", schema=schema)
+                    self.assertFalse(runtime.receipts[-1]["complete"])
+                    self.assertEqual(runtime.receipts[-1]["requests"], [{"totalTokens": 1}])
+                    continue
                 self.assertEqual(runtime.ask(route, "test", schema=schema), "answer")
             receipt = runtime.receipts[-1]
             self.assertTrue(receipt["complete"])
@@ -159,7 +169,7 @@ class BuildContracts(unittest.TestCase):
         data = dict(ordinaryUsageAllowed=True, accountId='user', rateLimits=limits,
                     rateLimitsByLimitId={'codex': limits})
         self.assertEqual(host.check_allowance(data, None), ('user', '10'))
-        for change in [dict(ordinaryUsageAllowed=False), dict(rateLimits={}),
+        for change in [dict(rateLimits=True), dict(ordinaryUsageAllowed=False), dict(rateLimits={}),
                        dict(rateLimitsByLimitId={'codex': {'primary': {'usedPercent': 65}}})]:
             with self.assertRaises(RuntimeError):
                 host.check_allowance({**data, **change}, ('user', '10'))
