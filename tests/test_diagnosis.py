@@ -1,0 +1,188 @@
+"""Exercise reviewed diagnosis without launching models or reading any account."""
+from argparse import Namespace
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+
+ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = ROOT / "docs/examples/diagnosis.json"
+RUN = [sys.executable, "-B", str(ROOT / "scripts/run_codex_agent.py")]
+SOL, LUNA = "gpt-6.2-sol", "gpt-6-luna"
+
+
+class ReviewedCLI(unittest.TestCase):
+    def test_host_owns_permission_and_scope(self):
+        for cmd, name, flag in [("diagnose", "diagnosis", "--verified-source"),
+                                ("build", "build", "--verified-independent")]:
+            base = RUN + [cmd, "--spec", str(EXAMPLE.with_name(name + ".json")), "--dry-run"]
+            self.assertNotEqual(subprocess.run(base + [flag], capture_output=True).returncode, 0)
+            base.append("--review-booked")
+            forecast = ["--forecast", "4", "2", "10", "11"]
+            for extra, expected in [([], SOL), (["--direct"], SOL), ([flag], LUNA),
+                                    ([flag, *forecast], SOL),
+                                    ([flag, *forecast, "--max-extra-seconds", "1"], LUNA)]:
+                with self.subTest(command=cmd, flags=extra):
+                    preview = json.loads(subprocess.check_output(base + extra))
+                    self.assertEqual(preview["owner"]["model"], expected)
+                    self.assertEqual(preview["review"], {"model": SOL, "effort": "high"})
+                    self.assertEqual(preview["status"], "dry-run")
+                    self.assertEqual(preview["service_tier"], "default")
+                    self.assertEqual(preview["owner_schema"], expected == LUNA)
+
+
+with patch.object(sys, "path", [str(ROOT / "scripts")] + sys.path):
+    import reviewed_diagnosis as diagnosis
+    import build_host
+
+
+def request(**overrides):
+    options = dict(spec=str(EXAMPLE), review_booked=True, verified_source=True,
+                   direct=False, dry_run=False, scratch=".", forecast=None)
+    return Namespace(**{**options, **overrides})
+
+
+GOOD = {"file": "framing.py", "line": 3, "cause": "Counts characters instead of bytes.",
+        "check": "accent"}
+FAILURE = {"value": [4, "636166c3a9"], "lines": [["framing.py", 3]]}
+
+
+class DiagnosisContracts(unittest.TestCase):
+    def setUp(self):
+        self.job = diagnosis.load_job(EXAMPLE)
+
+    def test_bad_scope_stops_before_a_session(self):
+        for change in (
+            dict(review_booked=True), dict(verified_source=True), dict(max_extra_seconds=5),
+            dict(priority="fast"), dict(files={}), dict(files={"../x.py": "pass"}),
+            dict(symptom=" "), dict(entrypoint="os.system"), dict(entrypoint="captions.send.run"),
+            dict(files={"captions.py": "def invalid("}), dict(files={"captions.py": " "}),
+            dict(checks={}), dict(checks={"x": {"args": {}, "expected": 0}}),
+            dict(checks={"x": {"args": [], "expected": float("nan")}}),
+        ):
+            with self.subTest(keys=change.keys()), patch.object(Path, "read_text", return_value=json.dumps(
+                    {**self.job, **change})), patch.object(diagnosis, "Host") as factory:
+                with self.assertRaises(ValueError):
+                    diagnosis.deliver(request())
+                factory.assert_not_called()
+        with patch.object(diagnosis, "Host") as factory:
+            for kwargs in [dict(review_booked=False), dict(scratch=None), dict(max_extra_seconds="5"),
+                           dict(forecast=["2", "nan", "5", "4"])]:
+                with self.assertRaises(ValueError):
+                    diagnosis.deliver(request(**kwargs))
+            with patch.dict("os.environ", {"CODEX_ORCHESTRATOR_LUNA_MODEL": "custom"}):
+                with self.assertRaises(ValueError):
+                    diagnosis.deliver(request())
+            factory.assert_not_called()
+
+    def test_source_numbers_follow_python_newlines(self):
+        self.job["files"]["framing.py"] = "# first\u2028still a comment\r\ndef frame(text):\r    return text\n"
+        brief = diagnosis.contract(self.job)
+        self.assertIn("3:     return text", brief)
+        self.assertIsNone(diagnosis.report(json.dumps(dict(GOOD, line=4)), self.job))
+
+    def test_only_literal_report_fields(self):
+        for item in [dict(line=True), dict(line=0), dict(line=99), dict(file="other.py"),
+                     dict(cause=" "), dict(check="absent"), dict(patch="x"), dict(check=[])]:
+            self.assertIsNone(diagnosis.report(json.dumps({**GOOD, **item}), self.job))
+        for text in ("[]", "null", "{}", '{"file": "bad", ' + json.dumps(GOOD)[1:],
+                     json.dumps(GOOD) + "{}", "not JSON"):
+            self.assertIsNone(diagnosis.report(text, self.job))
+        self.assertEqual(diagnosis.report(json.dumps(GOOD), self.job), GOOD)
+
+    def test_failed_execution_cannot_count_as_a_mismatch(self):
+        for bad in [None, [], {"value": "missing lines"}, {"value": None, "lines": []}]:
+            with patch.object(diagnosis, "run_isolated", return_value=bad), self.assertRaises(RuntimeError):
+                diagnosis.reproduce(self.job, ".")
+        self.assertFalse(diagnosis.same_json([True], [1]))
+        self.assertFalse(diagnosis.same_json([1], [1.0]))
+        self.assertTrue(diagnosis.same_json(None, None))
+
+    def test_no_call_without_a_running_reproduction(self):
+        with patch.object(diagnosis, "Host") as factory, patch.object(diagnosis, "verify_runtime"), \
+                patch.object(diagnosis, "observe", side_effect=[
+                    {"value": v["expected"]} for v in self.job["checks"].values()]):
+            result = diagnosis.deliver(request())
+        self.assertEqual(result["status"], "failed")
+        factory.return_value.ask.assert_not_called()
+
+    def test_runtime_and_output_budgets_stop_before_inference(self):
+        for budget in ("CHECK_BYTES", "CHECK_SECONDS"):
+            with self.subTest(budget=budget), patch.object(diagnosis, budget, 0), \
+                    patch.object(diagnosis, "Host") as factory, patch.object(diagnosis, "verify_runtime"), \
+                    patch.object(diagnosis, "observe", return_value=FAILURE):
+                result = diagnosis.deliver(request())
+                self.assertEqual(result["status"], "failed")
+                self.assertIn("budget", result["error"])
+                factory.return_value.ask.assert_not_called()
+
+    def exercise(self, replies, replay=FAILURE):
+        with patch.object(diagnosis, "Host") as factory, patch.object(diagnosis, "verify_runtime"), \
+                patch.object(diagnosis, "observe", side_effect=[
+                    {"value": [2, "4869"], "lines": [["framing.py", 3]]}, FAILURE, replay]):
+            host = factory.return_value
+            host.receipts = []
+            host.ask.side_effect = replies
+            result = diagnosis.deliver(request())
+            self.assertIs(result["stages"], host.receipts)
+            return result, host.ask.call_args_list
+
+    def test_bad_first_answer_gets_one_report_only_repair(self):
+        for initial in ("bad", json.dumps(dict(GOOD, check="plain")), json.dumps(dict(GOOD, line=2))):
+            result, calls = self.exercise([initial, json.dumps(GOOD)])
+            self.assertEqual([c.args[0]["model"] for c in calls], [LUNA, SOL])
+            self.assertEqual(set(calls[0].kwargs["schema"]["required"]), set(GOOD))
+            self.assertFalse(calls[0].kwargs["schema"]["additionalProperties"])
+            self.assertNotIn("schema", calls[1].kwargs)
+            self.assertNotEqual(result["initial_check"], "passed")
+            self.assertIn(result["initial_check"], calls[1].args[1])
+            self.assertIn(json.dumps(result["initial"]), calls[1].args[1])
+            self.assertEqual(result["report"], GOOD)
+            self.assertEqual(result["status"], "reproduced")
+            self.assertEqual(result["reproduction"]["observed"], FAILURE["value"])
+            self.assertNotIn("files", result)
+
+    def test_bad_review_and_unstable_replay_fail_closed(self):
+        for change in [dict(check="plain"), dict(line=2), dict(file="captions.py"), dict(cause="")]:
+            result, calls = self.exercise([json.dumps(GOOD), json.dumps(dict(GOOD, **change))])
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(result["status"], "failed")
+        for replay in [dict(FAILURE, value=[5, "636166c3a9"]), dict(FAILURE, lines=[])]:
+            result, _ = self.exercise([json.dumps(GOOD)] * 2, replay)
+            self.assertEqual(result["status"], "failed")
+            self.assertIn("changed", result["error"])
+        for replies in ([RuntimeError("schema unavailable")], [json.dumps(GOOD), "{}"],
+                        [json.dumps(GOOD), RuntimeError("review failed")]):
+            result, calls = self.exercise(replies)
+            self.assertEqual(len(calls), len(replies))
+            self.assertEqual(result["status"], "failed")
+
+    @unittest.skipUnless(sys.platform == "darwin" and Path(build_host.SANDBOX).is_file()
+                         and str(Path(sys.executable).resolve()).startswith(("/usr/", "/Library/Developer/")),
+                         "requires supported macOS sandbox and system Python")
+    def test_real_sandbox_with_fake_model_responses(self):
+        with tempfile.TemporaryDirectory() as scratch, patch.object(diagnosis, "Host") as factory:
+            host = factory.return_value
+            host.scratch = Path(scratch)
+            host.ask.side_effect = [json.dumps(GOOD), json.dumps(GOOD)]
+            result = diagnosis.deliver(request(scratch=scratch))
+            self.assertEqual(result["status"], "reproduced", result.get("error"))
+            self.assertEqual(result["reproduction"]["observed"], [4, "636166c3a9"])
+            self.assertEqual(list(Path(scratch).iterdir()), [])
+            self.job["files"]["framing.py"] = self.job["files"]["framing.py"].replace("len(text)", "len(payload)")
+            with self.assertRaisesRegex(RuntimeError, "no check"):
+                diagnosis.reproduce(self.job, host.scratch)
+            self.job["files"]["captions.py"] = "def unused(): return 0\ndef send(x): return None"
+            sample = diagnosis.observe(self.job, "accent", host.scratch)
+            self.assertEqual(sample, {"value": None, "lines": [["captions.py", 2]]})
+            for output in ["[{1: 0, '1': 1}]", "(1, 2)", "float('nan')"]:
+                self.job["files"]["captions.py"] = "def send(x): return " + output
+                with self.assertRaisesRegex(RuntimeError, "did not run"):
+                    diagnosis.observe(self.job, "accent", host.scratch)
+            self.job["files"]["captions.py"] = "import absent_module"
+            with self.assertRaisesRegex(RuntimeError, "did not run"):
+                diagnosis.reproduce(self.job, host.scratch)

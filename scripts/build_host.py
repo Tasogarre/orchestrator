@@ -1,4 +1,4 @@
-"""Isolated Codex app-server sessions and external example checks for reviewed builds."""
+"""Isolated Codex app-server sessions and external example checks for reviewed jobs."""
 import json
 import os
 from pathlib import Path
@@ -13,6 +13,8 @@ import time
 
 
 SANDBOX = "/usr/bin/sandbox-exec"
+CHECK_SECONDS = 8
+CHECK_BYTES = 1048576
 
 
 def require(condition, message):
@@ -174,14 +176,14 @@ class Host:
         executable = shutil.which("codex")
         if (sys.platform != "darwin" or not Path(SANDBOX).is_file() or not self.auth.is_file()
                 or not executable or not self.scratch.is_dir()):
-            raise ValueError("live builds require macOS sandbox-exec, Codex, a signed-in profile and scratch")
+            raise ValueError("live jobs require macOS sandbox-exec, Codex, a signed-in profile and scratch")
         self.executable = Path(executable).resolve()
 
     def allowance(self, session, number):
         response = session.rpc(number, "account/rateLimits/read", {})
         self.subscription = check_allowance(response, self.subscription)
 
-    def run(self, session, root, route, prompt, receipt):
+    def run(self, session, root, route, prompt, receipt, schema=None):
         session.rpc(1, "initialize", {"clientInfo": {"name": "reviewed-build", "version": "1"},
                                       "capabilities": {"experimentalApi": True}})
         session.send(method="initialized")
@@ -204,9 +206,12 @@ class Host:
             return None
         session.thread_id = response["thread"]["id"]
         require(session.thread_id, "missing thread identity")
-        started = session.rpc(5, "turn/start", dict(
-            threadId=session.thread_id, input=[{"type": "text", "text": prompt}],
-            environments=[], model=model, effort=effort, serviceTier="default"))
+        params = dict(threadId=session.thread_id, input=[{"type": "text", "text": prompt}],
+                      environments=[], model=model, effort=effort, serviceTier="default")
+        if schema is not None:
+            params["outputSchema"] = schema
+        receipt["schema_requested"] = schema is not None
+        started = session.rpc(5, "turn/start", params)
         turn_id = started["turn"]["id"]
         require(turn_id and session.turn_id in (None, turn_id), "wrong turn identity")
         session.turn_id = turn_id
@@ -215,7 +220,7 @@ class Host:
         require(receipt["requests"], "missing usage receipt")
         return answer
 
-    def ask(self, route, prompt):
+    def ask(self, route, prompt, *, schema=None):
         start = time.monotonic()
         receipt = {"model": route["model"], "effort": route["effort"], "requests": [], "complete": False}
         self.receipts.append(receipt)
@@ -228,7 +233,7 @@ class Host:
                 with subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                       stderr=subprocess.DEVNULL, text=True, start_new_session=True) as proc:
                     try:
-                        answer = self.run(Session(proc, receipt, start + 720), cwd, route, prompt, receipt)
+                        answer = self.run(Session(proc, receipt, start + 720), cwd, route, prompt, receipt, schema)
                     finally:
                         try:
                             if proc.poll() is None:
@@ -246,10 +251,13 @@ class Host:
 
 # Supply inputs only. Compare outputs in the trusted process. Run each module
 # separately so a sibling cannot change the behaviour of another module.
-_DRIVER = """
+DRIVER_LIMITS = f"""
 import json, resource, sys
-resource.setrlimit(resource.RLIMIT_FSIZE, (1048576, 1048576))
+resource.setrlimit(resource.RLIMIT_FSIZE, ({CHECK_BYTES}, {CHECK_BYTES}))
 resource.setrlimit(resource.RLIMIT_CPU, (4, 4))
+"""
+
+_DRIVER = DRIVER_LIMITS + """
 source, rows = json.load(sys.stdin)
 namespace = {'__name__': 'submission'}
 exec(compile(source, '<submission>', 'exec'), namespace)
@@ -276,6 +284,10 @@ print(json.dumps(results))
 
 
 def run_module(scratch, source, inputs):
+    return run_isolated(scratch, _DRIVER, [source, inputs])
+
+
+def run_isolated(scratch, driver, payload, *, timeout=CHECK_SECONDS):
     interpreter = Path(sys.executable).resolve()
     if not interpreter.is_relative_to("/Library/Developer") and not interpreter.is_relative_to("/usr"):
         raise ValueError("use the system developer tools Python interpreter for live builds")
@@ -291,11 +303,11 @@ def run_module(scratch, source, inputs):
     (allow file-read* (subpath "/System") (subpath "/usr") (subpath "/Library/Developer")
       (subpath "/private/etc") (literal "/dev/null") (literal "/dev/urandom") (literal "/dev/random"))
     (allow process-exec (literal {json.dumps(str(interpreter))}))"""
-    cmd = [SANDBOX, "-p", rules, str(interpreter), "-I", "-B", "-S", "-c", _DRIVER]
+    cmd = [SANDBOX, "-p", rules, str(interpreter), "-I", "-B", "-S", "-c", driver]
     with tempfile.TemporaryDirectory(dir=scratch) as empty, tempfile.TemporaryFile(dir=scratch) as out:
         try:
-            proc = subprocess.run(cmd, input=json.dumps([source, inputs]).encode(), stdout=out,
-                                  stderr=subprocess.DEVNULL, cwd=empty, timeout=8,
+            proc = subprocess.run(cmd, input=json.dumps(payload, allow_nan=False).encode(), stdout=out,
+                                  stderr=subprocess.DEVNULL, cwd=empty, timeout=timeout,
                                   env={"PATH": "/usr/bin:/bin", "HOME": empty, "TMPDIR": empty})
         except subprocess.TimeoutExpired:
             return None
@@ -303,7 +315,7 @@ def run_module(scratch, source, inputs):
             return None
         out.seek(0)
         try:
-            return json.loads(out.read(1048577))
+            return json.loads(out.read(CHECK_BYTES + 1))
         except (ValueError, RecursionError):
             return None
 

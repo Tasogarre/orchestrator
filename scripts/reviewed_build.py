@@ -1,25 +1,13 @@
 """Run one structured build. Only the host supplies eligibility and review authority."""
-from argparse import ArgumentTypeError, Namespace
 import ast
 import json
 import keyword
-import os
 from pathlib import Path
 import re
 import time
 
-import first_owner
+from reviewed_job import load_spec, object_schema, plan, unique
 from build_host import Host, check_files, verify_runtime
-
-
-SOL = {"model": "gpt-6.2-sol", "effort": "high"}
-
-
-def unique(pairs):
-    result = dict(pairs)
-    if len(result) != len(pairs):
-        raise ValueError("duplicate JSON key")
-    return result
 
 
 def integers(values):
@@ -27,11 +15,9 @@ def integers(values):
 
 
 def load_job(path):
-    job = json.loads(Path(path).read_text(encoding="utf-8"), object_pairs_hook=unique)
-    if (not isinstance(job, dict) or set(job) != {"priority", "modules"}
-            or job["priority"] not in ("cost", "speed")
-            or not isinstance(job["modules"], list) or len(job["modules"]) != 4):
-        raise ValueError("expected a cost or speed priority and four Python modules")
+    job = load_spec(path, ["modules"])
+    if not isinstance(job["modules"], list) or len(job["modules"]) != 4:
+        raise ValueError("expected four Python modules")
     names = set()
     for mod in job["modules"]:
         if not isinstance(mod, dict) or set(mod) != {"name", "contract", "examples"}:
@@ -55,26 +41,6 @@ def load_job(path):
         if () not in seen or len(seen) < 2:
             raise ValueError("each module needs empty and nonempty examples")
     return job
-
-
-def plan(args, job):
-    if not args.review_booked:
-        raise ValueError("this command needs an existing independent review booking")
-    if (os.getenv("CODEX_ORCHESTRATOR_SOL_MODEL", SOL["model"]) != SOL["model"]
-            or os.getenv("CODEX_ORCHESTRATOR_LUNA_MODEL", "gpt-6-luna") != "gpt-6-luna"):
-        raise ValueError("custom models need a separately verified route")
-    try:
-        forecast = [first_owner.positive(x) for x in args.forecast] if args.forecast else None
-    except ArgumentTypeError as exc:
-        raise ValueError(str(exc)) from exc
-    verified = args.verified_independent and not args.direct
-    owner = first_owner.choose(Namespace(
-        work="independent-build" if verified else None, priority=job["priority"],
-        settled=verified, checks=True, matches_panel=verified, luna_ready=True,
-        sol_finish_booked=True, forecast=forecast, batch_seconds=None))
-    if args.direct:
-        owner["reason"] = "direct Sol requested"
-    return {"owner": owner, "review": SOL.copy(), "service_tier": "default"}
 
 
 def contract(job):
@@ -124,7 +90,9 @@ def deliver(args):
     result.update(status="failed", stages=host.receipts)
     try:
         verify_runtime(host.scratch)
-        answer = host.ask(result["owner"], "Implement directly. Return all four files.\n" + brief)
+        schema = object_schema({"files": object_schema({k: {"type": "string"} for k in sorted(names)})})
+        answer = host.ask(result["owner"], "Implement directly. Return all four files.\n" + brief,
+                          schema=schema if result["owner_schema"] else None)
         initial = submission(answer, names)
         note = check_files(job, initial, host.scratch) if initial else "invalid submission, rebuild all files"
         result.update(initial=initial, initial_check=note, before_review_seconds=time.monotonic() - started)

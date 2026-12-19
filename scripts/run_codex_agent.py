@@ -628,12 +628,15 @@ def add_task_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--dry-run", action="store_true")
 
 
-def build_command(args: argparse.Namespace) -> int:
-    from reviewed_build import deliver
+def reviewed_command(args: argparse.Namespace) -> int:
+    if args.command == "diagnose":
+        from reviewed_diagnosis import deliver
+    else:
+        from reviewed_build import deliver
 
     result = deliver(args)
     print_json(result)
-    return 0 if result["status"] in {"dry-run", "verified"} else 1
+    return 0 if result["status"] in {"dry-run", "verified", "reproduced"} else 1
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -653,19 +656,22 @@ def build_parser() -> argparse.ArgumentParser:
     batch_parser.add_argument("--dry-run", action="store_true")
     batch_parser.set_defaults(handler=batch_command)
 
-    build = subparsers.add_parser("build", allow_abbrev=False,
-                                  help="choose the first model for a reviewed, data-only Python build")
-    build.add_argument("--spec", required=True, help="structured build JSON, never a command")
-    build.add_argument("--review-booked", action="store_true", required=True,
-                       help="this job already requires one fresh Sol High review with repair rights")
-    owner = build.add_mutually_exclusive_group()
-    owner.add_argument("--verified-independent", action="store_true",
-                       help="host verified four fresh independent tasks, including prose and scope")
-    owner.add_argument("--direct", action="store_true", help="force the reviewed Sol High baseline")
-    build.add_argument("--forecast", nargs=4, metavar=("SOL_COST", "LUNA_COST", "SOL_SECONDS", "LUNA_SECONDS"))
-    build.add_argument("--scratch", help="existing, trusted directory for isolated temporary sessions")
-    build.add_argument("--dry-run", action="store_true", help="offline preview only")
-    build.set_defaults(handler=build_command)
+    for name, confirmation, help_text in (
+        ("build", "--verified-independent", "four fresh independent Python list transformations"),
+        ("diagnose", "--verified-source", "a diagnosis using only the supplied Python files and checks"),
+    ):
+        job = subparsers.add_parser(name, allow_abbrev=False, help="run " + help_text + " with review")
+        job.add_argument("--spec", required=True, help="trusted structured job JSON")
+        job.add_argument("--review-booked", action="store_true", required=True,
+                         help="this job already requires one fresh Sol High review with repair rights")
+        owner = job.add_mutually_exclusive_group()
+        owner.add_argument(confirmation, action="store_true", help="host verified scope for " + help_text)
+        owner.add_argument("--direct", action="store_true", help="force the reviewed Sol High baseline")
+        job.add_argument("--forecast", nargs=4, metavar=("SOL_COST", "LUNA_COST", "SOL_SECONDS", "LUNA_SECONDS"))
+        job.add_argument("--max-extra-seconds", help="approved extra time on this job, requires --forecast")
+        job.add_argument("--scratch", help="existing, trusted directory for isolated temporary sessions")
+        job.add_argument("--dry-run", action="store_true", help="offline preview only")
+        job.set_defaults(handler=reviewed_command)
 
     doctor_parser = subparsers.add_parser("doctor", help="live-test all model/effort tiers")
     doctor_parser.add_argument("--cwd", required=True)
