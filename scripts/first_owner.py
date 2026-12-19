@@ -38,6 +38,9 @@ def local_objection(forecast, batch, max_extra=None):
 
 def choose(args):
     diagnosis = args.work == "diagnosis"
+    triage = getattr(args, "triage", False)
+    if triage and not diagnosis:
+        raise ValueError("--triage requires --work diagnosis")
     allowance = getattr(args, "max_extra_seconds", None)
     if allowance is not None and not args.forecast:
         raise ValueError("--max-extra-seconds requires a matched --forecast")
@@ -49,13 +52,14 @@ def choose(args):
         (args.checks, "observable acceptance checks are not confirmed"),
         (args.verified_source, "supplied Python source and diagnosis scope are not confirmed")
         if diagnosis else (args.matches_panel, "no match to the measured four-module Python builds"),
+        (not diagnosis or triage, "diagnosis defaults to Sol for exact fault location"),
         (args.luna_ready, "Luna Low access and isolation are not confirmed"),
         (args.sol_finish_booked, "no confirmed independent Sol High finish"),
     )
     reason = next((why for ok, why in requirements if not ok), None)
     if reason is None:
         reason = local_objection(args.forecast, args.batch_seconds, allowance)
-    task = "supplied Python diagnosis" if diagnosis else "independent Python build"
+    task = "supplied Python triage" if diagnosis else "independent Python build"
     plan = {
         **(SOL if reason else LUNA),
         "review_owner": "harness" if args.sol_finish_booked else None,
@@ -79,6 +83,8 @@ def main():
     parser.add_argument("--checks", action="store_true", help="Behaviour and failure checks are available")
     parser.add_argument("--verified-source", action="store_true",
                         help="complete supplied Python source, diagnosis only, isolated checks, no repository access")
+    parser.add_argument("--triage", action="store_true",
+                        help="diagnosis only: a preliminary explanation is useful without an exact fault location")
     parser.add_argument("--matches-panel", action="store_true",
                         help="Four independent Python list transforms, Standard, data only, no tools, project or network access (docs/testing.md)")
     parser.add_argument("--luna-ready", action="store_true", help="Luna Low is authorised, supported and isolated")

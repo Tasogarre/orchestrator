@@ -14,21 +14,21 @@ python3 -B scripts/first_owner.py --work independent-build --matches-panel \
   --settled --checks --luna-ready --sol-finish-booked
 ```
 
-Both examples recommend one GPT-6 Luna Low owner. A fresh GPT-6.2 Sol High reviewer then checks the actual submission and can correct it. Never add a review just to change the first model. Keep an existing owner who already understands the project.
+The diagnosis selects GPT-6.2 Sol High. The build selects GPT-6 Luna Low. Each job already has one fresh Sol High reviewer who can correct the submission. Never add a review just to change the first model. Keep an existing owner who already understands the project.
 
 | Host confirmation | What the host has established |
 | --- | --- |
-| `--work diagnosis --verified-source` | All relevant Python source and reproducible checks are supplied. The request is for a diagnosis only. |
+| `--work diagnosis --verified-source` | All relevant Python source and reproducible checks are supplied. The request is for a report only. Sol stays in charge by default. |
 | `--work independent-build --matches-panel` | Four fresh Python list functions have fixed interfaces, independent outputs and no shared decisions or state. |
 | `--settled --checks` | The contract, expected behaviour, executable checks and scope are clear. |
 | `--luna-ready` | The host can authorise and isolate a Standard Luna Low session with structured output. |
 | `--sol-finish-booked` | The job already requires one fresh, isolated Sol High review with rights to correct the submission. |
 
-The first two rows are alternatives. The remaining rows apply to both. Missing evidence, a different task, a speed priority or a local objection keeps Sol High in charge. A forecast cannot establish eligibility. The host must also rule out weaker quality, an unmet deadline or a conflict with an explicit model choice.
+The first two rows are alternatives. The remaining rows apply to both. For diagnosis, Luna additionally requires `--triage`. Use it only when the caller explicitly wants a preliminary explanation and the exact location is optional. Missing evidence, a different task, a speed priority or a local objection keeps Sol High in charge. A forecast cannot establish eligibility. The host must also rule out weaker quality, an unmet deadline or a conflict with an explicit model choice.
 
 ### What the reviewed commands do
 
-`build` and `diagnose` run the selector before the first model starts, then perform the one booked review. Supply `--review-booked` only when the launcher owns that booking. Both commands refuse to run without it. Keep authority outside the JSON. Verify the prose and all inputs before sending them to a model. Use `--direct` or omit the task-specific confirmation for a reviewed Sol baseline. Use `"priority": "speed"` in the job to keep Sol regardless of any delay allowance.
+`build` and `diagnose` run the selector before the first model starts, then perform the one booked review. Supply `--review-booked` only when the launcher owns that booking. Both commands refuse to run without it. Keep authority outside the JSON. Verify the prose and all inputs before sending them to a model. Use `--direct` instead of the scope flags to force a reviewed Sol baseline. Omitting scope confirmation also selects Sol. Use `"priority": "speed"` in the job to keep Sol regardless of any delay allowance.
 
 A dry run parses the contract and previews the assignment. It does not run supplied code or check the account. For an authorised live job replace `--dry-run` with `--scratch` and an existing trusted directory for temporary sessions. Both commands require macOS with `sandbox-exec`, the system developer tools Python, a native Codex CLI on PATH, a signed-in ChatGPT Pro profile with file authentication and included allowance. Never authorise a paid fallback implicitly. Balance and usage checks cannot change account billing settings.
 
@@ -44,6 +44,17 @@ Use [the diagnosis example](../docs/examples/diagnosis.json) when the caller can
 python3 -B scripts/run_codex_agent.py diagnose --spec docs/examples/diagnosis.json \
   --review-booked --verified-source --dry-run
 ```
+
+This starts with Sol High even if a forecast favours Luna. Keep this default if a wrong line would invalidate the result or you are unsure. `--verified-source` only confirms that the supplied files and checks are sufficient.
+
+For an explicitly requested preliminary explanation, the host can enable triage on the command line. The following preview selects Luna Low. Keep this decision outside the JSON.
+
+```bash
+python3 -B scripts/run_codex_agent.py diagnose --spec docs/examples/diagnosis.json \
+  --review-booked --verified-source --triage --dry-run
+```
+
+Both routes request the same precise report, replay the failing example and require one independent Sol review. Treat a triage result as a lead until you verify the cause and location.
 
 Only accept trusted job specifications. Source code runs locally in the sandbox during a live job. Remove credentials, personal data and unrelated material before submission. The JSON has exactly five fields.
 
@@ -70,7 +81,7 @@ The owner names the first faulty operation. The reviewer sees the report, host c
 
 A successful live run returns `status: reproduced`, a reviewed `report` and a `reproduction` with the entry point, arguments, expected and observed values. The accent example returns 4 where the check expects 5. The host checks that the cited one-based line ran when Python imported the supplied modules or called the entry point for the failing example. It then repeats the check in a fresh interpreter and compares the mismatch and executed lines. This proves coverage and reproducibility. Assess the cause separately before acting on it. An empty or invalid review fails the job.
 
-The [60-case study](../docs/final.md) used an injected fault, a model-written reproducer and two reference repairs. The live command has no answer key. The [live comparison](../docs/live.md) used supplied checks and a structured report. The Luna-first route delivered 46 of 48 correct diagnoses. Direct Sol with the same review delivered 48. When exact fault location is essential, replace `--verified-source` with `--direct`. The selector cannot infer that requirement from the symptoms.
+The [60-case study](../docs/final.md) used an injected fault, a model-written reproducer and two reference repairs. The live command has no answer key. The [live comparison](../docs/live.md) used supplied checks and a structured report. The Luna-first route delivered 46 of 48 correct diagnoses. Direct Sol with the same review delivered 48. This is why Sol owns diagnosis by default. The study did not measure triage separately.
 
 ### Running a reviewed build
 
@@ -100,7 +111,7 @@ Use `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` on the selector or 
 Only if the caller explicitly accepts a measured extra wait for this particular job, pass `--max-extra-seconds N` with the comparison. For example, the following **illustrative inputs** allow exactly the additional second in a measured comparison. They are not defaults or a performance target.
 
 ```bash
-python3 -B scripts/first_owner.py --work diagnosis --verified-source \
+python3 -B scripts/first_owner.py --work diagnosis --verified-source --triage \
   --settled --checks --luna-ready --sol-finish-booked \
   --forecast 4 2 10 11 --max-extra-seconds 1
 ```

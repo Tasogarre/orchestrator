@@ -13,7 +13,7 @@ Guarded selection used 6.9% more estimated credits and took 4.5% less time. The 
 
 ## What this tested
 
-The [frozen selector](https://github.com/Tasogarre/orchestrator/blob/v1.5.0/scripts/first_owner.py) used forecast cut-offs for savings, delay and total batch time. The experiment never demonstrated those cut-offs saved anything. The [current decision](routing.md#choosing-before-the-first-model-call) uses [separate paired comparisons](../docs/testing.md) of builds and supplied-code diagnoses. The [time exception](routing.md#local-comparisons) requires explicit approval for the individual job.
+The [frozen selector](https://github.com/Tasogarre/orchestrator/blob/v1.5.0/scripts/first_owner.py) used forecast cut-offs for savings, delay and total batch time. The experiment never demonstrated those cut-offs saved anything. The [current decision](routing.md#choosing-before-the-first-model-call) uses [separate paired comparisons](../docs/testing.md) of builds and supplied-code diagnoses. Diagnosis stays with Sol unless the host explicitly confirms triage and all other conditions hold. The [time exception](routing.md#local-comparisons) requires explicit approval for the individual job.
 
 For the three independent builds, the host estimated 24.0 seconds direct and 47.4 seconds with Luna including review. The predicted 23.4 seconds of additional work exceeded the 15-second limit. The three coupled changes and three read-only reviews stayed direct by design. No actual handoff occurred, so this panel validates the fallback only.
 

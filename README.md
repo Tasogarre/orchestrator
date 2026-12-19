@@ -7,14 +7,15 @@
 
 **Orchestrator helps a coding agent choose who should do the work.** The aim is to spend fewer credits getting a correct result, including the cost of checking and repairing it.
 
-If you need someone to search a repository and fix a bug, keep the agent that knows the project in charge. If you have a reproducible example and the relevant files, you can request a reviewed diagnosis. Confirm the explanation and source line before relying on it.
+**Start with GPT-6.2 Sol High for diagnosis.** If you need to find the relevant files or fix the code, keep the work in the project with the agent that knows it. For a fresh job with an independent Sol High review already booked, use this guide.
 
-Two kinds of fresh Python jobs can start with GPT-6 Luna Low when an independent GPT-6.2 Sol High review is already booked.
-
-| What you have | Command | What you get |
+| What you need | First model | How to run it |
 | --- | --- | --- |
-| The relevant files, a symptom and executable examples | [diagnose](references/routing.md#running-a-reviewed-diagnosis) | A reviewed explanation, source line and reproduced mismatch |
-| Four independent list transformations with fixed interfaces | [build](references/routing.md#running-a-reviewed-build) | Four checked modules for you to inspect and integrate |
+| Four independent Python list functions with fixed interfaces and examples | GPT-6 Luna Low | [Build](references/routing.md#running-a-reviewed-build) after verifying independence |
+| The first faulty line, its cause and a failing example in supplied Python files | Sol High | [Diagnose](references/routing.md#running-a-reviewed-diagnosis) with the source and checks |
+| A preliminary explanation that would still help if the line were wrong | Luna Low is eligible | Add `--triage` to the verified diagnosis only for this purpose |
+
+Without a booked review, keep the current owner. Adding a reviewer just to use Luna can cost more than doing the work directly.
 
 [Install](#install-and-try) · [Preview a launch](#choose-the-model-before-launch) · [See the results](#what-we-measured) · [Explore the tests](docs/testing.md) · [Read the skill](SKILL.md)
 
@@ -77,6 +78,8 @@ python3 -B scripts/run_codex_agent.py diagnose --spec docs/examples/diagnosis.js
   --review-booked --verified-source --dry-run
 ```
 
+This selects Sol High. The host confirms it has all the relevant files with `--verified-source`. If the caller only needs an initial explanation, add `--triage` to let Luna go first. Both routes still require the file, line, cause and a check that reproduces the problem. Confirm the cause and location before acting on the report.
+
 For a build, use the [four-module example](docs/examples/build.json).
 
 ```bash
@@ -84,7 +87,7 @@ python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
   --review-booked --verified-independent --dry-run
 ```
 
-Both previews select Luna Low and one fresh Sol High reviewer without running the source or calling a model. The host must verify the scope and review booking independently. Omit the scope confirmation to preview Sol High. For an exact source location, replace `--verified-source` with `--direct`. If there is no booked review, stay with the current owner.
+The build starts with Luna Low. Each preview shows one fresh Sol High reviewer. Neither preview runs the source or calls a model. Verify scope and the existing review booking outside the job data.
 
 Live jobs require a supported macOS host and a signed-in Codex Pro profile. The launcher leaves your checkout untouched. [Check the host requirements](references/routing.md#what-the-reviewed-commands-do) and [how to handle a measured delay](references/routing.md#local-comparisons).
 
@@ -94,7 +97,7 @@ Live jobs require a supported macOS host and a signed-in Codex Pro profile. The 
 
 **Reviewed builds passed all three checks for cost, time and quality.** Diagnosis was cheaper and faster on the metered pairs, but two attempts missed the required result. When the first faulty line matters, keep Sol in charge.
 
-We ran 60 matched jobs through the released commands. Both routes had one independent GPT-6.2 Sol High review booked. The first model was either GPT-6.2 Sol High or GPT-6 Luna Low with structured output.
+We ran 60 matched jobs through Orchestrator 1.9.0. The study graded exact locations throughout. It did not measure a separate triage workload. Both routes had one independent GPT-6.2 Sol High review booked. The first model was either GPT-6.2 Sol High or GPT-6 Luna Low with structured output.
 
 | Workload | Accepted, Sol first | Accepted, Luna first | Estimated credits saved | Time saved |
 | --- | ---: | ---: | ---: | ---: |
@@ -185,6 +188,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.10.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.10.0) | 19 Dec 2026 | Made Sol High the default for diagnosis. Added an explicit triage option and kept Luna Low first for eligible independent builds. |
 | [1.9.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.9.1) | 19 Dec 2026 | Published live checks of both reviewed commands across 60 paired jobs, with costs, timing, failure analysis and an updated token ledger. |
 | [1.9.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.9.0) | 19 Dec 2026 | Added reviewed diagnosis for supplied Python files, structured Luna submissions and a per-job option for a measured delay. |
 | [1.8.2](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.2) | 18 Dec 2026 | Documented 60 paired diagnoses and 12 submission tasks, with separate checks on cause, file format and review costs. |

@@ -4,7 +4,7 @@
 
 **Diagnosis was the only new workload that cost less and finished sooner.** Given the relevant source files, GPT-6 Luna Low with a fresh GPT-6.2 Sol High reviewer used 43.4% fewer estimated credits and finished 14.1% sooner across six diagnoses. The reviewer had to correct two of the six. A [separate study of 60 new faults](final.md) also found savings with the files supplied. Neither study measured the work of finding those files.
 
-The [current selector](../references/routing.md#choosing-before-the-first-model-call) covers independent builds and diagnoses from supplied files. Regression tests, adapters, features and repository repairs remain outside those routes. The results below describe a broader experimental rule.
+The [current selector](../references/routing.md#choosing-before-the-first-model-call) allows Luna for eligible independent builds and explicit triage of supplied files with a booked review. Diagnosis otherwise starts with Sol. Regression tests, adapters, features and repository repairs remain outside those routes. The results below describe a broader experimental rule.
 
 ## What the complete deliveries cost
 

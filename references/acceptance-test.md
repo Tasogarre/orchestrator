@@ -15,11 +15,12 @@ These checks start no model, container or VM. They verify safe CLI construction,
 exact effort selection, a fresh write-enabled finisher, packaged links and
 numeric consistency. They do not establish model access or performance.
 
-In a fresh host session, ask the skill which model it would choose for a diagnosis
-with complete Python source and executable examples. With the required review,
-isolation and scope confirmed, expect Luna Low. If the job also needs repository
-search, a patch or an urgent finish, expect direct Sol High. A description alone
-cannot establish measured savings.
+In a fresh host session, ask which model should diagnose a fault with complete
+Python source and executable examples. Expect Sol High for an exact or
+unspecified location requirement. Ask for preliminary triage where the
+caller can tolerate a wrong line. Only this second case can start with
+Luna Low, and only with verified scope, isolation and an existing review.
+Keep repository investigation, repairs and urgent work direct.
 
 Optional: `python3 scripts/run_codex_agent.py doctor --cwd .` exercises default
 route plumbing but **starts paid model calls**. Obtain appropriate authority
@@ -34,7 +35,7 @@ For Claude, the suite checks the versioned IDs, role-specific effort, allowed to
 
 ## First owner
 
-Run `python3 -B scripts/first_owner.py` without arguments and confirm Sol High with no booking. Try the two [matched selector examples](routing.md#choosing-before-the-first-model-call). Remove any required confirmation, request speed or supply a comparison with no saving. Each should return Sol High. A measured delay needs explicit [approval for that job](routing.md#local-comparisons).
+Run `python3 -B scripts/first_owner.py` without arguments and confirm Sol High with no booking. Try the [selector examples](routing.md#choosing-before-the-first-model-call). Expect Sol High for diagnosis and Luna Low for the build. Add `--triage` to the verified diagnosis to see Luna Low. Remove any required confirmation, request speed or supply a comparison with no saving. Each should return Sol High. A measured delay needs explicit [approval for that job](routing.md#local-comparisons).
 
 ## Verify a reviewed build without a model call
 
@@ -50,7 +51,7 @@ python3 -B scripts/run_codex_agent.py diagnose --spec docs/examples/diagnosis.js
   --review-booked --verified-source --dry-run
 ```
 
-For both previews, confirm `status` is `dry-run`, `owner_schema` is true and the service tier is `default`. Omit the scope confirmation for Sol High or remove `--review-booked` to confirm the launcher refuses to proceed. The [command tests](../tests/test_diagnosis.py) check both paths.
+Expect Sol High for the diagnosis. Repeat with `--triage` added to the command and expect Luna Low, as for the build. Each preview should show `dry-run`, service tier `default` and one Sol High reviewer. Only Luna owners use `owner_schema: true`. Omit the scope confirmation to see Sol High. Remove `--review-booked` and the launcher must refuse the job. The [command tests](../tests/test_diagnosis.py) check these cases.
 
 ## Published comparisons
 
