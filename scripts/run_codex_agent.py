@@ -667,6 +667,9 @@ def build_parser() -> argparse.ArgumentParser:
         owner = job.add_mutually_exclusive_group()
         owner.add_argument(confirmation, action="store_true", help="host verified scope for " + help_text)
         owner.add_argument("--direct", action="store_true", help="force the reviewed Sol High baseline")
+        if name == "diagnose":
+            job.add_argument("--triage", action="store_true",
+                             help="allow Luna with --verified-source only if exact fault location is optional")
         job.add_argument("--forecast", nargs=4, metavar=("SOL_COST", "LUNA_COST", "SOL_SECONDS", "LUNA_SECONDS"))
         job.add_argument("--max-extra-seconds", help="approved extra time on this job, requires --forecast")
         job.add_argument("--scratch", help="existing, trusted directory for isolated temporary sessions")

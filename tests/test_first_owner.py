@@ -16,6 +16,7 @@ LUNA = "gpt-6-luna"
 
 
 DIAGNOSIS = ["--work", "diagnosis", "--verified-source", *READY[2:]]
+TRIAGE = DIAGNOSIS + ["--triage"]
 
 
 class FirstOwnerTests(unittest.TestCase):
@@ -102,18 +103,33 @@ class FirstOwnerTests(unittest.TestCase):
             self.assertNotEqual(self.invoke(*MATCH, "--forecast", "1", value, "40", "45").returncode, 0)
         self.assertNotEqual(self.invoke(*MATCH, "--batch-seconds", "100", "-1").returncode, 0)
 
+    def test_exact_diagnosis_stays_direct_even_with_a_saving(self):
+        for extra in ([], ["--forecast", "10", "1", "12", "2"],
+                      ["--forecast", "10", "1", "12", "13", "--max-extra-seconds", "1"]):
+            with self.subTest(extra=extra):
+                plan = self.choose(*DIAGNOSIS, *extra)
+                self.assertEqual((plan["model"], plan["effort"]), (SOL, "high"))
+                self.assertIn("exact", plan["reason"])
+                self.assertNotIn("extra_seconds", plan)
+
+    def test_triage_is_only_for_diagnosis(self):
+        for args in (MATCH, ["--work", "repository-repair"], []):
+            self.assertNotEqual(self.invoke(*args, "--triage").returncode, 0)
+
     def test_diagnosis_requires_its_own_host_confirmation(self):
-        self.assertEqual(self.choose(*DIAGNOSIS)["model"], LUNA)
-        for flag in DIAGNOSIS[2:]:
-            args = [s for s in DIAGNOSIS if s != flag]
+        self.assertEqual(self.choose(*TRIAGE)["model"], LUNA)
+        for flag in TRIAGE[2:]:
+            args = [s for s in TRIAGE if s != flag]
             with self.subTest(flag=flag):
-                self.assertEqual(self.choose(*args)["model"], SOL)
-        self.assertEqual(self.choose("--work", "diagnosis", *MATCH[2:])["model"], SOL)
+                plan = self.choose(*args)
+                self.assertEqual(plan["model"], SOL)
+                self.assertEqual(plan["review_owner"], None if flag == "--sol-finish-booked" else "harness")
+        self.assertEqual(self.choose("--work", "diagnosis", "--triage", *MATCH[2:])["model"], SOL)
         self.assertEqual(self.choose(*READY, "--verified-source")["model"], SOL)
-        self.assertEqual(self.choose(*DIAGNOSIS, "--priority", "speed")["model"], SOL)
+        self.assertEqual(self.choose(*TRIAGE, "--priority", "speed")["model"], SOL)
 
     def test_only_a_measured_affordable_delay_can_be_authorised(self):
-        for job in (MATCH, DIAGNOSIS):
+        for job in (MATCH, TRIAGE):
             forecast = ["--forecast", "10", "7", "20", "21.1"]
             consent = ["--max-extra-seconds", "1.1"]
             self.assertEqual(self.choose(*job, *forecast)["model"], SOL)

@@ -17,15 +17,15 @@ SOL, LUNA = "gpt-6.2-sol", "gpt-6-luna"
 
 class ReviewedCLI(unittest.TestCase):
     def test_host_owns_permission_and_scope(self):
-        for cmd, name, flag in [("diagnose", "diagnosis", "--verified-source"),
-                                ("build", "build", "--verified-independent")]:
+        for cmd, name, flags in [("diagnose", "diagnosis", ["--verified-source", "--triage"]),
+                                 ("build", "build", ["--verified-independent"])]:
             base = RUN + [cmd, "--spec", str(EXAMPLE.with_name(name + ".json")), "--dry-run"]
-            self.assertNotEqual(subprocess.run(base + [flag], capture_output=True).returncode, 0)
+            self.assertNotEqual(subprocess.run(base + flags, capture_output=True).returncode, 0)
             base.append("--review-booked")
             forecast = ["--forecast", "4", "2", "10", "11"]
-            for extra, expected in [([], SOL), (["--direct"], SOL), ([flag], LUNA),
-                                    ([flag, *forecast], SOL),
-                                    ([flag, *forecast, "--max-extra-seconds", "1"], LUNA)]:
+            for extra, expected in [([], SOL), (["--direct"], SOL), (flags, LUNA),
+                                    ([*flags, *forecast], SOL),
+                                    ([*flags, *forecast, "--max-extra-seconds", "1"], LUNA)]:
                 with self.subTest(command=cmd, flags=extra):
                     preview = json.loads(subprocess.check_output(base + extra))
                     self.assertEqual(preview["owner"]["model"], expected)
@@ -33,6 +33,18 @@ class ReviewedCLI(unittest.TestCase):
                     self.assertEqual(preview["status"], "dry-run")
                     self.assertEqual(preview["service_tier"], "default")
                     self.assertEqual(preview["owner_schema"], expected == LUNA)
+
+    def test_verified_source_alone_stays_direct(self):
+        base = RUN + ["diagnose", "--spec", str(EXAMPLE), "--dry-run", "--review-booked"]
+        for flags in (["--verified-source"], ["--verified-source", "--forecast", "4", "2", "10", "8"],
+                      ["--triage"], ["--direct", "--triage"]):
+            with self.subTest(flags=flags):
+                plan = json.loads(subprocess.check_output(base + flags))
+                self.assertEqual(plan["owner"]["model"], SOL)
+                self.assertFalse(plan["owner_schema"])
+        build = RUN + ["build", "--spec", str(EXAMPLE.with_name("build.json")), "--dry-run",
+                       "--review-booked", "--verified-independent", "--triage"]
+        self.assertNotEqual(subprocess.run(build, capture_output=True).returncode, 0)
 
 
 with patch.object(sys, "path", [str(ROOT / "scripts")] + sys.path):
@@ -57,7 +69,7 @@ class DiagnosisContracts(unittest.TestCase):
 
     def test_bad_scope_stops_before_a_session(self):
         for change in (
-            dict(review_booked=True), dict(verified_source=True), dict(max_extra_seconds=5),
+            dict(review_booked=True), dict(verified_source=True), dict(triage=True), dict(max_extra_seconds=5),
             dict(priority="fast"), dict(files={}), dict(files={"../x.py": "pass"}),
             dict(symptom=" "), dict(entrypoint="os.system"), dict(entrypoint="captions.send.run"),
             dict(files={"captions.py": "def invalid("}), dict(files={"captions.py": " "}),
@@ -133,20 +145,28 @@ class DiagnosisContracts(unittest.TestCase):
                 self.assertIn("budget", result["error"])
                 factory.return_value.ask.assert_not_called()
 
-    def exercise(self, replies, replay=FAILURE):
+    def exercise(self, replies, replay=FAILURE, **options):
         with patch.object(diagnosis, "Host") as factory, patch.object(diagnosis, "verify_runtime"), \
                 patch.object(diagnosis, "observe", side_effect=[
                     {"value": [2, "4869"], "lines": [["framing.py", 3]]}, FAILURE, replay]):
             host = factory.return_value
             host.receipts = []
             host.ask.side_effect = replies
-            result = diagnosis.deliver(request())
+            result = diagnosis.deliver(request(**options))
             self.assertIs(result["stages"], host.receipts)
             return result, host.ask.call_args_list
 
+    def test_default_delivery_uses_sol_and_one_booked_reviewer(self):
+        result, calls = self.exercise([json.dumps(GOOD)] * 2)
+        self.assertEqual(result["status"], "reproduced")
+        self.assertEqual([c.args[0]["model"] for c in calls], [SOL, SOL])
+        self.assertIsNone(calls[0].kwargs["schema"])
+        self.assertIn("first incorrect operation", calls[0].args[1])
+        self.assertIn("sole independent reviewer", calls[1].args[1])
+
     def test_bad_first_answer_gets_one_report_only_repair(self):
         for initial in ("bad", json.dumps(dict(GOOD, check="plain")), json.dumps(dict(GOOD, line=2))):
-            result, calls = self.exercise([initial, json.dumps(GOOD)])
+            result, calls = self.exercise([initial, json.dumps(GOOD)], triage=True)
             self.assertEqual([c.args[0]["model"] for c in calls], [LUNA, SOL])
             self.assertEqual(set(calls[0].kwargs["schema"]["required"]), set(GOOD))
             self.assertFalse(calls[0].kwargs["schema"]["additionalProperties"])
@@ -160,19 +180,22 @@ class DiagnosisContracts(unittest.TestCase):
             self.assertNotIn("files", result)
 
     def test_bad_review_and_unstable_replay_fail_closed(self):
-        for change in [dict(check="plain"), dict(line=2), dict(file="captions.py"), dict(cause="")]:
-            result, calls = self.exercise([json.dumps(GOOD), json.dumps(dict(GOOD, **change))])
-            self.assertEqual(len(calls), 2)
-            self.assertEqual(result["status"], "failed")
-        for replay in [dict(FAILURE, value=[5, "636166c3a9"]), dict(FAILURE, lines=[])]:
-            result, _ = self.exercise([json.dumps(GOOD)] * 2, replay)
-            self.assertEqual(result["status"], "failed")
-            self.assertIn("changed", result["error"])
-        for replies in ([RuntimeError("schema unavailable")], [json.dumps(GOOD), "{}"],
-                        [json.dumps(GOOD), RuntimeError("review failed")]):
-            result, calls = self.exercise(replies)
-            self.assertEqual(len(calls), len(replies))
-            self.assertEqual(result["status"], "failed")
+        for owner, options in [(SOL, {}), (LUNA, {"triage": True})]:
+            with self.subTest(owner=owner):
+                for change in [dict(check="plain"), dict(line=2), dict(file="captions.py"), dict(cause="")]:
+                    result, calls = self.exercise([json.dumps(GOOD), json.dumps(dict(GOOD, **change))], **options)
+                    self.assertEqual([c.args[0]["model"] for c in calls], [owner, SOL])
+                    self.assertEqual(result["status"], "failed")
+                for replay in [dict(FAILURE, value=[5, "636166c3a9"]), dict(FAILURE, lines=[])]:
+                    result, calls = self.exercise([json.dumps(GOOD)] * 2, replay, **options)
+                    self.assertEqual([c.args[0]["model"] for c in calls], [owner, SOL])
+                    self.assertEqual(result["status"], "failed")
+                    self.assertIn("changed", result["error"])
+                for replies in ([RuntimeError("owner failed")], [json.dumps(GOOD), "{}"],
+                                [json.dumps(GOOD), RuntimeError("review failed")]):
+                    result, calls = self.exercise(replies, **options)
+                    self.assertEqual([c.args[0]["model"] for c in calls], [owner, SOL][:len(replies)])
+                    self.assertEqual(result["status"], "failed")
 
     @unittest.skipUnless(sys.platform in ("linux", "darwin"), "driver requires POSIX resource limits")
     def test_trace_includes_import_time_faults(self):

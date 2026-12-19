@@ -41,6 +41,7 @@ def plan(args, job, work="independent-build"):
     owner = choose(Namespace(
         work=work, priority=job["priority"], settled=not args.direct, checks=True,
         verified_source=work == "diagnosis" and args.verified_source,
+        triage=getattr(args, "triage", False),
         matches_panel=work == "independent-build" and args.verified_independent, luna_ready=True,
         sol_finish_booked=True, forecast=forecast, batch_seconds=None,
         max_extra_seconds=allowance))

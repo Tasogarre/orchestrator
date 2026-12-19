@@ -17,7 +17,7 @@ Updating the skill does not update a Codex `--profile` entry. A profile chooses
 configuration; the skill chooses task ownership within that configuration.
 Do not add or change a global profile as an implicit installation step.
 
-On supported macOS hosts the [reviewed commands](routing.md#what-the-reviewed-commands-do) can select a model before launch for four independent Python modules or a [diagnosis from supplied files](routing.md#running-a-reviewed-diagnosis). Keep the scope confirmation, budget and review booking under host control. The host requests structured output on Luna’s first turn and checks every submission. A model already running in a chat does not change automatically.
+On supported macOS hosts the [reviewed commands](routing.md#what-the-reviewed-commands-do) can select a model before launch for four independent Python modules or a [diagnosis from supplied files](routing.md#running-a-reviewed-diagnosis). The host controls scope, budget and the existing review booking. Use Sol High for diagnosis by default. Only the host can pass `--triage` with `--verified-source` for a preliminary report where the exact location is optional. The host requests structured output on Luna’s first turn and checks every submission. A model already running in a chat does not change automatically.
 
 ## Claude Code
 

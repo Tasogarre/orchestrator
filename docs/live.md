@@ -11,6 +11,8 @@
 
 Across the 59 fully metered pairs, the commands used **52.9% fewer estimated credits and 14.8% less elapsed time** with Luna first. Total tokens fell only 0.9%. Most of the saving came from moving the first pass to a cheaper model. Even without cache discounts, the estimated credit saving was 47.4%.
 
+**How this informs routing.** The [current selector](../references/routing.md#choosing-before-the-first-model-call) keeps Luna first for eligible builds and starts diagnosis with Sol by default. A host can opt into Luna for preliminary triage. All diagnoses here required exact lines, so these figures cannot predict savings for a separate triage workload.
+
 ## Why two diagnoses missed the mark
 
 - **Lineup ranking.** The code assigned a partial permutation rank directly to a full permutation counter on line 23. The reviewed explanation traced the resulting error to division on line 25. A blind reader accepted its reasoning. The benchmark required the first faulty operation and kept the location failure. The runner's replay succeeded because line 25 really did run. A successful replay alone cannot establish the cause.

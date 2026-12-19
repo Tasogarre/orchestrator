@@ -17,8 +17,19 @@
 
 ## How the current commands are checked
 
-The [live study](live.md) ran the two released commands with the same review obligation. It measured **12/12** accepted builds for both routes, and **46/48** diagnoses with Luna first versus **48/48** with Sol first. See the [workflow records](live-workflows.csv), [stage records](live-stages.csv) and [audit tests](../tests/test_live.py). The sections below distinguish live measurements from offline software checks.
+The [live study](live.md) ran both Orchestrator 1.9.0 commands with the same review obligation. It measured **12/12** accepted builds for both routes, and **46/48** diagnoses with Luna first versus **48/48** with Sol first. See the [workflow records](live-workflows.csv), [stage records](live-stages.csv) and [audit tests](../tests/test_live.py). The sections below distinguish live measurements from offline software checks.
 
+The [current policy](../references/routing.md#choosing-before-the-first-model-call) uses the following offline checks. No new model calls enter the study.
+
+| Test input | Expected result |
+| --- | --- |
+| Verified diagnosis with a booked review, including a forecast favourable to Luna | Sol High owns the report and a separate Sol High reviewer checks it once |
+| Same diagnosis with host flag `--triage` | Luna Low submits a structured report with the same evidence and review requirements |
+| Triage without verified source, a speed priority, or no local cost advantage | Sol High owns the report |
+| A booking or triage flag inside the job JSON | Reject the job before launch |
+| No booked review | The selector leaves review unassigned and both reviewed commands refuse the job |
+| Four verified independent list functions with a booked review | Luna Low owns all four modules |
+| Repository investigation or repair | Keep Sol High even with a favourable forecast |
 
 Run the [offline examples](../references/acceptance-test.md#first-owner) without account access. The [selector tests](../tests/test_first_owner.py) remove each confirmation in turn and check that a local forecast cannot qualify an unsupported task. They also cover exact decimal delay limits, urgent work and equal-cost comparisons. The [build tests](../tests/test_build.py) check the four required filenames and the schema sent on the first turn.
 
