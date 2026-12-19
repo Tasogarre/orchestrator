@@ -7,7 +7,14 @@
 
 **Orchestrator helps a coding agent choose who should do the work.** The aim is to spend fewer credits getting a correct result, including the cost of checking and repairing it.
 
-For a bug in an existing project, keep the model that understands the code in charge. For a fresh build of four independent Python list transformations with a review already booked, the Codex runner can start a cheaper implementer and give the result to a fresh reviewer.
+If you need someone to search a repository and fix a bug, keep the agent that knows the project in charge. If you already have the failing code and a check that shows what went wrong, a cheaper model can diagnose the fault before a second model reviews the answer.
+
+Two kinds of fresh Python jobs can start with GPT-6 Luna Low when an independent GPT-6.2 Sol High review is already booked.
+
+| What you have | Command | What you get |
+| --- | --- | --- |
+| The relevant files, a symptom and executable examples | [diagnose](references/routing.md#running-a-reviewed-diagnosis) | A reviewed explanation, source line and reproduced mismatch |
+| Four independent list transformations with fixed interfaces | [build](references/routing.md#running-a-reviewed-build) | Four checked modules for you to inspect and integrate |
 
 [Install](#install-and-try) · [Preview a launch](#choose-the-model-before-launch) · [See the results](#what-we-measured) · [Explore the tests](docs/testing.md) · [Read the skill](SKILL.md)
 
@@ -63,18 +70,27 @@ With no job details, expect Sol High and no review booking. [Try the matched exa
 
 ## Choose the model before launch
 
-Preview both assignments without calling a model. The host must verify that the four functions are independent, the task matches the tested contract and one Sol High review is already booked.
+Run the previews from the clone root. Try the diagnosis example first. A framing function reports four characters for “café”, but the receiver expects five UTF-8 bytes. The [example input](docs/examples/diagnosis.json) includes both source files and a passing control.
+
+```bash
+python3 -B scripts/run_codex_agent.py diagnose --spec docs/examples/diagnosis.json \
+  --review-booked --verified-source --dry-run
+```
+
+For a build, use the [four-module example](docs/examples/build.json).
 
 ```bash
 python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
   --review-booked --verified-independent --dry-run
 ```
 
-The live runner supports macOS with a signed-in Codex Pro profile. It returns files for inspection and leaves your checkout untouched. [See the requirements and live command](references/routing.md#running-a-reviewed-build).
+Both previews select Luna Low and one fresh Sol High reviewer without running the source or calling a model. The host must verify the scope and review booking independently. Omit the scope confirmation to preview Sol High. If there is no booked review, stay with the current owner.
+
+Live jobs require a supported macOS host and a signed-in Codex Pro profile. The launcher leaves your checkout untouched. [Check the host requirements](references/routing.md#what-the-reviewed-commands-do) and [how to handle a measured delay](references/routing.md#local-comparisons).
 
 ## What we measured
 
-### The reviewed build command
+### Reviewed builds
 
 On six new four-module Python builds, starting GPT-6 Luna Low used **75.4% fewer estimated credits and took 24.3% less time** than starting GPT-6.2 Sol High. Both routes passed all six before and after the same independent Sol High review.
 
@@ -84,7 +100,7 @@ On six new four-module Python builds, starting GPT-6 Luna Low used **75.4% fewer
 | Estimated credits without cache discounts | 4.555 | 2.146 |
 | Total elapsed time | 133.1 s | 100.8 s |
 
-The clock included startup, selection, checks, review, repairs and shutdown. The jobs arrived as structured inputs. Preparing those inputs was outside the comparison. A repeat exposed an ordering error that Sol repaired. [Read the launcher study](docs/launch.md).
+The clock included startup, selection, checks, review, repairs and shutdown. The jobs arrived as structured inputs. Preparing those inputs was outside the comparison. A repeat exposed an ordering error that Sol repaired. This comparison predates schema enforcement on Luna’s submission. [Read the launcher study](docs/launch.md).
 
 ### What if the relevant files are already in hand?
 
@@ -96,7 +112,7 @@ On **60 new faults**, starting GPT-6 Luna Low used **43.0% fewer estimated credi
 | First report also explained the cause correctly | 58/60 | 29/60 |
 | Passed after review, including the explanation | 57/60 | 59/60 |
 
-**Keep the reviewer.** Sol rescued 27 Luna reports that failed the objective checks and corrected three more explanations. Two direct Sol reports gave useful explanations but missed the exact injected line, so the small final score difference is inconclusive. The task began with the relevant files and ended with a diagnosis and a test that reproduced the fault. Searching a repository and repairing the code were outside the comparison.
+**Keep the reviewer.** Sol rescued 27 Luna reports that failed the objective checks and corrected three more explanations. Two direct Sol reports gave useful explanations but missed the exact injected line, so the small final score difference is inconclusive. The task began with the relevant files and ended with a diagnosis and a test that reproduced the fault. Searching a repository and repairing the code were outside the comparison. The study asked the model to write a test. The current command uses checks supplied by the host and requests a structured report. Its exact savings have not been measured.
 
 On 12 separate implementation tasks, enforcing a JSON schema cut Luna’s malformed answers from six to zero. Working first submissions rose from 5 to 11. With review included, enforcement took 5.6% longer and used 0.3% fewer estimated credits. All 12 passed after review either way. [See the cases, review decisions and cost breakdown](docs/final.md).
 
@@ -106,7 +122,7 @@ We tested a separate experimental rule on **30 jobs** covering diagnosis, regres
 
 Both routes passed 30/30 at delivery. The candidate used **26.3% fewer estimated credits and took 8.1% longer**. Direct Sol passed all 30 at first submission. The candidate needed ten rescues.
 
-The 30 jobs were deliberately balanced across five groups. Your project may have a different mix. **The installed command stays limited to the reviewed builds above.** [See all 30 cases and five reversed repeats](docs/expanded.md).
+The 30 jobs were deliberately balanced across five groups. Your project may have a different mix. [See all 30 cases and five reversed repeats](docs/expanded.md).
 
 These comparisons used Standard service and rates frozen on 17 December 2026. We counted observed cache use and all model work required for delivery, including the same review obligation on each side. Shared preparation and independent grading are excluded. Estimated credits measure model consumption. Your subscription bill may stay the same.
 
@@ -146,7 +162,7 @@ These results cover fresh, host-assigned jobs with no repository exploration. Si
 ## How it works
 
 1. **Agree on success.** Set the scope, checks and review owner. If your host has booked a review, say so in the task to avoid a second one.
-2. **Choose one implementer.** Prefer lower total cost at equal quality. Use Luna Low only for matching builds where the host can restrict the model to the supplied inputs and has already booked independent Sol review. Stay direct for urgent work, shared decisions, missing evidence or a predicted delay.
+2. **Choose one owner.** Prefer lower total cost at equal quality. Stay direct for urgent work, shared decisions or missing evidence. A predicted delay rules out Luna unless the caller explicitly accepts that much extra time for this job.
 3. **Check the actual result.** Run the checks, repair failures and check again. Report the route, what changed, time, usage and anything still unverified.
 
 The host controls model access and permissions. A live session can choose differently from the offline helper. [Model choices](references/handoff.md) · [Routing examples](references/routing.md) · [Claude results](references/claude-subscription-study.md)
@@ -161,6 +177,7 @@ The host controls model access and permissions. A live session can choose differ
 
 | Version | Date | What changed |
 | --- | --- | --- |
+| [1.9.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.9.0) | 19 Dec 2026 | Added reviewed diagnosis for supplied Python files, structured Luna submissions and a per-job option for a measured delay. |
 | [1.8.2](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.2) | 18 Dec 2026 | Documented 60 paired diagnoses and 12 submission tasks, with separate checks on cause, file format and review costs. |
 | [1.8.1](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.1) | 18 Dec 2026 | Published results for 30 coding jobs and five repeat pairs, with case descriptions, cost breakdowns and checks on review quality. |
 | [1.8.0](https://github.com/Tasogarre/orchestrator/releases/tag/v1.8.0) | 18 Dec 2026 | Added a Codex command that chooses the implementer before launch, checks the files and runs one booked review. |

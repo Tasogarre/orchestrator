@@ -14,6 +14,14 @@
 | What if the host has already chosen the implementer? | [Six independent builds](#who-should-implement-a-small-build) with their [workflow](build-workflows.csv) and [stage](build-stages.csv) records |
 | How much usage did the studies record? | [Retained token ledger](#how-many-tokens-went-into-testing) |
 
+## How the current commands are checked
+
+Run the [offline examples](../references/acceptance-test.md#first-owner) without account access. The [selector tests](../tests/test_first_owner.py) remove each confirmation in turn and check that a local forecast cannot qualify an unsupported task. They also cover exact decimal delay limits, urgent work and equal-cost comparisons. The [build tests](../tests/test_build.py) check the four required filenames and the schema sent on the first turn.
+
+The [diagnosis tests](../tests/test_diagnosis.py) use a text framing error. The “café” example returns a four-byte length where the receiver needs five. An ordinary ASCII example still works. On supported macOS hosts the tests run these files in the sandbox with simulated model replies, reject a repaired starter and reject import failures. They check line numbering, result types, review correction, failure to reproduce and a changed result on replay. Other hosts skip the macOS runtime test.
+
+These are functional tests. They add no live trials or token receipts to the studies below. The [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis) selects a supplied check and verifies the named line ran. The research exercise asked each model to write a test and name a known injected line. The new interface has no ground truth for the cause.
+
 ## Diagnosis and structured submissions
 
 We ran [ten fixed rounds](final.md) with two separate questions. For 60 supplied faults, GPT-6 Luna Low followed by independent GPT-6.2 Sol High review used 43.0% fewer estimated credits and took 16.8% less time than starting with Sol High under the same review. The routes passed 59 and 57 cases after review. Direct Sol gave two useful diagnoses on different lines from the injected faults. The result supports a saving under the tested conditions. It does not establish superior quality.
@@ -22,7 +30,7 @@ On 12 different jobs, requiring a precise JSON file map eliminated six invalid L
 
 ## Testing a broader selection rule
 
-The [expanded comparison](expanded.md) covers 70 complete deliveries on 30 distinct tasks. Each approach got the same starting files and the same review obligation. Both passed 30/30 after verification. Selection used 26.3% fewer estimated credits and took 8.1% longer. The rule was experimental. The public runner still accepts the smaller build contract.
+The [expanded comparison](expanded.md) covers 70 complete deliveries on 30 distinct tasks. Each approach got the same starting files and the same review obligation. Both passed 30/30 after verification. Selection used 26.3% fewer estimated credits and took 8.1% longer. The wider rule was experimental. Only reviewed builds and diagnoses that meet the [current requirements](../references/routing.md#choosing-before-the-first-model-call) can select Luna automatically.
 
 The [workflow rows](expanded-workflows.csv) include all completed attempts and grades. Join them to the [stage rows](expanded-stages.csv) on `workflow` to include every implementation and booked review. The [offline checks](../tests/test_expanded.py) reconstruct the totals and verify repeat order, task coverage, model choice and review parity.
 

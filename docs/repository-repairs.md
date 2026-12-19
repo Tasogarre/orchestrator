@@ -4,6 +4,8 @@ A Django form shows the same person four times. The problem only appears when a 
 
 [Results](#results) · [Cases](#what-the-tests-cover) · [Workflow data](repair-workflows.csv) · [Stage data](repair-stages.csv) · [All studies](testing.md)
 
+For a diagnosis with all the relevant files and a failing example already supplied, see the [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis). It cannot search the repository or apply a patch.
+
 ## Results
 
 **Keep direct Sol High as the default for repository repairs.** Luna High with independent Sol High review was cheaper on all six jobs and faster on five. It needed the reviewer to turn three failures into working fixes. Neither route passed all six.
