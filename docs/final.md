@@ -4,7 +4,7 @@
 
 **Yes, when the relevant files are supplied and an independent Sol reviewer is already booked.** On 60 new faults, GPT-6 Luna Low followed by GPT-6.2 Sol High review used **43.0% fewer estimated credits** and took **16.8% less time** than starting with Sol High and giving it the same review. The two routes passed 59 and 57 cases respectively. The small difference in final passes is inconclusive.
 
-The [six-case diagnosis sample](expanded.md) and these 60 cases are separate. The larger sample confirmed the direction of the cost and time results. Both studies started with the relevant files. Neither measured how much work it takes to find them in a repository. The [released launcher](launch.md) still handles independent builds only.
+The [six-case diagnosis sample](expanded.md) and these 60 cases are separate. The larger sample confirmed the direction of the cost and time results. Both studies started with the relevant files. Neither measured how much work it takes to find them in a repository. The [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis) applies the model choice to a narrower job. The host supplies the executable checks and requests a structured diagnosis from Luna. The result must reproduce the failure on a line that actually ran. The study used model-written tests and reference repairs. Its savings are evidence for choosing the first model, not a forecast for the command.
 
 ## Where the savings came from
 
@@ -82,7 +82,7 @@ With enforcement on **both** models, starting with Luna used 44.9% fewer estimat
 
 The comparison required no new final losses or material defects, at least as many accepted deliveries, lower total credits with and without caching, and no increase in total time. Supplied-file diagnosis met those observed conditions with a booked reviewer. Neither model met them for enforcement across all 12 implementation tasks. A schema is useful when a downstream system needs predictable file structure. Keep the behaviour checks and review.
 
-The cases were deliberately balanced and half of the implementation jobs were selected for previous failures. They do not establish a normal error rate or the share of daily work that qualifies. There is no combined percentage for a whole project, no projection to another model and no change to automatic routing.
+The cases were deliberately balanced and half of the implementation jobs were selected for previous failures. They do not establish a normal error rate or the share of daily work that qualifies. There is no combined percentage for a whole project or projection to another model. The cost-first rule applies only to the two [eligible tasks](../references/routing.md#choosing-before-the-first-model-call).
 
 ## What counted as a pass
 

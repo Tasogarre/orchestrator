@@ -14,6 +14,8 @@ On six fresh builds, selecting GPT-6 Luna Low before launch used **75.4% fewer e
 
 The pre-launch route cost less and took less time in every primary pair. Removing one pair at a time left savings of 74.0% to 76.6% in estimated credits and 22.4% to 26.1% in time. Without cache discounts the six-job saving was 52.9%. Most of the benefit came from the lower price of implementation, with only a 3.0% reduction in tokens.
 
+The current build command also requests a strict four-file response schema on Luna’s turn. The comparison above used prompted JSON. See the [separate format experiment](final.md#does-enforcing-the-submission-format-help) for the effect on a different set of jobs.
+
 ## What the jobs tested
 
 Each job asked for four independent Python modules implementing `solve(xs)`. Each received visible examples and a contract to preserve the input, return a list of integers and reject invalid elements, including Booleans.
@@ -58,4 +60,4 @@ On the twelve builds, Luna passed ten before review and Sol passed twelve. Sol r
 
 The mixed sample shows why it matters to record which model actually ran. Estimated credits fell 9.4% with observed caching but rose 3.4% without discounts. Elapsed time fell 6.1%. All three repairs kept Sol on both sides. Those repeated Sol runs accounted for the entire apparent time advantage. The three builds that switched to Luna took 57.07 seconds together against 57.02 seconds for Sol.
 
-Both comparisons include implementation, checks, review and repairs. They exclude shared preparation and independent grading. Their [aggregate figures](results.json) are separate from the launcher rows, and their tokens are already in the retained subtotal. The [broader workload study](expanded.md) and [diagnosis and format tests](final.md) examine other possible uses of pre-launch selection. Their tasks do not qualify for this command.
+Both comparisons include implementation, checks, review and repairs. They exclude shared preparation and independent grading. Their [aggregate figures](results.json) are separate from the launcher rows, and their tokens are already in the retained subtotal. The [broader workload study](expanded.md) and [diagnosis and format tests](final.md) examine other possible uses of pre-launch selection. Only the supplied-code diagnosis group also has a [reviewed command](../references/routing.md#running-a-reviewed-diagnosis). Its inputs and checks differ from those in the study.

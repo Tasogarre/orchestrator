@@ -4,7 +4,8 @@
 
 | Job | Codex | Claude Code |
 | --- | --- | --- |
-| Bounded implementation with an established acceptance check | Use one GPT-6 Luna Low owner when all [cost and quality conditions](routing.md#choosing-before-the-first-model-call) hold | Haiku 5.5 Medium is a candidate for narrow, testable work |
+| Fresh build of four independent Python list functions | Use one GPT-6 Luna Low owner when all [cost and quality conditions](routing.md#choosing-before-the-first-model-call) hold | Haiku 5.5 Medium is a candidate for narrow, testable work |
+| [Diagnosis with source and checks supplied](routing.md#running-a-reviewed-diagnosis) | Use one GPT-6 Luna Low owner under the same isolation and existing Sol High review requirements. The reviewer can correct the report only. | No Claude measurement for this route. |
 | [Repository diagnosis and repair](../docs/repository-repairs.md) | Keep GPT-6.2 Sol High as owner. Verify the actual patch against the agreed behaviour. | The Codex comparison does not cover Claude. |
 | Another single owner | GPT-6.1 Terra High is an option when its capability is relevant and the job justifies the cost | Sonnet 5.5 High for broader implementation and repair |
 | Capable current owner or fresh finisher | GPT-6.2 Sol High for consequential planning, final acceptance or an independent finish | Opus 5.5 High for consequential planning, final acceptance or an independent finish |

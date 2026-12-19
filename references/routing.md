@@ -4,47 +4,88 @@ Choose ownership in the current session. A preset selects a worker when the host
 
 ## Choosing before the first model call
 
-For a fresh job the host can choose the first implementer offline. This example assumes four small Python list transformations, fixed interfaces, executable checks, Standard speed and an independent review the caller has already booked. [Check the actual tasks and limitations](../docs/testing.md) before declaring a match.
+The [selector](../scripts/first_owner.py) chooses the first model for a new job offline. It does not read a project, call a model or book a review. Supply the confirmations yourself after checking the task.
 
 ```bash
-python3 scripts/first_owner.py --work independent-build \
-  --settled --checks --matches-panel --luna-ready --sol-finish-booked
+python3 -B scripts/first_owner.py --work diagnosis --verified-source \
+  --settled --checks --luna-ready --sol-finish-booked
+
+python3 -B scripts/first_owner.py --work independent-build --matches-panel \
+  --settled --checks --luna-ready --sol-finish-booked
 ```
 
-This recommends one `gpt-6-luna` owner at `low` with `review_owner=harness`. Give the owner all four modules together as data. The host must block shell, network, tools and project access for each model, accept only the agreed file submissions and run checks separately. If the host cannot enforce these boundaries, stay direct. The harness must then run the booked independent Sol High review on the submitted files. The helper starts no model, grants no access and cannot inspect the project or verify a booking.
+Both examples recommend one GPT-6 Luna Low owner. A fresh GPT-6.2 Sol High reviewer then checks the actual submission and can correct it. Never add a review just to change the first model. Keep an existing owner who already understands the project.
 
-| Confirmation | What the host has verified |
+| Host confirmation | What the host has established |
 | --- | --- |
-| `--work independent-build` | The modules have separate outputs and no shared state or open design decisions. |
-| `--settled --checks` | The scope is fixed. Checks cover normal use, compatibility and failures. |
-| `--matches-panel` | The host enforces data-only submissions, with no shell, network, tools or project access. Task, effort, context and review match the paired builds. There is no local evidence of weaker quality, higher cost or longer time. |
-| `--luna-ready` | The host can run an authorised and isolated Luna Low session at Standard speed. |
-| `--sol-finish-booked` | A fresh GPT-6.2 Sol High reviewer has access to the work and permission to repair it. |
+| `--work diagnosis --verified-source` | All relevant Python source and reproducible checks are supplied. The request is for a diagnosis only. |
+| `--work independent-build --matches-panel` | Four fresh Python list functions have fixed interfaces, independent outputs and no shared decisions or state. |
+| `--settled --checks` | The contract, expected behaviour, executable checks and scope are clear. |
+| `--luna-ready` | The host can authorise and isolate a Standard Luna Low session with structured output. |
+| `--sol-finish-booked` | The job already requires one fresh, isolated Sol High review with rights to correct the submission. |
 
-Omitting any confirmation keeps the job with Sol High. So does `--priority speed`. Cost is the default. No flag changes the service tier. Use direct execution for existing repositories that require exploration, shared state, reviews or new kinds of work.
+The first two rows are alternatives. The remaining rows apply to both. Missing evidence, a different task, a speed priority or a local objection keeps Sol High in charge. A forecast cannot establish eligibility. The host must also rule out weaker quality, an unmet deadline or a conflict with an explicit model choice.
 
-The [broader study](../docs/expanded.md) supplied selected source files for each task. Its experimental assignments do not qualify other work for this command. The [60-diagnosis comparison](../docs/final.md) started with the relevant files and a booked Sol review. Finding those files, repairing the repository and implementing a feature remain with the current owner. A valid response format alone cannot qualify a task.
+### What the reviewed commands do
+
+`build` and `diagnose` run the selector before the first model starts, then perform the one booked review. Supply `--review-booked` only when the launcher owns that booking. Both commands refuse to run without it. Keep authority outside the JSON. Verify the prose and all inputs before sending them to a model. Use `--direct` or omit the task-specific confirmation for a reviewed Sol baseline. Use `"priority": "speed"` in the job to keep Sol regardless of any delay allowance.
+
+A dry run parses the contract and previews the assignment. It does not run supplied code or check the account. For an authorised live job replace `--dry-run` with `--scratch` and an existing trusted directory for temporary sessions. Both commands require macOS with `sandbox-exec`, the system developer tools Python, a native Codex CLI on PATH, a signed-in ChatGPT Pro profile with file authentication and included allowance. Never authorise a paid fallback implicitly. Balance and usage checks cannot change account billing settings.
+
+The models receive data without shell, network, project or tool access. The host runs checks in separate sandboxed Python processes. It requests a per-turn `outputSchema` for the Luna owner. Sol receives ordinary JSON instructions. Strict local validation applies to both. Use a CLI that supports the schema option. A rejected RPC stops delivery. A malformed answer from a completed turn goes to the booked reviewer as an invalid submission. No automatic retry or extra review is allowed.
+
+Read the exit status and JSON together. Keep the input, reports, files and usage receipts private. Check `owner`, `review`, `owner_schema`, `stages`, the initial and final checks and `elapsed_seconds`. Missing isolation, changed model or allowance, incomplete accounting or failed checks prevent successful delivery. Preserve available receipts and investigate before retrying. The separate `run` and `batch` commands continue to honour explicit roles.
+
+### Running a reviewed diagnosis
+
+Use [the diagnosis example](../docs/examples/diagnosis.json) when the caller can supply the complete relevant source and a reproducible wrong return value. Keep file discovery, live debugging, dependencies outside the supplied files and patching with the current owner.
+
+```bash
+python3 -B scripts/run_codex_agent.py diagnose --spec docs/examples/diagnosis.json \
+  --review-booked --verified-source --dry-run
+```
+
+Only accept trusted job specifications. Source code runs locally in the sandbox during a live job. Remove credentials, personal data and unrelated material before submission. The JSON has exactly five fields.
+
+| Field | Contract |
+| --- | --- |
+| `priority` | `cost` or `speed` |
+| `symptom` | What happens and what the caller expects |
+| `files` | Flat Python filenames mapped to complete source strings. Use ordinary module names starting with a letter. Sibling imports and available standard library modules only. Avoid names that shadow the runtime. |
+| `entrypoint` | A public function in a supplied module, such as `captions.send` |
+| `checks` | Named examples, each containing an `args` list of positional arguments and an `expected` JSON value. Use JSON values with finite numbers and string keys. Identical arguments must have one expected result. |
+
+Before any model call the host runs each example in a fresh interpreter. At least one must return a different value. Booleans, integers and real numbers are distinct. An exception, timeout, unexpected output or unsupported return type cannot qualify a case. The checks share the sandbox’s eight-second budget and the failing evidence must fit within 1 MiB. These are execution safeguards. They do not determine which model is cheaper.
+
+The owner names the first faulty operation. The reviewer sees the report, host check and observed failures and may confirm, correct or decline the diagnosis. Neither can change the supplied files, inputs or expected outputs. For example, a report for the supplied job could read as follows.
+
+```json
+{
+  "file": "framing.py",
+  "line": 3,
+  "cause": "The header counts characters even though the receiver reads bytes.",
+  "check": "accent"
+}
+```
+
+A successful live run returns `status: reproduced`, a reviewed `report` and a `reproduction` with the entry point, arguments, expected and observed values. The accent example returns 4 where the check expects 5. The host checks that the cited one-based line ran when Python imported the supplied modules or called the entry point for the failing example. It then repeats the check in a fresh interpreter and compares the mismatch and executed lines. This proves coverage and reproducibility. Assess the cause separately before acting on it. An empty or invalid review fails the job.
+
+The [60-case study](../docs/final.md) used an injected fault, a model-written reproducer and two reference repairs. The live command has no answer key. Its named checks and structured report are a narrower interface, tested offline.
 
 ### Running a reviewed build
 
-The `build` command chooses the first model locally, starts one implementer and hands its submission to one fresh GPT-6.2 Sol High reviewer. The existing `run` and `batch` commands continue to honour their explicit roles. Installing the skill leaves active chats and their starting models alone.
-
-Try a [sample contract](../docs/examples/build.json) offline from the repository root.
+Use the [sample contract](../docs/examples/build.json) for four independent Python list transformations.
 
 ```bash
 python3 -B scripts/run_codex_agent.py build --spec docs/examples/build.json \
   --review-booked --verified-independent --dry-run
 ```
 
-The preview should show GPT-6 Luna Low and one Sol High review. It performs no account lookup, model call or code execution. Omit `--verified-independent` for the conservative Sol route, or use `--direct` to request Sol explicitly. A speed priority or an unfavourable [local forecast](../scripts/first_owner.py) also keeps the job with Sol. Supply forecasts as `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` including the same review and verification on both sides.
+Verify the complete scope outside the job data. A description that quietly asks to read a project file still depends on a project, whatever the JSON says. Keep mixed requirements and arbitrary text outside this command.
 
-**What the host must verify.** Only use this command with trusted job specifications for four fresh Python list transformations. The host must already require and authorise the independent review. The command performs that review itself. Do not book another one. Check each description against the task, including urgency, independence, hidden dependencies and data permissions. Pass `--verified-independent` only after verifying the complete match above. A description that quietly asks to read a project file still depends on a project, whatever the JSON says. Keep repository work, mixed requirements and arbitrary text outside this command.
+The JSON accepts only `priority` (`cost` or `speed`) and four `modules`. Each module has a distinct lowercase Python `name`, a `contract` and `examples` containing pairs of input and expected output lists. Include empty and nonempty cases. For positions, show an example where the position differs from the value. Each file must implement `solve(xs)`, preserve the input and return an integer list. Non-integer elements, including Booleans, must raise `ValueError`. The host checks the examples and a bad input before review and again afterwards.
 
-The JSON accepts only `priority` (cost or speed) and four `modules`. Each module has a distinct lowercase Python `name`, a `contract` and `examples` containing pairs of input and expected output lists. Include empty and nonempty cases. For positions, show an example where the position differs from the value. Each file must implement `solve(xs)`, preserve the input and return an integer list. Non-integer elements, including Booleans, must raise `ValueError`. The host checks the examples and a bad input before review and again afterwards.
-
-**Live operation.** This adapter requires macOS with `sandbox-exec`, the system developer tools Python, a native Codex CLI on PATH and a signed-in ChatGPT Pro profile with file authentication and included allowance. For authorised live work replace `--dry-run` with `--scratch` and an existing trusted directory for disposable sessions. Both stages use Standard speed. The transport starts in a fresh directory with model tools disabled. A separate sandbox runs the submitted functions without project or network access. Missing isolation, model changes, unavailable allowance or missing accounting stop the job. The reserve and balance checks cannot change account billing settings. Never authorise a paid fallback implicitly.
-
-Read the exit status and the JSON together. `verified` means that the reviewed files passed the supplied checks. Check the returned `files` against any additional requirements before integrating them. The command returns source as data and never applies it to your checkout. The response also contains the first submission, both check results, the route, stage receipts and timings. Keep it private. On failure preserve any receipts and investigate before retrying.
+Luna’s schema requires exactly the four named files. The reviewer can submit a correction or keep the originals. A live result of `verified` means the reviewed files passed these checks. Inspect the returned `files` and test other requirements before integrating them. The command never applies them to your checkout. The [build comparison](../docs/launch.md) measured the route before schema enforcement.
 
 ### Debugging an existing repository
 
@@ -54,9 +95,19 @@ Compare the symptom with the supported behaviour. Provide a failing example and 
 
 ### Local comparisons
 
-Use `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` to supply comparable full-delivery estimates in the same cost units and elapsed seconds. Include failures and the same review on both sides. Local figures showing no saving or a slower delivery veto the recommendation. A forecast alone cannot establish a match.
+Use `--forecast SOL_COST LUNA_COST SOL_SECONDS LUNA_SECONDS` on the selector or either reviewed command. Use measurements of comparable full deliveries in the same cost units. Include source preparation specific to a route, failures, corrections and the same review on each side. Equal or higher cost always keeps Sol. Any predicted delay also keeps Sol by default.
 
-For compatibility, `--batch-seconds DIRECT_TOTAL RESERVED_EXTRA` still returns the existing reservation as `next_reserved_seconds`. It cannot fund a slower job. A supplied direct total smaller than the direct job estimate invalidates the comparison. No automatic time or savings allowance applies.
+Only if the caller explicitly accepts a measured extra wait for this particular job, pass `--max-extra-seconds N` with the comparison. For example, the following **illustrative inputs** allow exactly the additional second in a measured comparison. They are not defaults or a performance target.
+
+```bash
+python3 -B scripts/first_owner.py --work diagnosis --verified-source \
+  --settled --checks --luna-ready --sol-finish-booked \
+  --forecast 4 2 10 11 --max-extra-seconds 1
+```
+
+Without the last option Sol wins. With it Luna wins and the result includes `extra_seconds` and `max_extra_seconds`. The allowance requires a comparison, cannot override scope or quality and never overrides speed priority. It constrains the estimate at selection time. It cannot guarantee actual completion time or interrupt a required review. Do not infer consent from a cost priority.
+
+The selector still returns a legacy `--batch-seconds DIRECT_TOTAL RESERVED_EXTRA` reservation as `next_reserved_seconds`. It cannot fund a slower job. A direct total smaller than the direct job estimate invalidates the comparison.
 
 ## Execution roles
 

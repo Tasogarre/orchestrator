@@ -1,0 +1,13 @@
+{
+  "priority": "cost",
+  "symptom": "The frame header must give the number of payload bytes after UTF-8 encoding. Some short captions arrive truncated.",
+  "files": {
+    "captions.py": "from framing import frame\n\ndef send(caption):\n    return frame(caption.strip())\n",
+    "framing.py": "def frame(text):\n    payload = text.encode('utf-8')\n    return [len(text), payload.hex()]\n"
+  },
+  "entrypoint": "captions.send",
+  "checks": {
+    "plain": {"args": [" Hi "], "expected": [2, "4869"]},
+    "accent": {"args": [" café "], "expected": [5, "636166c3a9"]}
+  }
+}

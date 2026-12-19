@@ -65,7 +65,7 @@ class PublicPackageTests(unittest.TestCase):
                  ROOT / "docs/results.json"]
         files.extend((ROOT / "docs").glob("*.csv"))
         files.extend((ROOT / "docs").glob("*.md"))
-        files.extend((ROOT / "docs/examples").glob("*.py"))
+        files.extend(p for p in (ROOT / "docs/examples").rglob("*") if p.is_file())
         for folder in ("references", "scripts", "agents", "assets"):
             files.extend(p for p in (ROOT / folder).rglob("*") if p.is_file())
         patterns = (

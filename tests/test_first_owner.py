@@ -15,6 +15,9 @@ SOL = "gpt-6.2-sol"
 LUNA = "gpt-6-luna"
 
 
+DIAGNOSIS = ["--work", "diagnosis", "--verified-source", *READY[2:]]
+
+
 class FirstOwnerTests(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(SELECTOR), *args],
@@ -98,6 +101,33 @@ class FirstOwnerTests(unittest.TestCase):
         for value in ("nan", "inf", "0", "-2", "1e300", "0.1/2"):
             self.assertNotEqual(self.invoke(*MATCH, "--forecast", "1", value, "40", "45").returncode, 0)
         self.assertNotEqual(self.invoke(*MATCH, "--batch-seconds", "100", "-1").returncode, 0)
+
+    def test_diagnosis_requires_its_own_host_confirmation(self):
+        self.assertEqual(self.choose(*DIAGNOSIS)["model"], LUNA)
+        for flag in DIAGNOSIS[2:]:
+            args = [s for s in DIAGNOSIS if s != flag]
+            with self.subTest(flag=flag):
+                self.assertEqual(self.choose(*args)["model"], SOL)
+        self.assertEqual(self.choose("--work", "diagnosis", *MATCH[2:])["model"], SOL)
+        self.assertEqual(self.choose(*READY, "--verified-source")["model"], SOL)
+        self.assertEqual(self.choose(*DIAGNOSIS, "--priority", "speed")["model"], SOL)
+
+    def test_only_a_measured_affordable_delay_can_be_authorised(self):
+        for job in (MATCH, DIAGNOSIS):
+            forecast = ["--forecast", "10", "7", "20", "21.1"]
+            consent = ["--max-extra-seconds", "1.1"]
+            self.assertEqual(self.choose(*job, *forecast)["model"], SOL)
+            self.assertEqual(self.choose(*job, *forecast, "--max-extra-seconds", "1.099")["model"], SOL)
+            approved = self.choose(*job, *forecast, *consent)
+            self.assertEqual(approved["model"], LUNA)
+            self.assertEqual(approved["extra_seconds"], "1.1")
+            self.assertEqual(self.choose(*job, *forecast, *consent, "--priority", "speed")["model"], SOL)
+            self.assertEqual(self.choose(*job, "--forecast", "7", "7", "20", "21", *consent)["model"], SOL)
+            self.assertNotEqual(self.invoke(*job, *consent).returncode, 0)
+            for amount in ("-1", "inf", "NaN"):
+                self.assertNotEqual(self.invoke(*job, *forecast, "--max-extra-seconds", amount).returncode, 0)
+        for work in ("repository-repair", "coupled", "review"):
+            self.assertEqual(self.choose("--work", work, *DIAGNOSIS[2:], *forecast, *consent)["model"], SOL)
 
     def test_bad_input_is_not_a_route(self):
         for flag in ("--sol-finish", "--launch", "--matches"):

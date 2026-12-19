@@ -4,10 +4,11 @@ import io
 import json
 import os
 import time
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,6 +99,11 @@ class BuildContracts(unittest.TestCase):
             r = build.deliver(request())
         self.assertEqual([call.args[0]['model'] for call in ask.call_args_list],
                          ['gpt-6-luna', 'gpt-6.2-sol'])
+        schema = ask.call_args_list[0].kwargs["schema"]
+        self.assertFalse(schema["additionalProperties"])
+        self.assertEqual(set(schema["properties"]["files"]["required"]), set(items))
+        self.assertFalse(schema["properties"]["files"]["additionalProperties"])
+        self.assertNotIn("schema", ask.call_args_list[1].kwargs)
         self.assertIn('wrong order', ask.call_args_list[1].args[1])
         self.assertIn(json.dumps(items), ask.call_args_list[1].args[1])
         self.assertEqual(checks.call_count, 2)
@@ -117,13 +123,53 @@ class BuildContracts(unittest.TestCase):
             self.assertEqual(ask.call_count, 1)
             self.assertEqual(result['status'], 'failed')
 
+    def test_turn_schema_only_on_the_requested_turn(self):
+        runtime = host.Host.__new__(host.Host)
+        runtime.receipts = []
+        runtime.executable = runtime.auth = ROOT
+        for schema, failure in [({"type": "object"}, False), (None, False), (None, True)]:
+            def allowance(session, number):
+                if failure and number == 6:
+                    host.check_allowance(None, None)
+
+            runtime.allowance = allowance
+            session = Mock(thread_id=None, turn_id=None)
+            session.wait.return_value = "answer"
+            settings = dict(model="gpt-6-luna", modelProvider="openai", serviceTier="default",
+                            reasoningEffort="low", thread={"id": "thread"})
+            session.rpc.side_effect = [{}, {"account": {"type": "chatgpt", "planType": "pro"}},
+                                       settings, {"turn": {"id": "turn"}}]
+            route = {"model": "gpt-6-luna", "effort": "low"}
+            def fake_session(proc, receipt, deadline):
+                receipt["requests"].append({"totalTokens": 1})
+                return session
+            with tempfile.TemporaryDirectory() as scratch, patch.object(host, "Session", fake_session), \
+                    patch.object(host, "start_command", return_value=([], {})), \
+                    patch.object(host.subprocess, "Popen"):
+                runtime.scratch = Path(scratch)
+                if failure:
+                    with self.assertRaises(RuntimeError):
+                        runtime.ask(route, "test", schema=schema)
+                    self.assertFalse(runtime.receipts[-1]["complete"])
+                    self.assertEqual(runtime.receipts[-1]["requests"], [{"totalTokens": 1}])
+                    continue
+                self.assertEqual(runtime.ask(route, "test", schema=schema), "answer")
+            receipt = runtime.receipts[-1]
+            self.assertTrue(receipt["complete"])
+            _, method, params = session.rpc.call_args.args
+            self.assertEqual(method, "turn/start")
+            self.assertEqual(receipt["schema_requested"], schema is not None)
+            self.assertEqual("outputSchema" in params, schema is not None)
+            self.assertEqual(params.get("outputSchema"), schema)
+            self.assertNotIn("outputSchema", session.rpc.call_args_list[2].args[2])
+
     def test_allowance_and_balance_stop_conditions(self):
         limits = dict(planType='pro', limitId='codex', credits={'balance': '10'},
                       primary={'usedPercent': 10})
         data = dict(ordinaryUsageAllowed=True, accountId='user', rateLimits=limits,
                     rateLimitsByLimitId={'codex': limits})
         self.assertEqual(host.check_allowance(data, None), ('user', '10'))
-        for change in [dict(ordinaryUsageAllowed=False), dict(rateLimits={}),
+        for change in [dict(rateLimits=True), dict(ordinaryUsageAllowed=False), dict(rateLimits={}),
                        dict(rateLimitsByLimitId={'codex': {'primary': {'usedPercent': 65}}})]:
             with self.assertRaises(RuntimeError):
                 host.check_allowance({**data, **change}, ('user', '10'))

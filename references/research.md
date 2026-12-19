@@ -10,6 +10,12 @@ The [Codex app server reference](https://learn.chatgpt.com/docs/app-server) desc
 
 Locally, the larger diagnosis sample retained the credit and time advantage after review. A blind reading found three first reports with an exact location and working test but a weak or wrong explanation. Reviewing those reports mattered. On the separate implementation tasks, enforcement removed the observed formatting failures without consistently reducing total cost or time. These are measurements on supplied Python examples. The sources explain the mechanism.
 
+### Which findings affect routing?
+
+The [current commands](routing.md#what-the-reviewed-commands-do) select a first model for two kinds of work. The [matched builds](../docs/launch.md) and [supplied diagnoses](../docs/final.md) both saved estimated credits and elapsed time under equal review. File discovery and repository changes carry different costs. We keep those tasks direct. The [mixed-workload study](../docs/expanded.md) does not determine a general delay allowance.
+
+The commands request a structured Luna response for reliability. The diagnosis comparison did not combine schema enforcement with a supplied reproduction. Check the [offline coverage](../docs/testing.md#how-the-current-commands-are-checked) before applying the findings to a new host.
+
 ## Testing work in an existing project
 
 We checked the benchmark methods on 18 December 2026.
