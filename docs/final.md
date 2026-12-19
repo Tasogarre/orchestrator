@@ -2,7 +2,7 @@
 
 [Testing guide](testing.md) · [Cases](#what-each-case-tested) · [Workflow records](final-workflows.csv) · [Stage records](final-stages.csv) · [Totals](results.json)
 
-**Yes, when the relevant files are supplied and an independent Sol reviewer is already booked.** On 60 new faults, GPT-6 Luna Low followed by GPT-6.2 Sol High review used **43.0% fewer estimated credits** and took **16.8% less time** than starting with Sol High and giving it the same review. The two routes passed 59 and 57 cases respectively. The small difference in final passes is inconclusive.
+**This study asked the model to write a reproducing test.** For the command that accepts supplied checks, see the [live comparison](live.md). On 60 new faults, GPT-6 Luna Low followed by GPT-6.2 Sol High review used **43.0% fewer estimated credits** and took **16.8% less time** than starting with Sol High and giving it the same review. The two routes passed 59 and 57 cases respectively. The small difference in final passes is inconclusive.
 
 The [six-case diagnosis sample](expanded.md) and these 60 cases are separate. The larger sample confirmed the direction of the cost and time results. Both studies started with the relevant files. Neither measured how much work it takes to find them in a repository. The [diagnosis command](../references/routing.md#running-a-reviewed-diagnosis) applies the model choice to a narrower job. The host supplies the executable checks and requests a structured diagnosis from Luna. The result must reproduce the failure on a line that actually ran. The study used model-written tests and reference repairs. Its savings are evidence for choosing the first model, not a forecast for the command.
 

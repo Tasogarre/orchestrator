@@ -12,9 +12,9 @@ Locally, the larger diagnosis sample retained the credit and time advantage afte
 
 ### Which findings affect routing?
 
-The [current commands](routing.md#what-the-reviewed-commands-do) select a first model for two kinds of work. The [matched builds](../docs/launch.md) and [supplied diagnoses](../docs/final.md) both saved estimated credits and elapsed time under equal review. File discovery and repository changes carry different costs. We keep those tasks direct. The [mixed-workload study](../docs/expanded.md) does not determine a general delay allowance.
+The [live comparison](../docs/live.md) tested the released commands with structured Luna submissions, supplied checks and one booked Sol High review in both arms. All 12 builds passed with either first model. On diagnosis the cost and time advantage persisted across 47 fully metered pairs, but the Luna-first route missed two of 48 deliveries. A reproduced failure establishes that a reported line ran. The explanation and the location still need independent assessment.
 
-The commands request a structured Luna response for reliability. The diagnosis comparison did not combine schema enforcement with a supplied reproduction. Check the [offline coverage](../docs/testing.md#how-the-current-commands-are-checked) before applying the findings to a new host.
+The [earlier diagnoses](../docs/final.md) required a model-written test. The [earlier builds](../docs/launch.md) used prompted JSON. Their effect sizes belong to those protocols. The [mixed-workload study](../docs/expanded.md) does not determine a general delay allowance. Keep file discovery and repository changes direct.
 
 ## Testing work in an existing project
 

@@ -14,7 +14,7 @@ On six fresh builds, selecting GPT-6 Luna Low before launch used **75.4% fewer e
 
 The pre-launch route cost less and took less time in every primary pair. Removing one pair at a time left savings of 74.0% to 76.6% in estimated credits and 22.4% to 26.1% in time. Without cache discounts the six-job saving was 52.9%. Most of the benefit came from the lower price of implementation, with only a 3.0% reduction in tokens.
 
-The current build command also requests a strict four-file response schema on Luna’s turn. The comparison above used prompted JSON. See the [separate format experiment](final.md#does-enforcing-the-submission-format-help) for the effect on a different set of jobs.
+The current command requests a strict four-file response schema on Luna’s turn. See the [live study of 12 builds](live.md) for the result with that requirement. The comparison above used prompted JSON. See the [separate format experiment](final.md#does-enforcing-the-submission-format-help) for the effect on a different set of jobs.
 
 ## What the jobs tested
 
